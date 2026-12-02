@@ -15,6 +15,7 @@ from agents.alert_agent import run_alert_agent
 from agents.weather_report_agent import run_weather_report_agent
 from agents.drift_agent import run_drift_agent
 from agents.shared_state import get_logger, load_state, update_state
+from monitoring import store
 
 logger = get_logger("workflow")
 
@@ -51,6 +52,7 @@ class AgentState(TypedDict, total=False):
     run_id: str
     run_trigger: str
     last_reported_alerts: list
+    last_daily_date: str
     updated_at: str
 
     # Forecast Agent
@@ -66,6 +68,7 @@ class AgentState(TypedDict, total=False):
 
     # Alert Agent
     alerts: list
+    alert_details: list
     warnings: dict
     warning_source: str
     alerts_checked_at: str
@@ -113,8 +116,48 @@ def write_run_log(state, agent, status, started, seconds, message):
         index=False
     )
 
+    # Agent decision log (also in the Feature Store)
+    store.append("agent_run_log", {
+        "run_key": f"{state.get('run_id')}-{agent}",
+        "run_id": state.get("run_id"),
+        "trigger": state.get("run_trigger"),
+        "agent": agent,
+        "status": status,
+        "started_at": pd.Timestamp(started).tz_localize(None).tz_localize(
+            TIMEZONE
+        ).tz_convert("UTC").isoformat(),
+        "duration_seconds": round(seconds, 2),
+        "message": message,
+    })
+
     logger.info(f"{agent}: {status} ({seconds:.1f}s) {message}".strip())
 
+
+def describe_decision(name, result):
+
+    # One line about what the agent decided
+    if name == "forecast":
+        fallback = result.get("fallback_metrics") or []
+        return (
+            f"forecast for {result.get('target_time')}"
+            + (f"; naive fallback for {', '.join(fallback)}" if fallback else "")
+        )
+
+    if name == "alert":
+        alerts = result.get("alerts") or []
+        return (
+            f"{len(alerts)} alert(s): {', '.join(alerts)} "
+            f"(texts: {result.get('warning_source')})"
+            if alerts else "no alert"
+        )
+
+    if name == "report":
+        return f"report written by {result.get('report_source')}"
+
+    if name == "drift":
+        return "drift detected" if result.get("drift_detected") else "no drift"
+
+    return ""
 
 def make_node(name, agent):
 
@@ -129,7 +172,9 @@ def make_node(name, agent):
 
             status = result.get(f"{name}_status", "ok")
 
-            message = result.get(f"{name}_error") or ""
+            message = result.get(f"{name}_error") or describe_decision(
+                name, result
+            )
 
         except Exception as error:
 
@@ -269,6 +314,23 @@ def refresh_features():
     return True
 
 
+def choose_trigger(state):
+
+    # trigger "auto" (hourly GitHub Actions job): the first run after the
+    # daily hour is the daily run, all other runs are alert checks. The
+    # day is saved in the state, because a runner starts empty.
+    now = pd.Timestamp.now(tz=TIMEZONE)
+
+    today = now.strftime("%Y-%m-%d")
+
+    if now.hour >= SCHEDULE["daily"]["hour"] and state.get(
+        "last_daily_date"
+    ) != today:
+        return "daily"
+
+    return "alert_check"
+
+
 def run_workflow(trigger="daily", refresh=False):
 
     print(f"\nStarting workflow ({trigger})...")
@@ -282,6 +344,10 @@ def run_workflow(trigger="daily", refresh=False):
     }
 
     # Unique id, also for two runs in the same second
+    if trigger == "auto":
+        trigger = choose_trigger(state)
+        print(f"Trigger chosen: {trigger}")
+
     state["run_id"] = (
         datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:4]
     )
@@ -291,7 +357,15 @@ def run_workflow(trigger="daily", refresh=False):
 
     # Keep what the graph added (for example the reported alerts),
     # the next run starts from this state
+    if trigger == "daily":
+        final_state["last_daily_date"] = pd.Timestamp.now(
+            tz=TIMEZONE
+        ).strftime("%Y-%m-%d")
+
     update_state(final_state)
+
+    # One insert per log table for the whole run
+    store.flush()
 
     print(f"\nWorkflow finished: {state['run_id']}")
 
@@ -390,7 +464,7 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--trigger",
-        choices=["daily", "alert_check"],
+        choices=["daily", "alert_check", "auto"],
         default="daily"
     )
     parser.add_argument(

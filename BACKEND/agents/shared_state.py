@@ -1,7 +1,9 @@
 import os
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
+
+from monitoring import store
 
 
 # ---------------------------------------
@@ -11,6 +13,9 @@ from datetime import datetime
 STATE_PATH = "data/processed/agent_state.json"
 
 LOG_PATH = "logs/agents.log"
+
+# One row in the feature group, updated by every run
+STATE_KEY = "latest"
 
 
 # ---------------------------------------
@@ -44,8 +49,11 @@ def get_logger(name):
 # ---------------------------------------
 # Shared state of the agents
 # ---------------------------------------
+# The state is saved in the Feature Store (feature group agent_state),
+# because a GitHub Actions runner starts empty every hour. A local file
+# is the backup when Hopsworks is not available.
 
-def load_state():
+def load_local_state():
 
     if not os.path.exists(STATE_PATH):
         return {}
@@ -54,15 +62,59 @@ def load_state():
         return json.load(file)
 
 
+def load_remote_state():
+
+    if not store.fs_enabled():
+        return {}
+
+    try:
+        saved = store.read("agent_state")
+
+        if saved.empty:
+            return {}
+
+        return json.loads(saved.iloc[-1]["state_json"])
+
+    except Exception as error:
+
+        logging.getLogger("shared_state").warning(
+            f"Could not load the state from the Feature Store - {error}"
+        )
+
+        return {}
+
+
+def load_state():
+
+    local = load_local_state()
+    remote = load_remote_state()
+
+    # The newest of the two (the local file is older on a fresh runner)
+    return max(
+        [local, remote],
+        key=lambda state: state.get("updated_at", "")
+    )
+
+
 def update_state(state, **changes):
 
     state.update(changes)
 
-    state["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    # UTC, so a GitHub runner and a laptop can be compared
+    state["updated_at"] = datetime.now(timezone.utc).strftime(
+        "%Y-%m-%d %H:%M:%S"
+    )
 
     os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
 
     with open(STATE_PATH, "w", encoding="utf-8") as file:
         json.dump(state, file, indent=2, default=str)
+
+    # Sent to the Feature Store when the run calls store.flush()
+    store.replace_buffered("agent_state", {
+        "state_key": STATE_KEY,
+        "updated_at": store.now_utc(),
+        "state_json": store.json_dumps(state),
+    })
 
     return state

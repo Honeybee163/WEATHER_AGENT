@@ -1,8 +1,8 @@
 import os
 import sys
 
-from models.baseline_model import METRICS
-from agents.forecast_agent import run_forecast_agent
+from agents.forecast_agent import ALL_METRICS, run_forecast_agent
+from monitoring import store
 
 
 # ---------------------------------------
@@ -27,7 +27,7 @@ def write_summary(state):
         "| --- | --- | --- |",
     ]
 
-    for metric in METRICS:
+    for metric in ALL_METRICS:
 
         model = state.get("forecast_models", {}).get(metric, {})
 
@@ -59,6 +59,8 @@ def run_forecast():
         print("::warning::Forecasts could not be saved to the ledger")
 
     write_summary(state)
+
+    store.flush()
 
     return state
 

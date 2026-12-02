@@ -1,0 +1,8 @@
+# Training pipeline, tests and local development
+-r requirements.txt
+matplotlib
+seaborn
+shap
+lime
+pytest
+tabulate

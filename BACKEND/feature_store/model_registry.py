@@ -6,8 +6,6 @@ import pandas as pd
 from datetime import datetime
 from dotenv import load_dotenv
 
-import hopsworks
-
 load_dotenv()
 
 
@@ -33,6 +31,8 @@ MODEL_NAMES = {
     "precipitation": "rain_model",
     "uv_index": "uv_model",
     "wind_speed": "wind_model",
+    "rain_probability": "rain_probability_model",
+    "wind_direction": "wind_direction_model",
 }
 
 UNITS = {
@@ -42,6 +42,8 @@ UNITS = {
     "precipitation": "mm",
     "uv_index": "UV",
     "wind_speed": "m/s",
+    "rain_probability": "%",
+    "wind_direction": "°",
 }
 
 # Predicted values of each model type: (file, is the time the
@@ -74,6 +76,10 @@ FORECAST_HOURS = 24
 # ---------------------------------------
 
 def connect_to_hopsworks():
+
+    # Imported here so that the tests and the local mode work without
+    # the hopsworks package
+    import hopsworks
 
     # strip(): a pasted secret often carries a space, quotes or a newline,
     # which breaks the Hopsworks login
@@ -457,8 +463,10 @@ def save_log(decisions):
 # Main Model Registry pipeline
 # ---------------------------------------
 
-def run_model_registry():
+def run_model_registry(write_ledger=True):
 
+    # write_ledger=False for the training pipeline: the Forecast Ledger
+    # holds the live forecasts of the Forecast Agent only.
     print("\nStarting Model Registry...")
 
     project = connect_to_hopsworks()
@@ -476,11 +484,13 @@ def run_model_registry():
 
     show_registry(registry, best)
 
-    ledger = create_forecast_ledger(feature_store)
+    if write_ledger:
 
-    add_forecasts(ledger, latest_forecasts(decisions))
+        ledger = create_forecast_ledger(feature_store)
 
-    show_ledger(ledger)
+        add_forecasts(ledger, latest_forecasts(decisions))
+
+        show_ledger(ledger)
 
     save_log(decisions)
 

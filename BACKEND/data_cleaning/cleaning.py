@@ -402,6 +402,24 @@ def save_clean_data(df, outliers, invalid):
 
 
 # -----------------------------------------
+# Cleaning of a DataFrame (no files)
+# -----------------------------------------
+
+def clean_dataframe(df):
+
+    # The same cleaning as clean_dataset(), but on a DataFrame and
+    # without writing reports. Used by training and by the Forecast
+    # Agent, so both see data that was cleaned in the same way.
+    df = convert_data_types(df.copy())
+
+    df = remove_duplicates(df)
+
+    df, _ = identify_invalid_values(df)
+
+    return handle_missing_values(df)
+
+
+# -----------------------------------------
 # Main pipeline
 # -----------------------------------------
 

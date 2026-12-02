@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 import os
 
@@ -8,6 +9,12 @@ from data_sources.air_quality_data import fetch_current as fetch_aqi
 TIMEZONE = "Asia/Karachi"
 
 OUTPUT_PATH = "data/processed/combined_weather.csv"
+
+EXPECTED_COLUMNS = [
+    "temperature", "humidity", "precipitation", "rain_probability",
+    "uv_index", "wind_speed", "wind_direction",
+    "AQI", "PM2.5", "PM10", "O3", "NO2", "SO2", "CO",
+]
 
 
 def merge_datasets():
@@ -20,9 +27,20 @@ def merge_datasets():
         weather_data = fetch_weather()
         aqi_data = fetch_aqi()
 
-        if weather_data is None or aqi_data is None:
+        # One source can be down (API downtime). The hour is still saved
+        # with the data of the other source, the missing values are filled
+        # later by the cleaning step (see data_cleaning/cleaning.py).
+        if weather_data is None and aqi_data is None:
             print("Error: Unable to fetch source data.")
             return None
+
+        if weather_data is None:
+            print("WARNING: weather source is down, saving air quality only.")
+            weather_data = {"timestamp": aqi_data["timestamp"]}
+
+        if aqi_data is None:
+            print("WARNING: air quality source is down, saving weather only.")
+            aqi_data = {"timestamp": weather_data["timestamp"]}
 
         # ---------------------------------------
         # 2. Convert dictionaries into DataFrames
@@ -86,6 +104,11 @@ def merge_datasets():
             tolerance=pd.Timedelta("24h"),
             suffixes=("_weather", "_aqi")
         )
+
+        # A source that was down leaves its columns out, add them empty
+        for column in EXPECTED_COLUMNS:
+            if column not in combined_df.columns:
+                combined_df[column] = np.nan
 
         # ---------------------------------------
         # 6. Add source information

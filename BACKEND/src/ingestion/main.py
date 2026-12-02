@@ -40,7 +40,10 @@ def run_ingestion():
     # Needs the previous hours, the Forecast Agent calculates it again
     latest["temperature_rolling_3h"] = np.nan
 
-    features = prepare_features(pd.DataFrame([latest]))
+    # Records of a down source have empty columns, never missing columns
+    features = prepare_features(
+        pd.DataFrame([latest]).reindex(columns=list(latest))
+    )
 
     feature_store = connect_to_hopsworks()
 

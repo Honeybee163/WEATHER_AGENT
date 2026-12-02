@@ -2,6 +2,8 @@ import pandas as pd
 import numpy as np
 import os
 
+from data_cleaning.cleaning import clean_dataframe
+
 
 # ---------------------------------------
 # Configuration
@@ -17,6 +19,9 @@ TARGET_HOURS = 24
 
 # Rate of change is only valid between close records
 MAX_CHANGE_GAP = pd.Timedelta("3h")
+
+# An hour counts as a rain hour from this amount of rain (mm)
+RAIN_THRESHOLD_MM = 0.1
 
 
 # ---------------------------------------
@@ -209,6 +214,119 @@ def create_targets(df):
 
 
 # ---------------------------------------
+# Step 6b: Derived inputs and the targets of the two extra metrics
+# ---------------------------------------
+# rain_probability: the target is 100 when it rains (>= 0.1 mm) 24 hours
+#   later and 0 when it does not. A model that predicts this value
+#   (a classifier) gives the probability of rain in percent.
+# wind_direction: an angle cannot be averaged (359 and 1 degrees), so the
+#   target is stored as sine and cosine and turned back into degrees.
+
+def add_derived_columns(df):
+
+    if "precipitation" in df.columns:
+
+        rain = df["precipitation"] >= RAIN_THRESHOLD_MM
+
+        # Unknown rain stays unknown (NaN), it is not "no rain"
+        df["rain_flag"] = (rain * 100.0).where(df["precipitation"].notna())
+
+    if "wind_direction" in df.columns:
+
+        radians = np.deg2rad(df["wind_direction"])
+
+        df["wind_dir_sin"] = np.sin(radians)
+        df["wind_dir_cos"] = np.cos(radians)
+
+    return df
+
+
+def create_extra_targets(df):
+
+    df = df.sort_values("timestamp").reset_index(drop=True)
+
+    future = df.set_index("timestamp")
+
+    target_times = df["timestamp"] + pd.Timedelta(hours=TARGET_HOURS)
+
+    # Same exact-timestamp match as in create_targets()
+    for source, target in [
+        ("rain_flag", "target_rain_probability"),
+        ("wind_dir_sin", "target_wind_dir_sin"),
+        ("wind_dir_cos", "target_wind_dir_cos"),
+    ]:
+
+        if source in future.columns:
+
+            df[target] = future[source].reindex(target_times).to_numpy()
+
+    return df
+
+
+# ---------------------------------------
+# Hourly grid and the complete feature frame (Feature Store data)
+# ---------------------------------------
+
+def to_hourly_grid(observations):
+
+    # One row for every hour. Live records come at a random minute
+    # (for example 14:17), so they are put on the full hour. Hours without
+    # any record (API downtime) become empty rows, the cleaning step
+    # fills short gaps.
+    df = prepare_data(observations.copy())
+
+    df["timestamp"] = df["timestamp"].dt.floor("h")
+
+    # last(): the newest value of each hour
+    df = df.groupby("timestamp", as_index=False).last()
+
+    hours = pd.date_range(
+        df["timestamp"].min(),
+        df["timestamp"].max(),
+        freq="1h"
+    )
+
+    df = (
+        df.set_index("timestamp")
+        .reindex(hours)
+        .rename_axis("timestamp")
+        .reset_index()
+    )
+
+    return df
+
+
+def build_feature_frame(observations, with_targets=True):
+
+    # The ONE function that turns Feature Store observations into the
+    # features of the models. Training and the Forecast Agent both use it,
+    # so a model sees the same kind of data when it learns and when it
+    # forecasts (no train/serve skew).
+    df = to_hourly_grid(observations)
+
+    df = clean_dataframe(df)
+
+    # Hours that are still empty after the cleaning (long outages)
+    df = df.dropna(subset=["temperature"]).reset_index(drop=True)
+
+    df = create_time_features(df)
+
+    df = create_rolling_features(df)
+
+    df = create_change_features(df)
+
+    df = add_derived_columns(df)
+
+    if with_targets:
+
+        df = create_targets(df)
+
+        df = create_extra_targets(df)
+
+    return df
+
+
+# ---------------------------------------
 # Step 7: Check hourly data frequency
 # ---------------------------------------
 
@@ -287,8 +405,12 @@ def create_features():
 
     df = create_change_features(df)
 
+    df = add_derived_columns(df)
+
     # Create targets
     df = create_targets(df)
+
+    df = create_extra_targets(df)
 
     # Save
     save_dataset(df)

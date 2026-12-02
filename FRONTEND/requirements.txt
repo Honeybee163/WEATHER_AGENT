@@ -1,0 +1,6 @@
+streamlit>=1.50
+plotly
+pandas
+numpy
+hopsworks[python]==5.2.3
+deltalake

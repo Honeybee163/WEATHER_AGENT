@@ -20,6 +20,7 @@ from models.baseline_model import (
     get_feature_and_target_columns
 )
 from models.random_forest import load_split
+from models.extra_models import EXTRA_METRICS, load_comparison as load_extra_comparison
 
 
 # ---------------------------------------
@@ -169,7 +170,9 @@ def select_best_models(comparison):
     best["beats_naive"] = best["MAE_vs_naive_%"] > 0
 
     # Keep the order of METRICS
-    best["order"] = best["metric"].map(METRICS.index)
+    ordered = METRICS + EXTRA_METRICS
+
+    best["order"] = best["metric"].map(ordered.index)
 
     return best.sort_values("order").drop(
         columns="order"
@@ -346,7 +349,7 @@ def write_report(comparison, best, importance):
         "",
     ]
 
-    for metric in METRICS:
+    for metric in METRICS + EXTRA_METRICS:
 
         part = comparison[comparison["metric"] == metric]
 
@@ -382,6 +385,10 @@ def write_report(comparison, best, importance):
         "easier than the exact 24 hours ahead of the other models.",
         "- precipitation is mostly zero, so R2 can be misleading. "
         "Use MAE for it.",
+        "- rain_probability is in percent (the target is 0 or 100) and is "
+        "compared with the baseline by RMSE (Brier score), because MAE "
+        "favours hard 0 / 100 guesses. wind_direction errors are circular "
+        "(shortest angle, degrees).",
     ]
 
     with open(REPORT_PATH, "w", encoding="utf-8") as file:
@@ -402,6 +409,12 @@ def run_comparison():
     validation, models = load_model_predictions()
 
     comparison = compare_models(validation, models)
+
+    # Rain probability and wind direction (own models, same table)
+    comparison = pd.concat(
+        [comparison, load_extra_comparison()],
+        ignore_index=True
+    )
 
     print("\nModel Comparison:")
     print(comparison.round(3).to_string(index=False))

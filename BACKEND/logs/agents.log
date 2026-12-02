@@ -1,0 +1,16 @@
+2026-12-02 12:40:11,684 [ERROR] forecast_agent: temperature: model forecast failed - SARIMAX needs 24 real hours in the last 48 hours
+2026-12-02 12:44:00,646 [ERROR] forecast_agent: humidity: model forecast failed - SARIMAX needs 24 real hours in the last 48 hours
+2026-12-02 12:47:55,151 [ERROR] forecast_agent: precipitation: model forecast failed - SARIMAX needs 24 real hours in the last 48 hours
+2026-12-02 12:51:35,339 [ERROR] forecast_agent: uv_index: model forecast failed - SARIMAX needs 24 real hours in the last 48 hours
+2026-12-02 12:55:04,245 [ERROR] forecast_agent: AQI: model forecast failed - SARIMAX needs 24 real hours in the last 48 hours
+2026-12-02 12:55:14,256 [ERROR] forecast_agent: rain_probability: model forecast failed - no model registered for rain_probability
+2026-12-02 12:55:14,601 [ERROR] forecast_agent: wind_direction: model forecast failed - no model registered for wind_direction
+2026-12-02 12:55:24,026 [INFO] workflow: forecast: ok (1159.5s) forecast for 2026-12-03T07:00:00+00:00; naive fallback for temperature, humidity, precipitation, uv_index, AQI, rain_probability, wind_direction
+2026-12-02 12:55:28,660 [INFO] workflow: alert: ok (4.6s) 1 alert(s): Unhealthy AQI (texts: llm)
+2026-12-02 12:55:37,681 [ERROR] weather_report_agent: Report history save to Feature Store failed - Kernel error -> Generic HdfsObjectStore error
+          [31m↳[0m IO error occurred while communicating with HDFS
+           [31m↳[0m RPC listener disconnected
+
+2026-12-02 12:55:37,815 [INFO] workflow: report: ok (9.0s) report written by llm
+2026-12-02 12:55:38,450 [ERROR] drift_agent: Drift agent failed - ../artifacts/drift_reference.json not found, run the training pipeline first
+2026-12-02 12:55:38,679 [INFO] workflow: drift: failed (0.3s) ../artifacts/drift_reference.json not found, run the training pipeline first

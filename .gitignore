@@ -1,6 +1,5 @@
 # Ignore all datasets
 BACKEND/data/
-BACKEND/data_sources/
 
 # Ignore large trained model files
 BACKEND/models/saved_models/
@@ -34,3 +33,6 @@ Thumbs.db
 
 # log file
 *.log
+# Dashboard artifacts are committed by the training workflow
+!artifacts/
+!artifacts/**

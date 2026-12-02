@@ -6,8 +6,10 @@ from dotenv import load_dotenv
 
 from feature_store.model_registry import connect_to_hopsworks
 from models.baseline_model import TIMEZONE
-from agents.alert_agent import GROQ_MODEL, LLM_TIMEOUT_SECONDS, THRESHOLDS
+from agents.alert_agent import GROQ_MODEL, THRESHOLDS, AUDIENCES, compass
 from agents.shared_state import get_logger, load_state, update_state
+from monitoring import store
+from monitoring.llm_client import call_llm
 
 load_dotenv()
 
@@ -52,7 +54,8 @@ def get_forecast_values(forecast):
     values = {
         key: forecast[key]
         for key in (
-            "temperature", "humidity", "precipitation", "aqi", "uv_index"
+            "temperature", "humidity", "precipitation", "rain_probability",
+            "aqi", "uv_index", "wind_direction"
         )
         if forecast.get(key) is not None
     }
@@ -166,13 +169,25 @@ def build_messages(values, alerts, warnings):
         lines.append(
             f"Rainfall: {values['precipitation']:.1f} mm per hour"
         )
+    if "rain_probability" in values:
+        lines.append(
+            f"Probability of rain: {values['rain_probability']:.0f} %"
+        )
     if "uv_index" in values:
         lines.append(f"UV Index: {values['uv_index']:.0f}")
     if "wind_kmh" in values:
         lines.append(f"Wind speed: {values['wind_kmh']:.1f} km/h")
+    if "wind_direction" in values:
+        lines.append(
+            f"Wind direction: from the {compass(values['wind_direction'])} "
+            f"({values['wind_direction']:.0f} degrees)"
+        )
 
     alert_lines = (
-        "\n".join(f"- {name}: {text}" for name, text in warnings.items())
+        "\n".join(
+            f"- {name}: {text['general_public']}"
+            for name, text in warnings.items()
+        )
         if alerts else "None"
     )
 
@@ -195,7 +210,8 @@ def build_messages(values, alerts, warnings):
                 "now (one point in time, not a daily total or average):\n\n"
                 + "\n".join(lines)
                 + f"\n\nSafety warnings already issued:\n{alert_lines}\n\n"
-                "Rain probability is not available, so do not mention it.\n\n"
+                "Use the probability of rain and the wind direction where "
+                "they are useful.\n\n"
                 "Write exactly these four sections, each with its title on "
                 "its own line followed by a short paragraph:\n"
                 + "\n".join(SECTIONS)
@@ -258,24 +274,21 @@ def validate_report(text, values):
 
 def generate_llm_report(values, alerts, warnings):
 
-    # Imported here so that a missing package also uses the fallback
-    from groq import Groq
-
-    api_key = os.getenv("GROQ_API_KEY")
-
-    if not api_key:
-        raise ValueError("GROQ_API_KEY is not set")
-
-    client = Groq(api_key=api_key, timeout=LLM_TIMEOUT_SECONDS)
-
-    response = client.chat.completions.create(
-        model=GROQ_MODEL,
-        temperature=0.3,
-        max_completion_tokens=2000,
-        messages=build_messages(values, alerts, warnings)
+    # The call is logged (prompt, answer, latency, status). The report is
+    # checked by validate_report(), a report with an invented number counts
+    # as a failed call.
+    result = call_llm(
+        "weather_report_agent",
+        build_messages(values, alerts, warnings),
+        max_tokens=2000,
+        validator=lambda text: validate_report(text, values),
+        fallback="python template"
     )
 
-    return validate_report(response.choices[0].message.content, values)
+    if not result.ok:
+        raise RuntimeError(f"{result.error_type}: {result.error}")
+
+    return result.value
 
 
 # ---------------------------------------
@@ -304,8 +317,12 @@ def template_report(values, alerts, warnings):
 
     if "wind_kmh" in values:
         wind = values["wind_kmh"]
+        direction = (
+            f" from the {compass(values['wind_direction'])}"
+            if "wind_direction" in values else ""
+        )
         overview.append(
-            f"Winds are expected to be {wind_description(wind)}, "
+            f"Winds are expected to be {wind_description(wind)}{direction}, "
             f"at about {wind:.0f} km/h."
         )
 
@@ -339,9 +356,20 @@ def template_report(values, alerts, warnings):
             f"{values['precipitation']:.1f} mm per hour."
         )
 
+    if "rain_probability" in values:
+        rain += (
+            f" The chance of rain is about "
+            f"{values['rain_probability']:.0f}%."
+        )
+
     # Safety recommendations come from the Alert Agent
     if alerts:
-        safety = "\n".join(f"- {warnings[name]}" for name in alerts)
+        safety = "\n".join(
+            f"- {name}: {warnings[name]['general_public']} "
+            f"Sensitive groups: {warnings[name]['sensitive_groups']} "
+            f"Outdoor workers: {warnings[name]['outdoor_workers']}"
+            for name in alerts
+        )
     else:
         safety = (
             "No weather or air quality alerts are in effect. Normal "
@@ -444,6 +472,9 @@ def save_report_history(record):
     )
 
     saved = {"local": True, "feature_store": False}
+
+    if not store.fs_enabled():
+        return saved
 
     try:
         project = connect_to_hopsworks()

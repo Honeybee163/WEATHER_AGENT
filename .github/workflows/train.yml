@@ -1,0 +1,82 @@
+name: Training
+
+# Daily at 02:00 Pakistan time and whenever the Drift Agent asks for it
+# (the Drift Agent calls the workflow_dispatch API with reason=drift).
+
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "daily, drift or manual"
+        default: "manual"
+      request_id:
+        description: "retraining request id (set by the Drift Agent)"
+        default: ""
+      plots:
+        description: "also commit the SHAP plot images (true/false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONPATH: .
+      CITY_NAME: ${{ secrets.CITY_NAME }}
+      HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+      HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+      HOPSWORKS_HOSTNAME_VERIFICATION: "False"
+      ARTIFACT_DIR: ../artifacts
+      TF_CPP_MIN_LOG_LEVEL: "3"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-train.txt
+
+      - run: pip install -r requirements-train.txt
+
+      - name: Train, evaluate, register
+        working-directory: BACKEND
+        run: |
+          PLOTS=""
+          if [ "${{ github.event.inputs.plots }}" = "true" ]; then PLOTS="--plots"; fi
+          python -m training.train_pipeline \
+            --reason "${{ github.event.inputs.reason || 'daily' }}" \
+            --request-id "${{ github.event.inputs.request_id }}" $PLOTS
+
+      - name: Commit artifacts for the dashboard
+        if: always()
+        run: |
+          git config user.name "agentweather-bot"
+          git config user.email "agentweather-bot@users.noreply.github.com"
+          git add artifacts
+          if git diff --cached --quiet; then
+            echo "No artifact changes"
+          else
+            git commit -m "Update dashboard artifacts [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push
+          fi
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: training-logs-${{ github.run_id }}
+          path: |
+            BACKEND/logs/
+            BACKEND/data/processed/logs/
+            BACKEND/data/processed/model_comparison_report.md
+          retention-days: 14

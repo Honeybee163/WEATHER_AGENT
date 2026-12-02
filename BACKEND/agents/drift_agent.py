@@ -20,9 +20,11 @@ from feature_store.model_registry import (
     connect_to_hopsworks,
     get_champion
 )
-from models.baseline_model import METRICS, TIMEZONE, TRAIN_PATH
-from models.random_forest import load_split
+from models.baseline_model import METRICS, TIMEZONE
+from models.extra_models import EXTRA_METRICS, angle_difference
 from agents.shared_state import get_logger, load_state, update_state
+from monitoring import store
+from training.retraining_requests import create_request
 
 load_dotenv()
 
@@ -56,7 +58,19 @@ MATCH_TOLERANCE = pd.Timedelta("30min")
 # also above a minimum error that matters for the metric
 MODEL_DRIFT_RATIO = 2.0
 
+# Reference data of the training period (written by the training run)
+DRIFT_REFERENCE_PATH = os.getenv(
+    "DRIFT_REFERENCE_PATH", "../artifacts/drift_reference.json"
+)
+
+# Features checked for data drift (live values against training values)
+DRIFT_FEATURES = METRICS + ["PM2.5", "PM10"]
+
+ALL_METRICS = METRICS + EXTRA_METRICS
+
 MIN_ERROR = {
+    "rain_probability": 15.0,
+    "wind_direction": 30.0,
     "temperature": 1.0,
     "humidity": 5.0,
     "precipitation": 0.5,
@@ -70,7 +84,6 @@ DRIFT_FEATURE_GROUP_VERSION = 1
 
 DRIFT_EVENTS_PATH = "data/processed/drift_events.csv"
 TEAM_ALERTS_PATH = "data/processed/team_alerts.log"
-RETRAINING_REQUESTS_PATH = "data/processed/retraining_requests.csv"
 
 # Optional Slack / Discord webhook for the team alert
 TEAM_WEBHOOK_URL = os.getenv("TEAM_WEBHOOK_URL")
@@ -93,6 +106,19 @@ def to_utc(series):
     ).astype("datetime64[ns, UTC]")
 
 
+def load_reference():
+
+    if not os.path.exists(DRIFT_REFERENCE_PATH):
+        raise FileNotFoundError(
+            f"{DRIFT_REFERENCE_PATH} not found, run the training pipeline first"
+        )
+
+    with open(DRIFT_REFERENCE_PATH, encoding="utf-8") as file:
+        reference = json.load(file)["values"]
+
+    return pd.DataFrame({col: pd.Series(v) for col, v in reference.items()})
+
+
 def load_observations(feature_store):
 
     feature_group = feature_store.get_feature_group(
@@ -105,6 +131,12 @@ def load_observations(feature_store):
     )
 
     observations[TIME_COLUMN] = to_utc(observations[TIME_COLUMN])
+
+    # Rain probability is forecast as a probability, what really happened
+    # is rain (100) or no rain (0)
+    observations["rain_probability"] = (
+        (observations["precipitation"] >= 0.1) * 100.0
+    ).where(observations["precipitation"].notna())
 
     return observations.sort_values(TIME_COLUMN).reset_index(drop=True)
 
@@ -143,7 +175,7 @@ def detect_data_drift(train_df, observations):
 
     features = []
 
-    for metric in METRICS:
+    for metric in DRIFT_FEATURES:
 
         if metric not in train_df.columns or metric not in live_df.columns:
             continue
@@ -221,7 +253,7 @@ def detect_model_drift(registry, observations, ledger):
 
     metrics = []
 
-    for metric in METRICS:
+    for metric in ALL_METRICS:
 
         row = {
             "metric": metric,
@@ -281,9 +313,12 @@ def detect_model_drift(registry, observations, ledger):
             )
             continue
 
-        row["recent_mae"] = float(
-            (matched["forecast"] - matched["actual"]).abs().mean()
-        )
+        if metric == "wind_direction":
+            error = angle_difference(matched["forecast"], matched["actual"])
+        else:
+            error = (matched["forecast"] - matched["actual"]).to_numpy()
+
+        row["recent_mae"] = float(np.abs(error).mean())
 
         limit = max(
             row["validation_mae"] * MODEL_DRIFT_RATIO,
@@ -369,19 +404,28 @@ def record_event(event):
         return {"local": True, "feature_store": False}
 
 
+def describe_retraining(retraining):
+
+    if retraining.get("error"):
+        return f"request could not be created ({retraining['error']})"
+
+    if not retraining["created"]:
+        return f"a request is already pending ({retraining['request_id']})"
+
+    dispatch = retraining["dispatch"]
+
+    return (
+        f"request {retraining['request_id']} created, "
+        f"{dispatch['note']}"
+    )
+
+
 def alert_team(event, retraining):
 
     message = "\n".join(
         [f"DRIFT ALERT - AgentWeather ({event['event_time']})"]
         + event["summary"].split(" | ")
-        + [
-            "Retraining: "
-            + (
-                f"request {retraining['request_id']} created"
-                if retraining["created"]
-                else "a request is already pending"
-            )
-        ]
+        + [f"Retraining: {describe_retraining(retraining)}"]
     )
 
     logger.warning(message)
@@ -411,42 +455,73 @@ def alert_team(event, retraining):
     return {"message": message, "webhook_sent": sent}
 
 
-def request_retraining(event):
+def model_limit(row):
 
-    os.makedirs("data/processed", exist_ok=True)
-
-    # One open request is enough, no new request every day
-    if os.path.exists(RETRAINING_REQUESTS_PATH):
-
-        requests_df = pd.read_csv(RETRAINING_REQUESTS_PATH)
-
-        pending = requests_df[requests_df["status"] == "pending"]
-
-        if not pending.empty:
-            return {
-                "created": False,
-                "request_id": pending.iloc[0]["request_id"],
-            }
-
-    request_id = datetime.now().strftime("retrain-%Y%m%d-%H%M%S")
-
-    pd.DataFrame([{
-        "request_id": request_id,
-        "requested_at": event["event_time"],
-        "drift_type": event["drift_type"],
-        "reason": event["summary"],
-        "status": "pending",
-    }]).to_csv(
-        RETRAINING_REQUESTS_PATH,
-        mode="a",
-        header=not os.path.exists(RETRAINING_REQUESTS_PATH),
-        index=False
+    return max(
+        row["validation_mae"] * MODEL_DRIFT_RATIO, MIN_ERROR[row["metric"]]
     )
 
-    return {"created": True, "request_id": request_id}
+
+def log_drift_checks(data_drift, model_drift):
+
+    # Every check, also without drift: the scores of the dashboard
+    now = store.now_utc()
+
+    for row in data_drift["features"]:
+
+        store.append("drift_checks", {
+            "check_id": store.new_id("chk-"), "check_time": now,
+            "metric": row["feature"], "drift_type": "data",
+            "score": row["psi"], "threshold": PSI_THRESHOLD,
+            "drifted": int(row["drifted"]), "detail": row["note"] or "",
+        })
+
+    for row in model_drift["metrics"]:
+
+        has_score = row["recent_mae"] is not None
+
+        store.append("drift_checks", {
+            "check_id": store.new_id("chk-"), "check_time": now,
+            "metric": row["metric"], "drift_type": "model",
+            "score": row["recent_mae"],
+            "threshold": model_limit(row) if has_score else None,
+            "drifted": int(row["drifted"]), "detail": row["note"] or "",
+        })
 
 
-def handle_drift(data_drift, model_drift):
+def log_drift_events(event, data_drift, model_drift, action):
+
+    # Drift log: time, metric, drift type, score, threshold, action taken
+    if data_drift["detected"]:
+
+        for row in data_drift["features"]:
+
+            if row["drifted"]:
+                store.append("drift_log", {
+                    "drift_id": store.new_id("drift-"),
+                    "event_time": event["event_time"],
+                    "metric": row["feature"], "drift_type": "data",
+                    "score": row["psi"], "threshold": PSI_THRESHOLD,
+                    "action_taken": action,
+                    "detail": f"PSI; mean {row['train_mean']:.2f} (training) "
+                              f"-> {row['live_mean']:.2f} (live)",
+                })
+
+    for row in model_drift["metrics"]:
+
+        if row["drifted"]:
+            store.append("drift_log", {
+                "drift_id": store.new_id("drift-"),
+                "event_time": event["event_time"],
+                "metric": row["metric"], "drift_type": "model",
+                "score": row["recent_mae"], "threshold": model_limit(row),
+                "action_taken": action,
+                "detail": f"recent MAE vs validation MAE "
+                          f"{row['validation_mae']:.2f}",
+            })
+
+
+def handle_drift(data_drift, model_drift, feature_store):
 
     drift_type = " + ".join(
         name for name, result in (("data", data_drift), ("model", model_drift))
@@ -466,11 +541,26 @@ def handle_drift(data_drift, model_drift):
     # 1. Record the drift event
     saved = record_event(event)
 
-    # 3. Retraining request
-    retraining = request_retraining(event)
+    # 3. Retraining request (and start of the training workflow)
+    try:
+        retraining = create_request(feature_store, event)
+
+    except Exception as error:
+
+        # The event and the team alert must not be lost
+        logger.error(f"Retraining request failed - {error}")
+
+        retraining = {"created": False, "request_id": None, "error": str(error)}
 
     # 2. Team alert (also tells about the retraining request)
     team = alert_team(event, retraining)
+
+    log_drift_events(
+        event,
+        data_drift,
+        model_drift,
+        "team alert sent; retraining: " + describe_retraining(retraining)
+    )
 
     return {
         "event": event,
@@ -491,7 +581,7 @@ def run_drift_agent(state=None):
     state = load_state() if state is None else state
 
     try:
-        train_df = load_split(TRAIN_PATH)
+        train_df = load_reference()
 
         project = connect_to_hopsworks()
 
@@ -523,9 +613,14 @@ def run_drift_agent(state=None):
             drift_error=str(error)
         )
 
+    log_drift_checks(data_drift, model_drift)
+
     detected = data_drift["detected"] or model_drift["detected"]
 
-    actions = handle_drift(data_drift, model_drift) if detected else None
+    actions = (
+        handle_drift(data_drift, model_drift, feature_store)
+        if detected else None
+    )
 
     print("\nData drift:", data_drift["drifted_features"] or "none")
     print("Model drift:", model_drift["drifted_metrics"] or "none")
@@ -544,3 +639,4 @@ def run_drift_agent(state=None):
 if __name__ == "__main__":
 
     run_drift_agent()
+    store.flush()

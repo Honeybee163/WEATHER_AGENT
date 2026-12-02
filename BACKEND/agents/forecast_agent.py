@@ -4,11 +4,7 @@ import numpy as np
 import pandas as pd
 from datetime import datetime, timezone
 
-from feature_engineering.f_engineering import (
-    create_time_features,
-    create_rolling_features,
-    create_change_features
-)
+from feature_engineering.f_engineering import build_feature_frame
 from feature_store.hopsworks_feature_store import (
     FEATURE_COLUMNS,
     FEATURE_GROUP_NAME,
@@ -25,7 +21,9 @@ from feature_store.model_registry import (
     get_champion
 )
 from models.baseline_model import METRICS, TIMEZONE
+from models.extra_models import EXTRA_METRICS
 from agents.shared_state import get_logger, load_state, update_state
+from monitoring import store
 
 logger = get_logger("forecast_agent")
 
@@ -41,8 +39,16 @@ MAX_FEATURE_AGE_HOURS = 6
 LSTM_INPUT_HOURS = 48
 SARIMAX_MIN_RECENT_HOURS = 24
 
+# The six metrics of the models plus rain probability and wind direction
+ALL_METRICS = METRICS + EXTRA_METRICS
+
 # Name of the forecast in the shared state (alert agent keys)
-STATE_KEYS = {metric: metric.lower() for metric in METRICS}
+STATE_KEYS = {metric: metric.lower() for metric in ALL_METRICS}
+
+# Column of the latest observation used by the naive backup forecast
+NAIVE_SOURCE = {
+    "rain_probability": "rain_flag",
+}
 
 
 # ---------------------------------------
@@ -75,10 +81,8 @@ def load_latest_features(feature_store):
         keep="last"
     ).reset_index(drop=True)
 
-    # Same feature engineering as in training
-    features = create_time_features(history.copy())
-    features = create_rolling_features(features)
-    features = create_change_features(features)
+    # Same hourly grid, cleaning and feature code as in training
+    features = build_feature_frame(history, with_targets=False)
 
     latest = features.iloc[-1]
 
@@ -92,9 +96,9 @@ def load_latest_features(feature_store):
             f"(limit {MAX_FEATURE_AGE_HOURS}). Run the data pipeline first."
         )
 
-    print(f"\nLatest features: {latest[TIME_COLUMN]} ({len(history)} rows)")
+    print(f"\nLatest features: {latest[TIME_COLUMN]} ({len(features)} rows)")
 
-    return history, latest, age
+    return features, latest, age
 
 
 def build_hourly(history):
@@ -246,13 +250,15 @@ def predict_sarimax(model_file, hourly, metric):
 def predict_naive(latest, history, metric):
 
     # Fallback: tomorrow will be the same as the latest value
-    value = latest.get(metric)
+    column = NAIVE_SOURCE.get(metric, metric)
+
+    value = latest.get(column)
 
     if pd.isna(value):
         recent = history[
             history[TIME_COLUMN] >= latest[TIME_COLUMN]
             - pd.Timedelta(hours=MAX_FEATURE_AGE_HOURS)
-        ][metric].dropna()
+        ][column].dropna()
 
         value = recent.iloc[-1] if len(recent) else None
 
@@ -262,7 +268,10 @@ def predict_naive(latest, history, metric):
 def limit_value(metric, value):
 
     # Physical limits of each metric
-    upper = 100 if metric == "humidity" else None
+    if metric == "wind_direction":
+        return float(value % 360)
+
+    upper = 100 if metric in ("humidity", "rain_probability") else None
 
     return float(np.clip(value, 0, upper))
 
@@ -361,7 +370,7 @@ def run_forecast_agent(state=None):
 
         forecasts = {
             metric: forecast_metric(registry, metric, latest, history, hourly)
-            for metric in METRICS
+            for metric in ALL_METRICS
         }
 
         forecast_time = latest[TIME_COLUMN]
@@ -396,7 +405,7 @@ def run_forecast_agent(state=None):
         if result["model_type"] == "naive_baseline"
     ]
 
-    status = "ok" if len(available) == len(METRICS) else "partial"
+    status = "ok" if len(available) == len(ALL_METRICS) else "partial"
 
     print("\nForecast (24 hours ahead):")
 
@@ -434,3 +443,4 @@ def run_forecast_agent(state=None):
 if __name__ == "__main__":
 
     run_forecast_agent()
+    store.flush()
