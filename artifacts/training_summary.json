@@ -1,10 +1,10 @@
 {
-  "run_id": "train-20261203205748-f579ed",
+  "run_id": "train-20261204103715-2fdb61",
   "trigger": "daily",
   "request_id": null,
   "status": "failed",
   "rows": 2627,
-  "finished_at": "2026-12-03T21:03:26.669583+00:00",
-  "duration_seconds": 338.6,
+  "finished_at": "2026-12-04T10:39:20.993019+00:00",
+  "duration_seconds": 125.2,
   "decisions": []
 }
