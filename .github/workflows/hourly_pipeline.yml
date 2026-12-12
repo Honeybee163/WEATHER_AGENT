@@ -64,7 +64,7 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Mirror (Hopsworks fallback store) - pull
-        run: scripts/mirror_sync.sh pull
+        run: bash scripts/mirror_sync.sh pull
 
       # Model cache = fallback of the Model Registry (written by training)
       - name: Model cache - restore
@@ -88,7 +88,7 @@ jobs:
 
       - name: Mirror - push
         if: always()
-        run: scripts/mirror_sync.sh push
+        run: bash scripts/mirror_sync.sh push
 
       - name: Upload logs
         if: always()

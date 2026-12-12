@@ -37,10 +37,10 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
       - name: Mirror - pull
-        run: scripts/mirror_sync.sh pull
+        run: bash scripts/mirror_sync.sh pull
       - name: Backfill
         working-directory: BACKEND
         run: python -m src.ingestion.backfill --days "${{ github.event.inputs.days }}"
       - name: Mirror - push
         if: always()
-        run: scripts/mirror_sync.sh push
+        run: bash scripts/mirror_sync.sh push

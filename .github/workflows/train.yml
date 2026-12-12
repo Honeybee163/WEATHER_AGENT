@@ -59,7 +59,7 @@ jobs:
       - run: pip install -r requirements-train.txt
 
       - name: Mirror (Hopsworks fallback store) - pull
-        run: scripts/mirror_sync.sh pull
+        run: bash scripts/mirror_sync.sh pull
 
       - name: Model cache - restore
         uses: actions/cache/restore@v4
@@ -91,7 +91,7 @@ jobs:
 
       - name: Mirror - push
         if: always()
-        run: scripts/mirror_sync.sh push
+        run: bash scripts/mirror_sync.sh push
 
       - name: Commit artifacts, report and README for the dashboard
         if: always()
