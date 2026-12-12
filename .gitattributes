@@ -1,0 +1,2 @@
+*.csv merge=union
+*.log merge=union
