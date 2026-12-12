@@ -389,7 +389,7 @@ when Hopsworks is down.
 
 <!-- AGENT_PERFORMANCE:START -->
 ### Agent performance
-_Generated 2026-12-12 15:57 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-12 16:10 UTC from the Hopsworks Feature Store_
 
 #### LLM calls and failures
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
