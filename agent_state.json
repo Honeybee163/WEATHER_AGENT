@@ -1,0 +1,328 @@
+{
+  "run_id": "20261212-163445-4ae0",
+  "run_trigger": "alert_check",
+  "last_reported_alerts": [
+    "Unhealthy AQI",
+    "High Humidity"
+  ],
+  "last_daily_date": "2026-12-12",
+  "updated_at": "2026-12-12 16:35:47",
+  "forecast": {
+    "temperature": 12.93,
+    "humidity": 90.15,
+    "precipitation": 0.0,
+    "uv_index": 0.0,
+    "aqi": 159.0,
+    "wind_speed": 2.06,
+    "rain_probability": 5.84,
+    "wind_direction": 12.43
+  },
+  "forecast_time": "2026-12-12T16:00:00+00:00",
+  "target_time": "2026-12-13T16:00:00+00:00",
+  "forecast_models": {
+    "temperature": {
+      "model_name": "temperature_model",
+      "model_version": 3,
+      "model_type": "sarimax",
+      "note": null
+    },
+    "humidity": {
+      "model_name": "humidity_model",
+      "model_version": 3,
+      "model_type": "sarimax",
+      "note": null
+    },
+    "precipitation": {
+      "model_name": "rain_model",
+      "model_version": 2,
+      "model_type": "sarimax",
+      "note": null
+    },
+    "uv_index": {
+      "model_name": "uv_model",
+      "model_version": 2,
+      "model_type": "sarimax",
+      "note": null
+    },
+    "AQI": {
+      "model_name": "naive_baseline",
+      "model_version": 0,
+      "model_type": "naive_baseline",
+      "note": "fallback: LSTM needs 48 continuous hourly rows"
+    },
+    "wind_speed": {
+      "model_name": "naive_baseline",
+      "model_version": 0,
+      "model_type": "naive_baseline",
+      "note": "fallback: LSTM needs 48 continuous hourly rows"
+    },
+    "rain_probability": {
+      "model_name": "rain_probability_model",
+      "model_version": 1,
+      "model_type": "random_forest",
+      "note": null
+    },
+    "wind_direction": {
+      "model_name": "wind_direction_model",
+      "model_version": 1,
+      "model_type": "random_forest",
+      "note": null
+    }
+  },
+  "fallback_metrics": [
+    "AQI",
+    "wind_speed"
+  ],
+  "features_age_hours": 0.6,
+  "data_source": "hopsworks+mirror",
+  "hopsworks_status": "ok",
+  "ledger_saved": true,
+  "forecast_status": "ok",
+  "forecast_error": null,
+  "alerts": [
+    "Unhealthy AQI",
+    "High Humidity"
+  ],
+  "alert_details": [
+    {
+      "alert": "Unhealthy AQI",
+      "metric": "aqi",
+      "value": 159.0,
+      "severity": "warning"
+    },
+    {
+      "alert": "High Humidity",
+      "metric": "humidity",
+      "value": 90.15,
+      "severity": "watch"
+    }
+  ],
+  "warnings": {
+    "Unhealthy AQI": {
+      "general_public": "Air quality is poor with an AQI of 159; limit outdoor activities and keep windows closed.",
+      "sensitive_groups": "With an AQI of 159, people with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air\u2011purifying masks if they must go out.",
+      "outdoor_workers": "Workers outdoors should wear protective masks and take frequent breaks in shaded, well\u2011ventilated areas while the AQI remains at 159."
+    },
+    "High Humidity": {
+      "general_public": "Humidity is high at 90.15%; use dehumidifiers or keep indoor spaces ventilated to prevent mold.",
+      "sensitive_groups": "High humidity of 90.15% can worsen breathing problems; stay in cool, dry rooms and stay hydrated.",
+      "outdoor_workers": "Outdoor workers should wear breathable clothing and take regular rest breaks to avoid heat\u2011related discomfort in 90.15% humidity."
+    }
+  },
+  "warning_source": "llm",
+  "alerts_checked_at": "2026-12-12 16:35:04",
+  "alert_status": "ok",
+  "weather_report": "LAHORE WEATHER REPORT\nIssued: 12 Dec 2026, 09:35 PM PKT\nForecast for: 13 Dec 2026, 09:00 PM PKT (about 24 hours ahead)\n\nWeather overview\nThe temperature is expected to be 12.9 \u00b0C with a relative humidity of 90 %. Light winds will blow from the north-north-east (12 degrees) at a speed of 7.4 km/h. The UV Index will be 0, indicating no significant solar radiation risk.\n\nAir quality conditions\nThe Air Quality Index (US AQI) will stand at 159, placing the air quality in the unhealthy range. Residents should be aware that the air is poor and that exposure to outdoor pollutants should be minimized.\n\nRain expectations\nRainfall is forecast at 0.0 mm per hour and the probability of rain is only 6 %. With such a low chance, precipitation is unlikely to affect daily activities.\n\nPublic safety recommendations\nGiven the unhealthy AQI, limit outdoor activities and keep windows closed to reduce inhalation of polluted air. The high humidity of 90 % calls for the use of dehumidifiers or keeping indoor spaces well ventilated to deter mold growth. Follow these precautions to stay comfortable and safe.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
+  "report_source": "llm",
+  "report_generated_at": "2026-12-12 21:35:06",
+  "report_saved": {
+    "local": true,
+    "feature_store": "weather_report_log (store.flush)"
+  },
+  "report_status": "ok",
+  "data_drift": {
+    "features": [
+      {
+        "feature": "temperature",
+        "train_mean": 27.89741626794258,
+        "live_mean": 14.390359281437123,
+        "psi": 8.320432954047972,
+        "ks_statistic": 0.9464114832535885,
+        "ks_p_value": 3.0264899801880587e-177,
+        "drifted": true,
+        "note": null
+      },
+      {
+        "feature": "humidity",
+        "train_mean": 70.49808612440191,
+        "live_mean": 79.32934131736526,
+        "psi": 0.4116562422374898,
+        "ks_statistic": 0.26471650001432545,
+        "ks_p_value": 4.754167498767104e-10,
+        "drifted": true,
+        "note": null
+      },
+      {
+        "feature": "precipitation",
+        "train_mean": 0.08392344497607655,
+        "live_mean": 0.06347305389221558,
+        "psi": 0.010238944746254057,
+        "ks_statistic": 0.03456436409477692,
+        "ks_p_value": 0.9894060595481976,
+        "drifted": false,
+        "note": null
+      },
+      {
+        "feature": "uv_index",
+        "train_mean": 1.3527272727272726,
+        "live_mean": 0.4898203592814372,
+        "psi": 0.9516469356198146,
+        "ks_statistic": 0.1956651290719995,
+        "ks_p_value": 1.1574670242945101e-05,
+        "drifted": true,
+        "note": null
+      },
+      {
+        "feature": "AQI",
+        "train_mean": 159.3133971291866,
+        "live_mean": 161.17964071856287,
+        "psi": 0.30971001516542895,
+        "ks_statistic": 0.16997679282583156,
+        "ks_p_value": 0.00022366415367438874,
+        "drifted": true,
+        "note": null
+      },
+      {
+        "feature": "wind_speed",
+        "train_mean": 1.3715167464114835,
+        "live_mean": 1.4773053892215569,
+        "psi": 0.45551466056949713,
+        "ks_statistic": 0.19449331003065637,
+        "ks_p_value": 1.337632798060005e-05,
+        "drifted": true,
+        "note": null
+      },
+      {
+        "feature": "PM2.5",
+        "train_mean": 153.88555691554467,
+        "live_mean": 161.17964071856287,
+        "psi": 0.4796793455536329,
+        "ks_statistic": 0.2189586555163845,
+        "ks_p_value": 7.39500126902774e-07,
+        "drifted": true,
+        "note": null
+      },
+      {
+        "feature": "PM10",
+        "train_mean": 65.14749082007344,
+        "live_mean": 62.467065868263475,
+        "psi": 0.5493216644604101,
+        "ks_statistic": 0.23791950981757426,
+        "ks_p_value": 5.00005999002858e-08,
+        "drifted": true,
+        "note": null
+      }
+    ],
+    "drifted_features": [
+      "temperature",
+      "humidity",
+      "uv_index",
+      "AQI",
+      "wind_speed",
+      "PM2.5",
+      "PM10"
+    ],
+    "detected": true
+  },
+  "model_drift": {
+    "metrics": [
+      {
+        "metric": "temperature",
+        "validation_mae": 0.4212991824732958,
+        "recent_mae": null,
+        "forecasts": 0,
+        "matched": 0,
+        "drifted": false,
+        "note": "no recent forecasts"
+      },
+      {
+        "metric": "humidity",
+        "validation_mae": 3.556594781743234,
+        "recent_mae": null,
+        "forecasts": 0,
+        "matched": 0,
+        "drifted": false,
+        "note": "no recent forecasts"
+      },
+      {
+        "metric": "precipitation",
+        "validation_mae": 0.0570526535766172,
+        "recent_mae": null,
+        "forecasts": 0,
+        "matched": 0,
+        "drifted": false,
+        "note": "no recent forecasts"
+      },
+      {
+        "metric": "uv_index",
+        "validation_mae": 0.1561295608232599,
+        "recent_mae": null,
+        "forecasts": 0,
+        "matched": 0,
+        "drifted": false,
+        "note": "no recent forecasts"
+      },
+      {
+        "metric": "AQI",
+        "validation_mae": 11.02191190563046,
+        "recent_mae": null,
+        "forecasts": 0,
+        "matched": 0,
+        "drifted": false,
+        "note": "no recent forecasts"
+      },
+      {
+        "metric": "wind_speed",
+        "validation_mae": 0.4260143382011563,
+        "recent_mae": null,
+        "forecasts": 0,
+        "matched": 0,
+        "drifted": false,
+        "note": "no recent forecasts"
+      },
+      {
+        "metric": "rain_probability",
+        "validation_mae": null,
+        "recent_mae": null,
+        "forecasts": 0,
+        "matched": 0,
+        "drifted": false,
+        "note": "no registered model"
+      },
+      {
+        "metric": "wind_direction",
+        "validation_mae": null,
+        "recent_mae": null,
+        "forecasts": 0,
+        "matched": 0,
+        "drifted": false,
+        "note": "no registered model"
+      }
+    ],
+    "drifted_metrics": [],
+    "detected": false
+  },
+  "drift_detected": true,
+  "drift_actions": {
+    "event": {
+      "event_time": "2026-12-12T15:28:52+00:00",
+      "drift_type": "data",
+      "drifted_features": "temperature, humidity, uv_index, AQI, wind_speed, PM2.5, PM10",
+      "drifted_metrics": "",
+      "summary": "Data drift - temperature: PSI 8.32, mean 27.9 (training) -> 14.4 (live) | Data drift - humidity: PSI 0.41, mean 70.5 (training) -> 79.3 (live) | Data drift - uv_index: PSI 0.95, mean 1.4 (training) -> 0.5 (live) | Data drift - AQI: PSI 0.31, mean 159.3 (training) -> 161.2 (live) | Data drift - wind_speed: PSI 0.46, mean 1.4 (training) -> 1.5 (live) | Data drift - PM2.5: PSI 0.48, mean 153.9 (training) -> 161.2 (live) | Data drift - PM10: PSI 0.55, mean 65.1 (training) -> 62.5 (live)"
+    },
+    "event_saved": {
+      "local": true,
+      "feature_store": "drift_log (store.flush)"
+    },
+    "retraining": {
+      "created": true,
+      "request_id": "retrain-20261212152852-cdaa4a",
+      "dispatch": {
+        "ok": false,
+        "note": "GitHub is not configured (GITHUB_TOKEN / GITHUB_REPOSITORY), the daily training run will handle the request"
+      }
+    },
+    "team_alert": {
+      "message": "DRIFT ALERT - AgentWeather (2026-12-12T15:28:52+00:00)\nData drift - temperature: PSI 8.32, mean 27.9 (training) -> 14.4 (live)\nData drift - humidity: PSI 0.41, mean 70.5 (training) -> 79.3 (live)\nData drift - uv_index: PSI 0.95, mean 1.4 (training) -> 0.5 (live)\nData drift - AQI: PSI 0.31, mean 159.3 (training) -> 161.2 (live)\nData drift - wind_speed: PSI 0.46, mean 1.4 (training) -> 1.5 (live)\nData drift - PM2.5: PSI 0.48, mean 153.9 (training) -> 161.2 (live)\nData drift - PM10: PSI 0.55, mean 65.1 (training) -> 62.5 (live)\nRetraining: request retrain-20261212152852-cdaa4a created, GitHub is not configured (GITHUB_TOKEN / GITHUB_REPOSITORY), the daily training run will handle the request",
+      "webhook_sent": false,
+      "issue_opened": false
+    }
+  },
+  "drift_sources": {
+    "observations": "hopsworks+mirror",
+    "reference": "oldest 70 % of the observations"
+  },
+  "drift_status": "ok",
+  "drift_error": null
+}

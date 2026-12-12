@@ -1,0 +1,72 @@
+call_id,call_time,agent,provider,model,attempt,prompt,response,latency_seconds,status,error
+call-20261212163502-94e7ca,2026-12-12 16:35:04+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 12.93 °C
+- humidity: 90.15 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 159.0 AQI
+- wind_speed: 2.06 m/s
+- rain_probability: 5.84 %
+- wind_direction: 12.43 degrees
+
+Triggered alerts: Unhealthy AQI, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Air quality is poor with an AQI of 159; limit outdoor activities and keep windows closed."",
+    ""sensitive_groups"": ""With an AQI of 159, people with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air‑purifying masks if they must go out."",
+    ""outdoor_workers"": ""Workers outdoors should wear protective masks and take frequent breaks in shaded, well‑ventilated areas while the AQI remains at 159.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""Humidity is high at 90.15%; use dehumidifiers or keep indoor spaces ventilated to prevent mold."",
+    ""sensitive_groups"": ""High humidity of 90.15% can worsen breathing problems; stay in cool, dry rooms and stay hydrated."",
+    ""outdoor_workers"": ""Outdoor workers should wear breathable clothing and take regular rest breaks to avoid heat‑related discomfort in 90.15% humidity.""
+  }
+}",1.893,success,
+call-20261212163504-97dda3,2026-12-12 16:35:06+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 12.9 °C
+Air Quality Index (US AQI): 159
+Humidity: 90 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 6 %
+UV Index: 0
+Wind speed: 7.4 km/h
+Wind direction: from the north-north-east (12 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is poor with an AQI of 159; limit outdoor activities and keep windows closed.
+- High Humidity: Humidity is high at 90.15%; use dehumidifiers or keep indoor spaces ventilated to prevent mold.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview
+The temperature is expected to be 12.9 °C with a relative humidity of 90 %. Light winds will blow from the north-north-east (12 degrees) at a speed of 7.4 km/h. The UV Index will be 0, indicating no significant solar radiation risk.
+
+Air quality conditions
+The Air Quality Index (US AQI) will stand at 159, placing the air quality in the unhealthy range. Residents should be aware that the air is poor and that exposure to outdoor pollutants should be minimized.
+
+Rain expectations
+Rainfall is forecast at 0.0 mm per hour and the probability of rain is only 6 %. With such a low chance, precipitation is unlikely to affect daily activities.
+
+Public safety recommendations
+Given the unhealthy AQI, limit outdoor activities and keep windows closed to reduce inhalation of polluted air. The high humidity of 90 % calls for the use of dehumidifiers or keeping indoor spaces well ventilated to deter mold growth. Follow these precautions to stay comfortable and safe.",1.711,success,
