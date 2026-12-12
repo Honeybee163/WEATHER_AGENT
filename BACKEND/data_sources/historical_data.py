@@ -1,8 +1,14 @@
 import os
 import pandas as pd
 
-from data_sources.weather_data import fetch_historical as fetch_weather_history
-from data_sources.air_quality_data import fetch_historical as fetch_aqi_history
+from data_sources.weather_data import (
+    fetch_historical as fetch_weather_history,
+    fetch_recent as fetch_weather_recent,
+)
+from data_sources.air_quality_data import (
+    fetch_historical as fetch_aqi_history,
+    fetch_recent as fetch_aqi_recent,
+)
 
 TIMEZONE = "Asia/Karachi"
 
@@ -13,6 +19,31 @@ HISTORY_DAYS = 90
 
 # The weather archive is published with a delay of about 5 days
 ARCHIVE_DELAY_DAYS = 5
+
+# The last days are taken from the forecast API (past_days), so that there
+# is no 5-day hole between the archive and the first live record
+RECENT_DAYS = ARCHIVE_DELAY_DAYS + 3
+
+
+def fetch_recent_gap():
+
+    # Hourly records of the last days up to the last full hour, or None
+    weather = fetch_weather_recent(RECENT_DAYS)
+
+    if weather is None:
+        return None
+
+    aqi = fetch_aqi_recent(RECENT_DAYS)
+
+    recent = (
+        weather if aqi is None
+        else weather.merge(aqi, on="timestamp", how="left")
+    )
+
+    # Hours in the future are model forecasts, not observations
+    last_hour = pd.Timestamp.now(tz="UTC").floor("h") - pd.Timedelta(hours=1)
+
+    return recent[recent["timestamp"] <= last_hour]
 
 
 def has_historical_data():
@@ -53,6 +84,28 @@ def fetch_historical(days=HISTORY_DAYS):
         on="timestamp",
         how="left"
     )
+
+    # The archive can end with empty rows (the newest hours are not there yet)
+    historical_df = historical_df.loc[
+        :historical_df["temperature"].last_valid_index()
+    ]
+
+    # Close the hole between the end of the archive and now
+    recent = fetch_recent_gap()
+
+    if recent is not None and len(recent):
+
+        recent = recent[recent["timestamp"] > historical_df["timestamp"].max()]
+
+        if len(recent):
+            historical_df = pd.concat(
+                [historical_df, recent], ignore_index=True
+            )
+            print(f"Recent hours added (no archive delay): {len(recent)}")
+
+    else:
+        print("WARNING: recent hours not available, the archive ends "
+              f"{ARCHIVE_DELAY_DAYS} days ago.")
 
     historical_df["timestamp"] = (
         historical_df["timestamp"].dt.tz_convert(TIMEZONE)

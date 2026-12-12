@@ -34,10 +34,19 @@ def latest_requests():
     if requests_df.empty:
         return requests_df
 
-    # Same request id = same row, the newest row is its current status
-    return requests_df.sort_values("requested_at").drop_duplicates(
+    # Same request id = same row, the newest row is its current status.
+    # A finished row has a completion time, a pending row has none: the
+    # empty time sorts first, so "done" wins over "pending" even when the
+    # rows come back in another order (merged mirror files).
+    requests_df = requests_df.copy()
+
+    requests_df["_rank"] = requests_df["completed_at"].notna().astype(int)
+
+    return requests_df.sort_values(
+        ["requested_at", "_rank"], kind="stable"
+    ).drop_duplicates(
         subset=["request_id"], keep="last"
-    ).reset_index(drop=True)
+    ).drop(columns="_rank").reset_index(drop=True)
 
 
 def pending_requests():

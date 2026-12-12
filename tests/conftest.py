@@ -7,6 +7,10 @@ sys.path.insert(0, os.path.join(HERE, "..", "BACKEND"))
 
 # Tests never talk to Hopsworks, Groq or GitHub
 os.environ["DISABLE_HOPSWORKS"] = "1"
+# The tests must not write into the real log file of the project
+import tempfile
+os.environ["AGENT_LOG_PATH"] = os.path.join(tempfile.mkdtemp(), "agents.log")
+os.environ["LLM_DISABLED"] = ""
 # Set (empty) before the code is imported, so that load_dotenv() does not
 # put the keys of a local .env file into the tests
 for name in ("GROQ_API_KEY", "HOPSWORKS_API_KEY", "GITHUB_TOKEN",

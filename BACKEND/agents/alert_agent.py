@@ -1,3 +1,4 @@
+import os
 import json
 import re
 from datetime import datetime
@@ -376,7 +377,8 @@ def build_prompt(forecast, alerts):
             "role": "system",
             "content": (
                 "You write short public safety warnings for the people "
-                "of Lahore, Pakistan. Use simple, calm and clear "
+                f"of {os.getenv('CITY_NAME', '').strip() or 'Lahore'}. "
+                "Use simple, calm and clear "
                 "language. Use only the numbers you are given, and write "
                 "no other numbers."
             )

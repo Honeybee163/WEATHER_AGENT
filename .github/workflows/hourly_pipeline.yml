@@ -1,9 +1,13 @@
 name: Hourly ingestion and agents
 
-# Every hour: fetch OpenWeather + AQICN -> Feature Store -> LangGraph workflow
-# (Forecast Agent -> Alert Agent -> Weather Report Agent when needed;
-#  the first run after 07:00 Pakistan time is the daily run with the
-#  Weather Report Agent and the Drift Agent).
+# Every hour: fetch OpenWeather + AQICN -> Feature Store (+ local mirror)
+# -> LangGraph workflow (Forecast Agent -> Alert Agent -> Weather Report
+# Agent when needed; the first run after 07:00 Pakistan time is the daily
+# run with the Weather Report Agent and the Drift Agent).
+#
+# Hopsworks fallback: every observation and every log row is also written
+# to the mirror (branch `data-mirror`). If Hopsworks is down the run still
+# works and the rows are sent to Hopsworks by the next successful run.
 
 on:
   schedule:
@@ -14,10 +18,13 @@ on:
         description: "auto, daily or alert_check"
         default: "auto"
 
-# actions: write lets the Drift Agent start the training workflow
+# contents: write  -> push the mirror branch
+# actions: write   -> the Drift Agent starts the training workflow
+# issues: write    -> the Drift Agent opens an issue to alert the team
 permissions:
-  contents: read
+  contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: hourly-pipeline
@@ -29,6 +36,9 @@ jobs:
     timeout-minutes: 30
     env:
       PYTHONPATH: BACKEND
+      # paths are relative to BACKEND (the working directory of the steps)
+      MIRROR_DIR: ../mirror
+      MODEL_CACHE_DIR: ../model-cache
       CITY_NAME: ${{ secrets.CITY_NAME }}
       LATITUDE: ${{ secrets.LATITUDE }}
       LONGITUDE: ${{ secrets.LONGITUDE }}
@@ -41,7 +51,6 @@ jobs:
       GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
       TEAM_WEBHOOK_URL: ${{ secrets.TEAM_WEBHOOK_URL }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DRIFT_REFERENCE_PATH: artifacts/drift_reference.json
       TF_CPP_MIN_LOG_LEVEL: "3"
     steps:
       - uses: actions/checkout@v4
@@ -54,13 +63,32 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Mirror (Hopsworks fallback store) - pull
+        run: scripts/mirror_sync.sh pull
+
+      # Model cache = fallback of the Model Registry (written by training)
+      - name: Model cache - restore
+        uses: actions/cache/restore@v4
+        with:
+          path: model-cache
+          key: models-none
+          restore-keys: models-
+
       - name: Hourly ingestion
+        id: ingest
+        continue-on-error: true
         working-directory: BACKEND
         run: python -m src.ingestion.main
 
+      # Runs even when the APIs failed: forecasts are made from the newest
+      # data that exists, and the failure is visible in the logs
       - name: Agents (LangGraph workflow)
         working-directory: BACKEND
         run: python -m agents.workflow --trigger "${{ github.event.inputs.trigger || 'auto' }}"
+
+      - name: Mirror - push
+        if: always()
+        run: scripts/mirror_sync.sh push
 
       - name: Upload logs
         if: always()
@@ -69,5 +97,11 @@ jobs:
           name: logs-${{ github.run_id }}
           path: |
             BACKEND/logs/
-            BACKEND/data/processed/logs/
+            mirror/tables/
           retention-days: 7
+
+      - name: Fail the run when the ingestion failed
+        if: steps.ingest.outcome == 'failure'
+        run: |
+          echo "::error::Ingestion failed (APIs down?). Agents ran on the newest stored data."
+          exit 1

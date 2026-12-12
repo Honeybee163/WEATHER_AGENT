@@ -2,6 +2,10 @@ name: Training
 
 # Daily at 02:00 Pakistan time and whenever the Drift Agent asks for it
 # (the Drift Agent calls the workflow_dispatch API with reason=drift).
+#
+# Hopsworks fallback: if the Model Registry is down, the champion rule runs
+# against the model cache (restored from the last run) and the new models are
+# cached for the Forecast Agent.
 
 on:
   schedule:
@@ -20,6 +24,8 @@ on:
 
 permissions:
   contents: write
+  actions: write
+  issues: write
 
 concurrency:
   group: training
@@ -31,10 +37,14 @@ jobs:
     timeout-minutes: 90
     env:
       PYTHONPATH: .
+      MIRROR_DIR: ../mirror
+      MODEL_CACHE_DIR: ../model-cache
       CITY_NAME: ${{ secrets.CITY_NAME }}
       HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
       HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
       HOPSWORKS_HOSTNAME_VERIFICATION: "False"
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ARTIFACT_DIR: ../artifacts
       TF_CPP_MIN_LOG_LEVEL: "3"
     steps:
@@ -48,6 +58,16 @@ jobs:
 
       - run: pip install -r requirements-train.txt
 
+      - name: Mirror (Hopsworks fallback store) - pull
+        run: scripts/mirror_sync.sh pull
+
+      - name: Model cache - restore
+        uses: actions/cache/restore@v4
+        with:
+          path: model-cache
+          key: models-none
+          restore-keys: models-
+
       - name: Train, evaluate, register
         working-directory: BACKEND
         run: |
@@ -57,16 +77,32 @@ jobs:
             --reason "${{ github.event.inputs.reason || 'daily' }}" \
             --request-id "${{ github.event.inputs.request_id }}" $PLOTS
 
-      - name: Commit artifacts for the dashboard
+      - name: Model cache - save
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: model-cache
+          key: models-${{ github.run_id }}
+
+      - name: Agent performance report (docs + README)
+        if: always()
+        working-directory: BACKEND
+        run: python -m reports.build_report || echo "::warning::report not built"
+
+      - name: Mirror - push
+        if: always()
+        run: scripts/mirror_sync.sh push
+
+      - name: Commit artifacts, report and README for the dashboard
         if: always()
         run: |
           git config user.name "agentweather-bot"
           git config user.email "agentweather-bot@users.noreply.github.com"
-          git add artifacts
+          git add artifacts docs README.md
           if git diff --cached --quiet; then
             echo "No artifact changes"
           else
-            git commit -m "Update dashboard artifacts [skip ci]"
+            git commit -m "Update dashboard artifacts and report [skip ci]"
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push
           fi
 
@@ -77,6 +113,6 @@ jobs:
           name: training-logs-${{ github.run_id }}
           path: |
             BACKEND/logs/
-            BACKEND/data/processed/logs/
             BACKEND/data/processed/model_comparison_report.md
+            mirror/tables/
           retention-days: 14

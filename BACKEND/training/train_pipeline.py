@@ -24,12 +24,8 @@ from dotenv import load_dotenv
 
 from monitoring import store
 from feature_engineering.f_engineering import build_feature_frame
-from feature_store.hopsworks_feature_store import (
-    FEATURE_COLUMNS,
-    FEATURE_GROUP_NAME,
-    FEATURE_GROUP_VERSION,
-    TIME_COLUMN,
-)
+from feature_store import fallback
+from feature_store.hopsworks_feature_store import write_engineered_features
 from training.retraining_requests import (
     complete_request,
     pending_requests,
@@ -52,34 +48,42 @@ MIN_ROWS = 24 * 7 + 48
 
 def load_observations(local=False):
 
-    if local or not store.fs_enabled():
+    # Hopsworks Feature Store + local mirror. Without Hopsworks (not
+    # configured, down) the mirror alone is used, see feature_store/fallback.
+    if local:
 
         if not os.path.exists(LOCAL_OBSERVATIONS_PATH):
-            raise FileNotFoundError(
-                f"No Hopsworks connection and no {LOCAL_OBSERVATIONS_PATH}"
-            )
+            raise FileNotFoundError(f"No {LOCAL_OBSERVATIONS_PATH}")
 
         print(f"\nObservations from the local file: {LOCAL_OBSERVATIONS_PATH}")
 
-        return pd.read_csv(LOCAL_OBSERVATIONS_PATH)
+        return pd.read_csv(LOCAL_OBSERVATIONS_PATH), "local_file"
 
-    feature_store = store.get_project().get_feature_store()
+    return fallback.load_observations()
 
-    group = feature_store.get_feature_group(
-        FEATURE_GROUP_NAME,
-        version=FEATURE_GROUP_VERSION
-    )
 
-    observations = group.read()
+def publish_engineered_features(frame):
 
-    # Back to the column names of the data pipeline
-    observations = observations.rename(
-        columns={new: old for old, new in FEATURE_COLUMNS.items()}
-    )
+    # Features and targets of the whole history go to the Feature Store
+    # (the newest 24 hours have no target: forecasting only). Not essential:
+    # a failure is only reported.
+    if not store.fs_enabled():
+        return False
 
-    print(f"\nObservations from the Feature Store: {len(observations)} rows")
+    try:
+        return write_engineered_features(
+            store.get_project().get_feature_store(), frame
+        )
 
-    return observations
+    except Exception as error:
+
+        print(f"WARNING: engineered features not published - {error}")
+
+        store.log_fallback(
+            "training", "Hopsworks engineered feature group", "skipped", error
+        )
+
+        return False
 
 
 # ---------------------------------------
@@ -118,8 +122,10 @@ def run_training(trigger="daily", request_id=None, local=False,
 
     status, decisions, rows = "failed", None, 0
 
+    data_source = None
+
     try:
-        observations = load_observations(local)
+        observations, data_source = load_observations(local)
 
         frame = build_feature_frame(observations, with_targets=True)
 
@@ -140,6 +146,8 @@ def run_training(trigger="daily", request_id=None, local=False,
             f"({frame['timestamp'].min():%Y-%m-%d} -> "
             f"{frame['timestamp'].max():%Y-%m-%d})"
         )
+
+        publish_engineered_features(frame)
 
         # Time-based split and the naive baseline
         from models.baseline_model import run_baseline
@@ -164,9 +172,10 @@ def run_training(trigger="daily", request_id=None, local=False,
         from models.model_comparison import run_comparison
         run_step("Model comparison and SHAP", run_comparison, required=True)
 
-        # Model Registry: champion rule
-        if skip_registry or not store.fs_enabled():
-            print("\nModel Registry skipped (no Hopsworks connection).")
+        # Model Registry: champion rule. Without Hopsworks the same rule
+        # runs against the model cache (feature_store/model_registry.py).
+        if skip_registry:
+            print("\nModel Registry skipped (--skip-registry).")
 
         else:
             from feature_store.model_registry import run_model_registry
@@ -238,6 +247,8 @@ def run_training(trigger="daily", request_id=None, local=False,
             "request_id": request_id,
             "status": status,
             "rows": rows,
+            "data_source": data_source,
+            "hopsworks_status": store.hopsworks_status(),
             "finished_at": pd.Timestamp.now(tz="UTC").isoformat(),
             "duration_seconds": round(duration, 1),
             "decisions": json.loads(decisions_json),

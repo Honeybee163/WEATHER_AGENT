@@ -1,15 +1,16 @@
 # Hourly workflow: ingestion + Forecast / Alert / Weather Report / Drift agents
-pandas
+pandas>=2.2
 numpy
 requests
 scikit-learn
 scipy
 joblib
-statsmodels
+statsmodels>=0.14
 python-dotenv
 hopsworks[python]==5.2.3
 deltalake
 langgraph
 groq
+tabulate
 # Needed when the best model of a metric is the LSTM
 tensorflow-cpu

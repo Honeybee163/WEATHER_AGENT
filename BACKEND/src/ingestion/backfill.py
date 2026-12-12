@@ -1,8 +1,11 @@
 """
 Historical backfill: runs the SAME feature code for past dates and
-stores the hourly records in the Hopsworks Feature Store. Targets
-(+24 hours) are created later from this history by the training pipeline,
-the newest 24 hours have no target and are used for forecasting only.
+stores the hourly records in the Hopsworks Feature Store (and in the local
+mirror, which is the fallback when Hopsworks is down).
+
+Targets (+24 hours) are created with the same function as in training
+(create_targets, exact-timestamp shift). The newest 24 hours have no
+target and are used for forecasting only.
 
     python -m src.ingestion.backfill --days 90
 """
@@ -14,12 +17,16 @@ import pandas as pd
 
 from data_sources.historical_data import fetch_historical
 from data_cleaning.cleaning import clean_dataframe
+from feature_engineering.f_engineering import build_feature_frame
 from feature_store.hopsworks_feature_store import (
     connect_to_hopsworks,
     create_feature_group,
     insert_features,
     prepare_features,
+    write_engineered_features,
 )
+from feature_store import fallback
+from monitoring import store
 
 
 def run_backfill(days=90):
@@ -46,9 +53,45 @@ def run_backfill(days=90):
 
     features = prepare_features(history)
 
-    group = create_feature_group(connect_to_hopsworks())
+    # 1. Mirror first (fallback copy)
+    rows = fallback.save_to_mirror(features)
 
-    insert_features(group, features)
+    print(f"Backfill saved to the local mirror ({rows} rows)")
+
+    # 2. Feature Store: observations, then engineered features + targets
+    try:
+        if not store.fs_enabled():
+            raise RuntimeError("Hopsworks is not configured")
+
+        feature_store = connect_to_hopsworks()
+
+        insert_features(create_feature_group(feature_store), features)
+
+        frame = build_feature_frame(
+            features.rename(columns=fallback.PIPELINE_NAMES),
+            with_targets=True
+        )
+
+        write_engineered_features(feature_store, frame)
+
+        fallback.clear_unsynced()
+
+    except Exception as error:
+
+        fallback.mark_unsynced(features["timestamp"].min())
+
+        reason = f"{type(error).__name__}: {error}"
+
+        print(
+            "::warning::Hopsworks backfill failed, the history is in the "
+            f"local mirror and is sent by the next hourly run - {reason}"
+        )
+
+        store.log_fallback(
+            "backfill", "Hopsworks Feature Store", "local mirror", reason
+        )
+
+    store.flush()
 
     print(f"\nBackfill completed: {len(features)} rows")
 

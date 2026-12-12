@@ -307,7 +307,7 @@ def run_extra_models():
 
         model, result, naive_scores, metric_predictions = output
 
-        joblib.dump(model, f"{MODEL_DIR}/rf_{metric}.joblib")
+        joblib.dump(model, f"{MODEL_DIR}/rf_{metric}.joblib", compress=3)
 
         results.append(result)
 

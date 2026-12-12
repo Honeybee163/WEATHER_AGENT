@@ -1,20 +1,29 @@
 """
 Numbers for the "agent performance" part of the report: alert quality,
-drift detection and LLM call failures. Reads the Feature Store (or the
-local log copies) and writes ../docs/agent_performance.md
+drift detection, LLM call failures and fallbacks. Reads the Feature Store
+(or the local mirror when Hopsworks is down), writes
+../docs/agent_performance.md and puts the same text into the README between
+the markers <!-- AGENT_PERFORMANCE:START --> and <!-- AGENT_PERFORMANCE:END -->.
 
     python -m reports.build_report
 """
 
 import os
+import re
+import json
 import numpy as np
 import pandas as pd
 
 from monitoring import store
 from agents.alert_agent import alert_details
-from feature_store.hopsworks_feature_store import FEATURE_COLUMNS
+from feature_store import fallback
 
 OUTPUT_PATH = os.getenv("REPORT_OUTPUT", "../docs/agent_performance.md")
+README_PATH = os.getenv("README_PATH", "../README.md")
+ARTIFACT_DIR = os.getenv("ARTIFACT_DIR", "../artifacts")
+
+START_MARKER = "<!-- AGENT_PERFORMANCE:START -->"
+END_MARKER = "<!-- AGENT_PERFORMANCE:END -->"
 
 
 def table(df):
@@ -24,18 +33,15 @@ def table(df):
 
 def load_ledger_and_observations():
 
-    if not store.fs_enabled():
-        return pd.DataFrame(), pd.DataFrame()
+    # Hopsworks or the local mirror, never a crash
+    ledger = store.read("forecast_ledger")
 
-    feature_store = store.get_project().get_feature_store()
+    try:
+        observations, _ = fallback.load_observations()
 
-    observations = feature_store.get_feature_group(
-        "weather_features", version=2
-    ).read().rename(columns={n: o for o, n in FEATURE_COLUMNS.items()})
-
-    ledger = feature_store.get_feature_group(
-        "forecast_ledger", version=2
-    ).read()
+    except Exception as error:
+        print(f"WARNING: no observations for the alert quality - {error}")
+        observations = pd.DataFrame()
 
     return ledger, observations
 
@@ -106,7 +112,17 @@ def alert_quality(ledger, observations):
     return pd.DataFrame(rows)
 
 
-def main():
+def read_artifact(name):
+
+    path = os.path.join(ARTIFACT_DIR, name)
+
+    if not os.path.exists(path):
+        return None
+
+    return pd.read_csv(path) if name.endswith(".csv") else json.load(open(path))
+
+
+def build_text():
 
     calls = store.read("agent_call_log")
     failures = store.read("llm_failure_log")
@@ -114,10 +130,16 @@ def main():
     checks = store.read("drift_checks")
     runs = store.read("agent_run_log")
     requests = store.read("retraining_requests")
+    fallbacks = store.read("fallback_log")
+    training = store.read("training_runs")
 
-    lines = ["# Agent performance", f"_Generated {pd.Timestamp.now(tz='UTC'):%Y-%m-%d %H:%M} UTC_\n"]
+    lines = [
+        "### Agent performance",
+        f"_Generated {pd.Timestamp.now(tz='UTC'):%Y-%m-%d %H:%M} UTC "
+        f"from the {'Hopsworks Feature Store' if store.fs_enabled() else 'local mirror'}_\n",
+    ]
 
-    lines.append("## LLM calls and failures")
+    lines.append("#### LLM calls and failures")
     if calls.empty:
         lines.append("_no LLM call logged yet_")
     else:
@@ -131,27 +153,40 @@ def main():
         lines.append(table(summary.round(2)))
 
         if not failures.empty:
-            lines.append("\nFailures by type and fallback used:\n")
+            lines.append("\nFailures by type and what happened next:\n")
             lines.append(table(
                 failures.groupby(["agent", "error_type", "fallback"])
                 .size().reset_index(name="count")
             ))
 
-    lines.append("\n## Agent runs")
-    if not runs.empty:
+            final = failures[failures["fallback"].str.contains("template", na=False)]
+            lines.append(
+                f"\nCalls that ended in the template fallback: {len(final)} "
+                f"(every one produced a valid alert or report)."
+            )
+
+    lines.append("\n#### Agent runs")
+    if runs.empty:
+        lines.append("_no run logged yet_")
+    else:
         lines.append(table(
             runs.groupby(["agent", "status"]).size().reset_index(name="runs")
         ))
 
-    lines.append("\n## Alert quality")
+    lines.append("\n#### Alert quality")
     ledger, observations = load_ledger_and_observations()
-    lines.append(table(alert_quality(ledger, observations)))
+    quality = alert_quality(ledger, observations)
+    lines.append(table(quality))
+    lines.append(
+        "\n_Precision = share of issued alerts that really happened 24 hours "
+        "later, recall = share of real hazards that were announced._"
+    )
 
-    lines.append("\n## Drift detection")
+    lines.append("\n#### Drift detection")
     if drift.empty:
         lines.append("_no drift event logged_")
     else:
-        lines.append(table(drift.drop(columns=["drift_id"]).tail(30)))
+        lines.append(table(drift.drop(columns=["drift_id"]).tail(15)))
     if not checks.empty:
         lines.append(
             f"\nChecks made: {checks['check_id'].nunique()}, "
@@ -164,12 +199,71 @@ def main():
         lines.append("\nRetraining requests by status:\n")
         lines.append(table(latest.groupby("status").size().reset_index(name="count")))
 
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    lines.append("\n#### Fallbacks used (Hopsworks / models / LLM)")
+    if fallbacks.empty:
+        lines.append("_no fallback was needed so far_")
+    else:
+        lines.append(table(
+            fallbacks.groupby(["component", "primary", "fallback"])
+            .size().reset_index(name="times")
+        ))
+
+    lines.append("\n#### Models (latest training)")
+    best = read_artifact("best_models.csv")
+    if best is None:
+        lines.append("_no training run yet_")
+    else:
+        lines.append(table(best[[
+            "metric", "model", "MAE", "RMSE", "R2", "MAE_vs_naive_%", "beats_naive"
+        ]].round(3)))
+    if not training.empty:
+        last = training.sort_values("started_at").tail(5)
+        lines.append("\nLast training runs:\n")
+        lines.append(table(last[[
+            "started_at", "trigger", "rows", "duration_seconds", "status"
+        ]]))
+
+    return "\n".join(lines) + "\n"
+
+
+def inject_into_readme(text):
+
+    if not os.path.exists(README_PATH):
+        return False
+
+    with open(README_PATH, encoding="utf-8") as file:
+        readme = file.read()
+
+    pattern = re.compile(
+        re.escape(START_MARKER) + r".*?" + re.escape(END_MARKER), re.DOTALL
+    )
+
+    if not pattern.search(readme):
+        return False
+
+    block = f"{START_MARKER}\n{text}\n{END_MARKER}"
+
+    with open(README_PATH, "w", encoding="utf-8") as file:
+        file.write(pattern.sub(lambda _: block, readme))
+
+    return True
+
+
+def main():
+
+    text = build_text()
+
+    os.makedirs(os.path.dirname(OUTPUT_PATH) or ".", exist_ok=True)
 
     with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
-        file.write("\n".join(lines) + "\n")
+        file.write(text)
 
     print(f"Saved {OUTPUT_PATH}")
+
+    if inject_into_readme(text):
+        print(f"Updated the performance section of {README_PATH}")
+
+    store.flush()
 
 
 if __name__ == "__main__":

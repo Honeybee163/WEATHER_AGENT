@@ -1,18 +1,24 @@
 """
-Data of the dashboard.
+Data of the dashboard, with a fallback chain.
 
-Live mode: reads the Hopsworks Feature Store (needs HOPSWORKS_API_KEY and
-HOPSWORKS_PROJECT in the Streamlit secrets or the environment).
-Demo mode: without keys the dashboard shows synthetic demo data, clearly
-marked, so it can be tried and tested without any account.
+1. live    : the Hopsworks Feature Store (needs HOPSWORKS_API_KEY and
+             HOPSWORKS_PROJECT in the Streamlit secrets or the environment).
+2. mirror  : when Hopsworks cannot be reached, the real data of the GitHub
+             branch `data-mirror` (written by every hourly run). Needs
+             GITHUB_REPOSITORY (owner/name), and GITHUB_TOKEN for a private
+             repository.
+3. demo    : synthetic data, clearly marked, so the dashboard can be tried
+             and tested without any account.
 """
 
 import os
 import json
 from pathlib import Path
 
+import io
 import numpy as np
 import pandas as pd
+import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "artifacts"
@@ -20,8 +26,14 @@ DEMO_ARTIFACTS = Path(__file__).resolve().parent / "demo_artifacts"
 
 TABLES = [
     "agent_call_log", "llm_failure_log", "drift_log", "drift_checks",
-    "agent_run_log", "alert_log", "training_runs",
+    "agent_run_log", "alert_log", "training_runs", "fallback_log",
+    "weather_report_log",
 ]
+
+MIRROR_BRANCH = "data-mirror"
+
+# Used when GITHUB_REPOSITORY is not set in the secrets
+DEFAULT_REPOSITORY = "Honeybee163/WEATHER_AGENT"
 
 TIMEZONE = "Asia/Karachi"
 
@@ -45,6 +57,12 @@ def secret(name):
         pass
 
     return os.getenv(name, "")
+
+
+def mirror_enabled():
+
+    # The mirror needs no key for a public repository
+    return os.getenv("DISABLE_MIRROR") != "1"
 
 
 def live_enabled():
@@ -125,6 +143,73 @@ def load_live():
             data[table] = pd.DataFrame()
 
     data["mode"] = "live"
+
+    return data
+
+
+# ---------------------------------------
+# GitHub mirror (fallback of Hopsworks)
+# ---------------------------------------
+
+def mirror_get(path):
+
+    # MIRROR_LOCAL_DIR: a local copy of the mirror (development, tests)
+    local = os.getenv("MIRROR_LOCAL_DIR")
+
+    if local:
+        return (Path(local) / path).read_text(encoding="utf-8")
+
+    repository = secret("GITHUB_REPOSITORY").strip() or DEFAULT_REPOSITORY
+
+    token = secret("GITHUB_TOKEN").strip()
+
+    headers = {"Authorization": f"token {token}"} if token else {}
+
+    response = requests.get(
+        f"https://raw.githubusercontent.com/{repository}/{MIRROR_BRANCH}/{path}",
+        headers=headers,
+        timeout=20
+    )
+
+    response.raise_for_status()
+
+    return response.text
+
+
+def mirror_csv(path, required=False):
+
+    try:
+        return pd.read_csv(io.StringIO(mirror_get(path)))
+
+    except Exception:
+
+        if required:
+            raise
+
+        return pd.DataFrame()
+
+
+def load_mirror():
+
+    data = {}
+
+    observations = mirror_csv("observations.csv", required=True)
+
+    data["observations"] = observations.sort_values(
+        "timestamp"
+    ).reset_index(drop=True)
+
+    try:
+        data["state"] = json.loads(mirror_get("agent_state.json"))
+    except Exception:
+        data["state"] = {}
+
+    data["ledger"] = mirror_csv("tables/forecast_ledger.csv")
+
+    for table in TABLES:
+        data[table] = mirror_csv(f"tables/{table}.csv")
+
+    data["mode"] = "mirror"
 
     return data
 

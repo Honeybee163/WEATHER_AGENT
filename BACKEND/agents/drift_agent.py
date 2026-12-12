@@ -7,19 +7,9 @@ from datetime import datetime
 from dotenv import load_dotenv
 from scipy.stats import ks_2samp
 
-from feature_store.hopsworks_feature_store import (
-    FEATURE_COLUMNS,
-    FEATURE_GROUP_NAME,
-    FEATURE_GROUP_VERSION,
-    TIME_COLUMN
-)
-from feature_store.model_registry import (
-    MODEL_NAMES,
-    LEDGER_NAME,
-    LEDGER_VERSION,
-    connect_to_hopsworks,
-    get_champion
-)
+from feature_store import fallback, model_cache
+from feature_store.hopsworks_feature_store import TIME_COLUMN
+from feature_store.model_registry import MODEL_NAMES, get_champion
 from models.baseline_model import METRICS, TIMEZONE
 from models.extra_models import EXTRA_METRICS, angle_difference
 from agents.shared_state import get_logger, load_state, update_state
@@ -58,10 +48,21 @@ MATCH_TOLERANCE = pd.Timedelta("30min")
 # also above a minimum error that matters for the metric
 MODEL_DRIFT_RATIO = 2.0
 
-# Reference data of the training period (written by the training run)
-DRIFT_REFERENCE_PATH = os.getenv(
-    "DRIFT_REFERENCE_PATH", "../artifacts/drift_reference.json"
-)
+# Reference data of the training period (written by the training run).
+# The first existing file is used (the folder differs between a local run
+# in BACKEND/ and a run from the repository root).
+DRIFT_REFERENCE_CANDIDATES = [
+    path for path in (
+        os.getenv("DRIFT_REFERENCE_PATH"),
+        "../artifacts/drift_reference.json",
+        "artifacts/drift_reference.json",
+    ) if path
+]
+
+# Before the first training run there is no reference file: the oldest part
+# of the observations is the reference (the training period is the oldest
+# 70 % of the data)
+FALLBACK_REFERENCE_SHARE = 0.70
 
 # Features checked for data drift (live values against training values)
 DRIFT_FEATURES = METRICS + ["PM2.5", "PM10"]
@@ -79,11 +80,8 @@ MIN_ERROR = {
     "wind_speed": 1.0,
 }
 
-DRIFT_FEATURE_GROUP = "drift_events"
-DRIFT_FEATURE_GROUP_VERSION = 1
-
-DRIFT_EVENTS_PATH = "data/processed/drift_events.csv"
-TEAM_ALERTS_PATH = "data/processed/team_alerts.log"
+DRIFT_EVENTS_PATH = os.path.join(store.MIRROR_DIR, "drift_events.csv")
+TEAM_ALERTS_PATH = os.path.join(store.MIRROR_DIR, "team_alerts.log")
 
 # Optional Slack / Discord webhook for the team alert
 TEAM_WEBHOOK_URL = os.getenv("TEAM_WEBHOOK_URL")
@@ -106,29 +104,45 @@ def to_utc(series):
     ).astype("datetime64[ns, UTC]")
 
 
-def load_reference():
+def load_reference(observations=None):
 
-    if not os.path.exists(DRIFT_REFERENCE_PATH):
+    for path in DRIFT_REFERENCE_CANDIDATES:
+
+        if os.path.exists(path):
+
+            with open(path, encoding="utf-8") as file:
+                reference = json.load(file)["values"]
+
+            return pd.DataFrame(
+                {col: pd.Series(v) for col, v in reference.items()}
+            ), f"training reference ({path})"
+
+    # Fallback: no training run has written the reference yet
+    if observations is None or len(observations) < 24 * 14:
         raise FileNotFoundError(
-            f"{DRIFT_REFERENCE_PATH} not found, run the training pipeline first"
+            "drift_reference.json not found and too few observations for a "
+            "fallback reference, run the training pipeline first"
         )
 
-    with open(DRIFT_REFERENCE_PATH, encoding="utf-8") as file:
-        reference = json.load(file)["values"]
+    cut = int(len(observations) * FALLBACK_REFERENCE_SHARE)
 
-    return pd.DataFrame({col: pd.Series(v) for col, v in reference.items()})
-
-
-def load_observations(feature_store):
-
-    feature_group = feature_store.get_feature_group(
-        FEATURE_GROUP_NAME,
-        version=FEATURE_GROUP_VERSION
+    logger.warning(
+        "No drift_reference.json: the oldest 70 % of the observations are "
+        "the reference."
     )
 
-    observations = feature_group.read().rename(
-        columns={new: old for old, new in FEATURE_COLUMNS.items()}
+    store.log_fallback(
+        "drift_agent", "drift_reference.json",
+        "oldest 70 % of the observations", "file not found"
     )
+
+    return observations.iloc[:cut], "oldest 70 % of the observations"
+
+
+def load_observations(feature_store=None):
+
+    # Hopsworks + local mirror (see feature_store/fallback.py)
+    observations, source = fallback.load_observations(feature_store)
 
     observations[TIME_COLUMN] = to_utc(observations[TIME_COLUMN])
 
@@ -138,7 +152,28 @@ def load_observations(feature_store):
         (observations["precipitation"] >= 0.1) * 100.0
     ).where(observations["precipitation"].notna())
 
-    return observations.sort_values(TIME_COLUMN).reset_index(drop=True)
+    return observations.sort_values(TIME_COLUMN).reset_index(drop=True), source
+
+
+def champion_of(registry, metric):
+
+    # Registry champion, or the cached champion when the registry is down
+    if registry is not None:
+
+        try:
+            champion = get_champion(registry, MODEL_NAMES[metric])
+
+            if champion is not None:
+                return champion
+
+        except Exception as error:
+
+            store.log_fallback(
+                f"drift.{metric}", "Hopsworks Model Registry",
+                "local model cache", error
+            )
+
+    return model_cache.cached_champion(metric)
 
 
 # ---------------------------------------
@@ -267,7 +302,7 @@ def detect_model_drift(registry, observations, ledger):
 
         metrics.append(row)
 
-        champion = get_champion(registry, MODEL_NAMES[metric])
+        champion = champion_of(registry, metric)
 
         if champion is None:
             row["note"] = "no registered model"
@@ -276,6 +311,10 @@ def detect_model_drift(registry, observations, ledger):
         row["validation_mae"] = to_float(
             champion.training_metrics.get("MAE")
         )
+
+        if row["validation_mae"] is None:
+            row["note"] = "champion has no validation MAE"
+            continue
 
         # Forecasts of the current champion only (not the naive fallback)
         forecasts = ledger[
@@ -368,11 +407,12 @@ def describe_drift(data_drift, model_drift):
 
 def record_event(event):
 
-    os.makedirs("data/processed", exist_ok=True)
+    # Local copy in the mirror. The Feature Store copy of every drift event
+    # is the table `drift_log` (log_drift_events), sent by store.flush().
+    os.makedirs(os.path.dirname(DRIFT_EVENTS_PATH) or ".", exist_ok=True)
 
     record = pd.DataFrame([event])
 
-    # Local copy: the event is kept even when Hopsworks is down
     record.to_csv(
         DRIFT_EVENTS_PATH,
         mode="a",
@@ -380,28 +420,7 @@ def record_event(event):
         index=False
     )
 
-    try:
-        feature_store = connect_to_hopsworks().get_feature_store()
-
-        feature_group = feature_store.get_or_create_feature_group(
-            name=DRIFT_FEATURE_GROUP,
-            version=DRIFT_FEATURE_GROUP_VERSION,
-            description="Data drift and model drift events",
-            primary_key=["event_time"],
-            event_time="event_time"
-        )
-
-        feature_group.insert(
-            record.assign(event_time=to_utc(record["event_time"])),
-            write_options={"wait_for_job": True}
-        )
-
-        return {"local": True, "feature_store": True}
-
-    except Exception as error:
-        logger.error(f"Drift event save to Feature Store failed - {error}")
-
-        return {"local": True, "feature_store": False}
+    return {"local": True, "feature_store": "drift_log (store.flush)"}
 
 
 def describe_retraining(retraining):
@@ -420,6 +439,38 @@ def describe_retraining(retraining):
     )
 
 
+def open_github_issue(title, message):
+
+    # Team alert that needs no webhook: an issue in the repository (the
+    # team is notified by GitHub). Needs GITHUB_TOKEN with issues: write.
+    token = (os.getenv("GITHUB_TOKEN") or "").strip()
+
+    repository = (os.getenv("GITHUB_REPOSITORY") or "").strip()
+
+    if not token or not repository:
+        return False
+
+    try:
+        response = requests.post(
+            f"https://api.github.com/repos/{repository}/issues",
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+            json={"title": title, "body": message, "labels": ["drift"]},
+            timeout=15
+        )
+
+        response.raise_for_status()
+
+        return True
+
+    except requests.exceptions.RequestException as error:
+        logger.error(f"GitHub issue for the team failed - {error}")
+        return False
+
+
 def alert_team(event, retraining):
 
     message = "\n".join(
@@ -430,11 +481,15 @@ def alert_team(event, retraining):
 
     logger.warning(message)
 
+    os.makedirs(os.path.dirname(TEAM_ALERTS_PATH) or ".", exist_ok=True)
+
+    # 1. always: a log file (in the mirror)
     with open(TEAM_ALERTS_PATH, "a", encoding="utf-8") as file:
         file.write(message + "\n\n")
 
     sent = False
 
+    # 2. optional: Slack / Discord webhook
     if TEAM_WEBHOOK_URL:
 
         try:
@@ -452,7 +507,13 @@ def alert_team(event, retraining):
         except requests.exceptions.RequestException as error:
             logger.error(f"Team webhook failed - {error}")
 
-    return {"message": message, "webhook_sent": sent}
+    # 3. a GitHub issue (works without any webhook)
+    issue = open_github_issue(
+        f"Drift detected: {event['drift_type']} ({event['event_time'][:16]})",
+        message
+    )
+
+    return {"message": message, "webhook_sent": sent, "issue_opened": issue}
 
 
 def model_limit(row):
@@ -574,6 +635,26 @@ def handle_drift(data_drift, model_drift, feature_store):
 # Main Drift Agent
 # ---------------------------------------
 
+def open_registry():
+
+    if not store.fs_enabled():
+        return None
+
+    try:
+        return store.get_project().get_model_registry()
+
+    except Exception as error:
+
+        logger.warning(f"Model Registry not available - {error}")
+
+        store.log_fallback(
+            "drift_agent", "Hopsworks Model Registry",
+            "local model cache", error
+        )
+
+        return None
+
+
 def run_drift_agent(state=None):
 
     print("\nStarting Drift Agent...")
@@ -581,23 +662,17 @@ def run_drift_agent(state=None):
     state = load_state() if state is None else state
 
     try:
-        train_df = load_reference()
+        observations, data_source = load_observations()
 
-        project = connect_to_hopsworks()
+        train_df, reference_source = load_reference(observations)
 
-        feature_store = project.get_feature_store()
-
-        observations = load_observations(feature_store)
-
-        ledger = feature_store.get_feature_group(
-            LEDGER_NAME,
-            version=LEDGER_VERSION
-        ).read()
+        # Forecast Ledger: Hopsworks, or the local copy
+        ledger = store.read("forecast_ledger")
 
         data_drift = detect_data_drift(train_df, observations)
 
         model_drift = detect_model_drift(
-            project.get_model_registry(),
+            open_registry(),
             observations,
             ledger
         )
@@ -618,7 +693,7 @@ def run_drift_agent(state=None):
     detected = data_drift["detected"] or model_drift["detected"]
 
     actions = (
-        handle_drift(data_drift, model_drift, feature_store)
+        handle_drift(data_drift, model_drift, None)
         if detected else None
     )
 
@@ -631,6 +706,10 @@ def run_drift_agent(state=None):
         model_drift=model_drift,
         drift_detected=detected,
         drift_actions=actions,
+        drift_sources={
+            "observations": data_source,
+            "reference": reference_source,
+        },
         drift_status="ok",
         drift_error=None
     )

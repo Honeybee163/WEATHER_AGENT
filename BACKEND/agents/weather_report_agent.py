@@ -4,7 +4,6 @@ import pandas as pd
 from datetime import datetime
 from dotenv import load_dotenv
 
-from feature_store.model_registry import connect_to_hopsworks
 from models.baseline_model import TIMEZONE
 from agents.alert_agent import GROQ_MODEL, THRESHOLDS, AUDIENCES, compass
 from agents.shared_state import get_logger, load_state, update_state
@@ -20,12 +19,7 @@ logger = get_logger("weather_report_agent")
 # Configuration
 # ---------------------------------------
 
-CITY = "Lahore"
-
-REPORT_FEATURE_GROUP = "weather_reports"
-REPORT_FEATURE_GROUP_VERSION = 1
-
-HISTORY_PATH = "data/processed/report_history.csv"
+CITY = os.getenv("CITY_NAME", "").strip() or "Lahore"
 
 SECTIONS = [
     "Weather overview",
@@ -459,52 +453,16 @@ def build_notes(state):
 
 def save_report_history(record):
 
-    os.makedirs("data/processed", exist_ok=True)
+    # Table `weather_report_log`: local mirror copy now, Hopsworks feature
+    # group when store.flush() runs (waits in the pending file when
+    # Hopsworks is down).
+    store.append("weather_report_log", record)
 
-    csv_record = pd.DataFrame([record])
-
-    # Local copy: the history exists even when Hopsworks is down
-    csv_record.to_csv(
-        HISTORY_PATH,
-        mode="a",
-        header=not os.path.exists(HISTORY_PATH),
-        index=False
-    )
-
-    saved = {"local": True, "feature_store": False}
-
-    if not store.fs_enabled():
-        return saved
-
-    try:
-        project = connect_to_hopsworks()
-
-        feature_group = project.get_feature_store().get_or_create_feature_group(
-            name=REPORT_FEATURE_GROUP,
-            version=REPORT_FEATURE_GROUP_VERSION,
-            description="Weather reports written by the report agent",
-            primary_key=["report_time"],
-            event_time="report_time"
-        )
-
-        feature_group.insert(
-            csv_record.assign(**{
-                column: pd.to_datetime(csv_record[column], utc=True)
-                for column in ("report_time", "forecast_time", "target_time")
-            }),
-            write_options={"wait_for_job": True}
-        )
-
-        saved["feature_store"] = True
-
-        history = feature_group.read().sort_values("report_time")
-
-        print(f"\nReport history: {len(history)} reports")
-
-    except Exception as error:
-        logger.error(f"Report history save to Feature Store failed - {error}")
-
-    return saved
+    return {
+        "local": True,
+        "feature_store": "weather_report_log (store.flush)"
+        if store.fs_enabled() else False,
+    }
 
 
 # ---------------------------------------
@@ -564,3 +522,4 @@ def run_weather_report_agent(state=None):
 if __name__ == "__main__":
 
     run_weather_report_agent()
+    store.flush()

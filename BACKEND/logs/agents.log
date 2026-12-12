@@ -1,16 +1,23 @@
-2026-12-02 12:40:11,684 [ERROR] forecast_agent: temperature: model forecast failed - SARIMAX needs 24 real hours in the last 48 hours
-2026-12-02 12:44:00,646 [ERROR] forecast_agent: humidity: model forecast failed - SARIMAX needs 24 real hours in the last 48 hours
-2026-12-02 12:47:55,151 [ERROR] forecast_agent: precipitation: model forecast failed - SARIMAX needs 24 real hours in the last 48 hours
-2026-12-02 12:51:35,339 [ERROR] forecast_agent: uv_index: model forecast failed - SARIMAX needs 24 real hours in the last 48 hours
-2026-12-02 12:55:04,245 [ERROR] forecast_agent: AQI: model forecast failed - SARIMAX needs 24 real hours in the last 48 hours
-2026-12-02 12:55:14,256 [ERROR] forecast_agent: rain_probability: model forecast failed - no model registered for rain_probability
-2026-12-02 12:55:14,601 [ERROR] forecast_agent: wind_direction: model forecast failed - no model registered for wind_direction
-2026-12-02 12:55:24,026 [INFO] workflow: forecast: ok (1159.5s) forecast for 2026-12-03T07:00:00+00:00; naive fallback for temperature, humidity, precipitation, uv_index, AQI, rain_probability, wind_direction
-2026-12-02 12:55:28,660 [INFO] workflow: alert: ok (4.6s) 1 alert(s): Unhealthy AQI (texts: llm)
-2026-12-02 12:55:37,681 [ERROR] weather_report_agent: Report history save to Feature Store failed - Kernel error -> Generic HdfsObjectStore error
-          [31m↳[0m IO error occurred while communicating with HDFS
-           [31m↳[0m RPC listener disconnected
-
-2026-12-02 12:55:37,815 [INFO] workflow: report: ok (9.0s) report written by llm
-2026-12-02 12:55:38,450 [ERROR] drift_agent: Drift agent failed - ../artifacts/drift_reference.json not found, run the training pipeline first
-2026-12-02 12:55:38,679 [INFO] workflow: drift: failed (0.3s) ../artifacts/drift_reference.json not found, run the training pipeline first
+2026-12-12 20:09:57,440 [ERROR] forecast_agent: temperature: model forecast failed - old SARIMAX file format, the next training replaces it
+2026-12-12 20:14:53,562 [ERROR] forecast_agent: humidity: model forecast failed - old SARIMAX file format, the next training replaces it
+2026-12-12 20:19:00,144 [ERROR] forecast_agent: precipitation: model forecast failed - old SARIMAX file format, the next training replaces it
+2026-12-12 20:23:06,460 [ERROR] forecast_agent: uv_index: model forecast failed - old SARIMAX file format, the next training replaces it
+2026-12-12 20:28:19,233 [ERROR] forecast_agent: AQI: model forecast failed - old SARIMAX file format, the next training replaces it
+2026-12-12 20:28:23,702 [ERROR] forecast_agent: wind_speed: model forecast failed - Found conflicting TensorFlow installations in this environment: tensorflow 2.22.0rc0, tensorflow-cpu 2.22.0. These distributions install into the same directory, so mixing versions leaves shared libraries from different releases on disk and the native TensorFlow runtime will fail to load. Uninstall all of them and reinstall exactly one. Note that some packages (for example tf-keras) depend on `tensorflow`, which can pull it in alongside a `tensorflow-cpu` that you installed directly.
+2026-12-12 20:28:23,983 [ERROR] forecast_agent: rain_probability: model forecast failed - no model for rain_probability (registry: LookupError: no model registered for rain_probability, no cached model)
+2026-12-12 20:28:24,246 [ERROR] forecast_agent: wind_direction: model forecast failed - no model for wind_direction (registry: LookupError: no model registered for wind_direction, no cached model)
+2026-12-12 20:28:24,427 [INFO] workflow: forecast: ok (1421.1s) forecast for 2026-12-13T14:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok); naive fallback for temperature, humidity, precipitation, uv_index, AQI, wind_speed, rain_probability, wind_direction
+2026-12-12 20:28:29,899 [INFO] workflow: alert: ok (5.4s) 1 alert(s): Unhealthy AQI (texts: llm)
+2026-12-12 20:28:39,263 [ERROR] weather_report_agent: LLM report failed, using template - error: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+2026-12-12 20:28:39,384 [INFO] workflow: report: ok (9.4s) report written by template
+2026-12-12 20:28:44,494 [WARNING] drift_agent: No drift_reference.json: the oldest 70 % of the observations are the reference.
+2026-12-12 20:28:52,967 [WARNING] drift_agent: DRIFT ALERT - AgentWeather (2026-12-12T15:28:52+00:00)
+Data drift - temperature: PSI 8.32, mean 27.9 (training) -> 14.4 (live)
+Data drift - humidity: PSI 0.41, mean 70.5 (training) -> 79.3 (live)
+Data drift - uv_index: PSI 0.95, mean 1.4 (training) -> 0.5 (live)
+Data drift - AQI: PSI 0.31, mean 159.3 (training) -> 161.2 (live)
+Data drift - wind_speed: PSI 0.46, mean 1.4 (training) -> 1.5 (live)
+Data drift - PM2.5: PSI 0.48, mean 153.9 (training) -> 161.2 (live)
+Data drift - PM10: PSI 0.55, mean 65.1 (training) -> 62.5 (live)
+Retraining: request retrain-20261212152852-cdaa4a created, GitHub is not configured (GITHUB_TOKEN / GITHUB_REPOSITORY), the daily training run will handle the request
+2026-12-12 20:28:53,197 [INFO] workflow: drift: ok (13.8s) drift detected

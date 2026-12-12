@@ -56,7 +56,12 @@ def test_llm_failure_uses_templates_and_is_logged(monkeypatch):
 
     failures = store.read("llm_failure_log")
     calls = store.read("agent_call_log")
-    assert len(failures) == 2 and (calls["status"] == "failed").all()
+
+    # main model + every backup model were tried, then the templates
+    assert len(failures) == len(llm_client.MODEL_CHAIN)
+    assert (calls["status"] == "failed").all()
+    assert list(calls["model"]) == llm_client.MODEL_CHAIN
+    assert failures.iloc[0]["fallback"].startswith("retry with")
     assert failures.iloc[-1]["fallback"] == "rule templates"
     assert failures.iloc[-1]["error_type"] == "timeout"
 

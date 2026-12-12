@@ -5,23 +5,17 @@ import pandas as pd
 from datetime import datetime, timezone
 
 from feature_engineering.f_engineering import build_feature_frame
-from feature_store.hopsworks_feature_store import (
-    FEATURE_COLUMNS,
-    FEATURE_GROUP_NAME,
-    FEATURE_GROUP_VERSION,
-    TIME_COLUMN
-)
+from feature_store import fallback, model_cache
+from feature_store.hopsworks_feature_store import TIME_COLUMN
 from feature_store.model_registry import (
     MODEL_NAMES,
     UNITS,
     FORECAST_HOURS,
-    connect_to_hopsworks,
-    create_forecast_ledger,
-    add_forecasts,
     get_champion
 )
 from models.baseline_model import METRICS, TIMEZONE
 from models.extra_models import EXTRA_METRICS
+from models.sarimax_model import serve_forecast
 from agents.shared_state import get_logger, load_state, update_state
 from monitoring import store
 
@@ -55,19 +49,11 @@ NAIVE_SOURCE = {
 # Step 1: Latest features from Hopsworks
 # ---------------------------------------
 
-def load_latest_features(feature_store):
+def load_latest_features(feature_store=None):
 
-    feature_group = feature_store.get_feature_group(
-        FEATURE_GROUP_NAME,
-        version=FEATURE_GROUP_VERSION
-    )
-
-    history = feature_group.read()
-
-    # Back to the column names used for training
-    history = history.rename(
-        columns={new: old for old, new in FEATURE_COLUMNS.items()}
-    )
+    # Observations: Hopsworks + local mirror (or the mirror alone when
+    # Hopsworks cannot be read), see feature_store/fallback.py
+    history, source = fallback.load_observations(feature_store)
 
     history[TIME_COLUMN] = pd.to_datetime(
         history[TIME_COLUMN],
@@ -98,7 +84,7 @@ def load_latest_features(feature_store):
 
     print(f"\nLatest features: {latest[TIME_COLUMN]} ({len(features)} rows)")
 
-    return features, latest, age
+    return features, latest, age, source
 
 
 def build_hourly(history):
@@ -124,32 +110,75 @@ def build_hourly(history):
 
 def load_champion(registry, metric):
 
-    champion = get_champion(registry, MODEL_NAMES[metric])
+    # 1. the champion of the Hopsworks Model Registry (a download only when
+    #    the cached copy is another version), 2. the model cache,
+    #    3. LookupError (the caller uses the naive forecast)
+    reason = None
 
-    if champion is None:
-        raise LookupError(f"no model registered for {metric}")
+    if registry is not None:
 
-    folder = champion.download()
+        try:
+            champion = get_champion(registry, MODEL_NAMES[metric])
 
-    files = [
-        os.path.join(root, name)
-        for root, _, names in os.walk(folder)
-        for name in names
-    ]
+            if champion is None:
+                raise LookupError(f"no model registered for {metric}")
 
-    def find(condition):
-        return next((path for path in files if condition(path)), None)
+            cached = model_cache.cached_files(metric)
 
-    return {
-        "name": MODEL_NAMES[metric],
-        "version": champion.version,
-        "random_forest": find(
-            lambda p: p.endswith(".joblib") and "scaler" not in p
-        ),
-        "sarimax": find(lambda p: p.endswith(".pkl")),
-        "lstm": find(lambda p: p.endswith(".keras")),
-        "scaler": find(lambda p: p.endswith("lstm_scaler.joblib")),
-    }
+            if cached is not None and cached["version"] == champion.version:
+                return cached
+
+            files = model_cache.find_files(champion.download())
+
+            kind = next(
+                (k for k in ("random_forest", "sarimax", "lstm") if files[k]),
+                None
+            )
+
+            if kind is not None:
+                try:
+                    model_cache.cache_model(
+                        metric, MODEL_NAMES[metric], kind, champion.version,
+                        champion.training_metrics, files[kind],
+                        files["scaler"], source="registry download"
+                    )
+                except Exception as error:
+                    logger.warning(f"{metric}: model not cached - {error}")
+
+            return {
+                "name": MODEL_NAMES[metric],
+                "version": champion.version,
+                **files,
+                "source": "registry",
+            }
+
+        except Exception as error:
+
+            reason = f"{type(error).__name__}: {error}"
+
+    cached = model_cache.cached_files(metric)
+
+    if cached is not None:
+
+        logger.warning(
+            f"{metric}: using the cached model "
+            f"(registry: {reason or 'not reachable'})"
+        )
+
+        # Only a real outage is a fallback event (no Hopsworks configured
+        # is a plain local run)
+        if store.fs_enabled():
+            store.log_fallback(
+                f"forecast.{metric}", "Hopsworks Model Registry",
+                "local model cache", reason or "registry not reachable"
+            )
+
+        return cached
+
+    raise LookupError(
+        f"no model for {metric} (registry: {reason or 'not reachable'}, "
+        "no cached model)"
+    )
 
 
 def model_type(files):
@@ -214,37 +243,15 @@ def predict_lstm(model_file, scaler_file, hourly):
 
 def predict_sarimax(model_file, hourly, metric):
 
-    from statsmodels.tsa.statespace.sarimax import SARIMAXResults
+    # The saved model is a small file: settings + fitted parameters. They
+    # are applied to the newest two weeks of hourly data (missing hours are
+    # allowed, the Kalman filter skips them).
+    spec = joblib.load(model_file)
 
-    results = SARIMAXResults.load(model_file)
+    if not isinstance(spec, dict) or spec.get("kind") != "sarimax_spec":
+        raise ValueError("old SARIMAX file format, the next training replaces it")
 
-    train_end = results.model.data.row_labels[-1]
-
-    latest_hour = hourly.index[-1]
-
-    if latest_hour <= train_end:
-        raise ValueError("newest data is not after the training period")
-
-    # Hours since the end of training (missing hours stay NaN)
-    recent = hourly[metric].reindex(
-        pd.date_range(
-            train_end + pd.Timedelta(hours=1),
-            latest_hour,
-            freq="1h"
-        )
-    )
-
-    if recent.iloc[-48:].notna().sum() < SARIMAX_MIN_RECENT_HOURS:
-        raise ValueError(
-            f"SARIMAX needs {SARIMAX_MIN_RECENT_HOURS} real hours "
-            "in the last 48 hours"
-        )
-
-    results = results.extend(recent)
-
-    return float(
-        results.get_forecast(steps=FORECAST_HOURS).predicted_mean.iloc[-1]
-    )
+    return serve_forecast(spec, hourly[metric], steps=FORECAST_HOURS)
 
 
 def predict_naive(latest, history, metric):
@@ -324,10 +331,18 @@ def forecast_metric(registry, metric, latest, history, hourly):
 # Step 4: Forecast Ledger
 # ---------------------------------------
 
-def save_to_ledger(feature_store, forecasts, forecast_time):
+def save_to_ledger(forecasts, forecast_time):
 
-    rows = [
-        {
+    # Forecast Ledger: time, metric and forecast of every model forecast.
+    # Written to the local mirror now and to the Hopsworks feature group
+    # `forecast_ledger` by store.flush() (rows wait in the pending file when
+    # Hopsworks is down).
+    for metric, result in forecasts.items():
+
+        if result["value"] is None:
+            continue
+
+        store.append("forecast_ledger", {
             "forecast_time": forecast_time.tz_convert("UTC"),
             "target_time": (
                 forecast_time + pd.Timedelta(hours=FORECAST_HOURS)
@@ -337,19 +352,33 @@ def save_to_ledger(feature_store, forecasts, forecast_time):
             "unit": UNITS[metric],
             "model_name": result["model_name"],
             "model_version": result["model_version"],
-        }
-        for metric, result in forecasts.items()
-        if result["value"] is not None
-    ]
-
-    ledger = create_forecast_ledger(feature_store)
-
-    add_forecasts(ledger, pd.DataFrame(rows))
+        })
 
 
 # ---------------------------------------
 # Main Forecast Agent
 # ---------------------------------------
+
+def open_registry():
+
+    # The Model Registry, or None when Hopsworks cannot be reached
+    # (the models then come from the model cache)
+    if not store.fs_enabled():
+        return None, "disabled"
+
+    try:
+        return store.get_project().get_model_registry(), "ok"
+
+    except Exception as error:
+
+        logger.warning(f"Hopsworks not available - {error}")
+
+        store.log_fallback(
+            "forecast", "Hopsworks Model Registry", "local model cache", error
+        )
+
+        return None, f"down: {type(error).__name__}"
+
 
 def run_forecast_agent(state=None):
 
@@ -358,13 +387,9 @@ def run_forecast_agent(state=None):
     state = load_state() if state is None else state
 
     try:
-        project = connect_to_hopsworks()
+        registry, hopsworks = open_registry()
 
-        feature_store = project.get_feature_store()
-
-        registry = project.get_model_registry()
-
-        history, latest, age = load_latest_features(feature_store)
+        history, latest, age, data_source = load_latest_features()
 
         hourly = build_hourly(history)
 
@@ -376,7 +401,7 @@ def run_forecast_agent(state=None):
         forecast_time = latest[TIME_COLUMN]
 
         try:
-            save_to_ledger(feature_store, forecasts, forecast_time)
+            save_to_ledger(forecasts, forecast_time)
             ledger_saved = True
 
         except Exception as error:
@@ -434,6 +459,8 @@ def run_forecast_agent(state=None):
         },
         fallback_metrics=fallbacks,
         features_age_hours=round(float(age), 1),
+        data_source=data_source,
+        hopsworks_status=hopsworks,
         ledger_saved=ledger_saved,
         forecast_status=status,
         forecast_error=None

@@ -41,14 +41,26 @@ def compass(deg):
 
 @st.cache_data(ttl=600, show_spinner="Loading data from the Feature Store...")
 def load():
+    # Fallback chain: Hopsworks -> GitHub mirror (real data) -> demo data
+    errors = []
+
     if da.live_enabled():
         try:
             return da.load_live()
-        except Exception as error:  # show the demo instead of a crash
-            data = da.load_demo()
-            data["error"] = str(error)
+        except Exception as error:
+            errors.append(f"Hopsworks: {error}")
+
+    if da.mirror_enabled():
+        try:
+            data = da.load_mirror()
+            data["error"] = "; ".join(errors)
             return data
-    return da.load_demo()
+        except Exception as error:
+            errors.append(f"mirror: {error}")
+
+    data = da.load_demo()
+    data["error"] = "; ".join(errors)
+    return data
 
 
 def to_local(series):
@@ -76,8 +88,12 @@ st.title(f"🌤️ AgentWeather - {CITY}")
 st.caption("24-hour forecasts of weather and air quality, made by a LangGraph agent system.")
 
 if data["mode"] == "demo":
-    st.warning("DEMO DATA: no Hopsworks keys are set, so this is synthetic data."
-               + (f" (Connection error: {data['error']})" if data.get("error") else ""))
+    st.warning("DEMO DATA: Hopsworks and the data mirror are not available, so this is synthetic data."
+               + (f" ({data['error']})" if data.get("error") else ""))
+elif data["mode"] == "mirror":
+    st.info("Hopsworks Feature Store is not reachable"
+            + (f" ({data['error'][:120]})" if data.get("error") else " (no keys set)")
+            + ". Showing the real data of the GitHub mirror (fallback store).")
 
 cols = st.columns(3)
 cols[0].caption(f"Agent state updated: {state.get('updated_at', 'n/a')} UTC")
@@ -135,6 +151,13 @@ with tabs[0]:
         st.markdown(state["weather_report"])
     else:
         st.info("No report yet.")
+    reports = data.get("weather_report_log", pd.DataFrame())
+    if len(reports) > 1:
+        with st.expander("Earlier reports"):
+            for _, row in reports.sort_values("report_time", ascending=False).iloc[1:6].iterrows():
+                st.caption(f"{row['report_time']} | written by {row['source']}")
+                st.markdown(str(row["report"]))
+                st.divider()
 
 # ---------------------------------------------------------- Agent Activity
 with tabs[1]:
@@ -299,6 +322,15 @@ with tabs[4]:
 
 # -------------------------------------------------------- Failed Agent Calls
 with tabs[5]:
+    st.subheader("Fallbacks used (Hopsworks, models, LLM)")
+    fb = data.get("fallback_log", pd.DataFrame())
+    if fb.empty:
+        st.success("No fallback was needed so far.")
+    else:
+        st.caption("Every time a primary component failed and a fallback took over, "
+                   "nothing was lost: the system kept running.")
+        summary = fb.groupby(["component", "primary", "fallback"]).size().reset_index(name="times")
+        st.dataframe(summary, hide_index=True, width="stretch")
     st.subheader("Failed LLM calls")
     failures = data["llm_failure_log"]
     if failures.empty:

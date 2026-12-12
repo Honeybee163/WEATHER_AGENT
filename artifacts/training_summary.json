@@ -1,10 +1,12 @@
 {
-  "run_id": "train-20261202073323-d9000c",
+  "run_id": "train-20261212145811-21a999",
   "trigger": "manual",
   "request_id": null,
   "status": "failed",
-  "rows": 2627,
-  "finished_at": "2026-12-02T07:35:08.920105+00:00",
-  "duration_seconds": 105.6,
+  "rows": 2966,
+  "data_source": "hopsworks+mirror",
+  "hopsworks_status": "ok",
+  "finished_at": "2026-12-12T15:01:22.932217+00:00",
+  "duration_seconds": 191.7,
   "decisions": []
 }

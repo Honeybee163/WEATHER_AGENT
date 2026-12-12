@@ -13,6 +13,18 @@ FORECAST_URL = "https://api.openweathermap.org/data/2.5/forecast"
 WEATHER_HISTORY_URL = "https://archive-api.open-meteo.com/v1/archive"
 UV_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 
+# Recent days without the delay of the archive (used to close the gap
+# between the end of the archive and the first live record)
+WEATHER_RECENT_URL = "https://api.open-meteo.com/v1/forecast"
+
+HOURLY_WEATHER = [
+    "temperature_2m",
+    "relative_humidity_2m",
+    "precipitation",
+    "wind_speed_10m",
+    "wind_direction_10m",
+]
+
 
 def fetch_rain_probability():
 
@@ -184,6 +196,65 @@ def fetch_historical(start_date, end_date):
 
     except (KeyError, TypeError) as e:
         print(f"Historical Data Error: {e}")
+        return None
+
+
+def fetch_recent(past_days=7):
+
+    # Same columns as fetch_historical(), for the last days up to now
+    params = {
+        "latitude": os.getenv("LATITUDE"),
+        "longitude": os.getenv("LONGITUDE"),
+        "past_days": past_days,
+        "forecast_days": 1,
+        "timezone": "UTC",
+    }
+
+    try:
+        response = requests.get(
+            WEATHER_RECENT_URL,
+            params={
+                **params,
+                "hourly": ",".join(HOURLY_WEATHER),
+                "wind_speed_unit": "ms",
+            },
+            timeout=30
+        )
+
+        response.raise_for_status()
+
+        weather = pd.DataFrame(response.json()["hourly"])
+
+        try:
+            uv_response = requests.get(
+                UV_URL,
+                params={**params, "hourly": "uv_index"},
+                timeout=30
+            )
+
+            uv_response.raise_for_status()
+
+            uv = pd.DataFrame(uv_response.json()["hourly"])
+
+            weather = weather.merge(uv, on="time", how="left")
+
+        except (requests.exceptions.RequestException, KeyError, TypeError):
+            weather["uv_index"] = None
+
+        return pd.DataFrame({
+            "timestamp": pd.to_datetime(weather["time"], utc=True),
+            "temperature": weather["temperature_2m"],
+            "humidity": weather["relative_humidity_2m"],
+            "precipitation": weather["precipitation"],
+            "rain_probability": None,
+            "uv_index": weather["uv_index"],
+            "wind_speed": weather["wind_speed_10m"],
+            "wind_direction": weather["wind_direction_10m"],
+        })
+
+    except (requests.exceptions.RequestException, KeyError, TypeError,
+            ValueError) as e:
+        print(f"Recent weather API Error: {e}")
         return None
 
 

@@ -62,6 +62,8 @@ class AgentState(TypedDict, total=False):
     forecast_models: dict
     fallback_metrics: list
     features_age_hours: float
+    data_source: str
+    hopsworks_status: str
     ledger_saved: bool
     forecast_status: str
     forecast_error: Any
@@ -86,6 +88,7 @@ class AgentState(TypedDict, total=False):
     model_drift: dict
     drift_detected: bool
     drift_actions: Any
+    drift_sources: dict
     drift_status: str
     drift_error: Any
 
@@ -139,7 +142,9 @@ def describe_decision(name, result):
     if name == "forecast":
         fallback = result.get("fallback_metrics") or []
         return (
-            f"forecast for {result.get('target_time')}"
+            f"forecast for {result.get('target_time')} "
+            f"(data: {result.get('data_source')}, "
+            f"Hopsworks: {result.get('hopsworks_status')})"
             + (f"; naive fallback for {', '.join(fallback)}" if fallback else "")
         )
 
@@ -353,7 +358,13 @@ def run_workflow(trigger="daily", refresh=False):
     )
     state["run_trigger"] = trigger
 
-    final_state = build_graph().invoke(state)
+    try:
+        final_state = build_graph().invoke(state)
+
+    finally:
+        # The logs of the run are sent (or kept as pending rows) even when
+        # the graph itself crashed
+        store.flush()
 
     # Keep what the graph added (for example the reported alerts),
     # the next run starts from this state
@@ -364,7 +375,7 @@ def run_workflow(trigger="daily", refresh=False):
 
     update_state(final_state)
 
-    # One insert per log table for the whole run
+    # One insert per log table for the whole run (the state row included)
     store.flush()
 
     print(f"\nWorkflow finished: {state['run_id']}")

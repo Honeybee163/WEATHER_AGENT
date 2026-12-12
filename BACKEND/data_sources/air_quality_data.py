@@ -125,5 +125,49 @@ def fetch_historical(start_date, end_date):
         return None
 
 
+def fetch_recent(past_days=7):
+
+    # Same columns as fetch_historical(), for the last days up to now
+    params = {
+        "latitude": lat,
+        "longitude": lon,
+        "past_days": past_days,
+        "forecast_days": 1,
+        "timezone": "UTC",
+        "hourly": ",".join([
+            "us_aqi", "us_aqi_pm2_5", "us_aqi_pm10", "us_aqi_ozone",
+            "us_aqi_nitrogen_dioxide", "us_aqi_sulphur_dioxide",
+            "us_aqi_carbon_monoxide",
+        ]),
+    }
+
+    try:
+        response = requests.get(
+            AIR_QUALITY_HISTORY_URL,
+            params=params,
+            timeout=30
+        )
+
+        response.raise_for_status()
+
+        data = pd.DataFrame(response.json()["hourly"])
+
+        return pd.DataFrame({
+            "timestamp": pd.to_datetime(data["time"], utc=True),
+            "AQI": data["us_aqi"],
+            "PM2.5": data["us_aqi_pm2_5"],
+            "PM10": data["us_aqi_pm10"],
+            "O3": data["us_aqi_ozone"],
+            "NO2": data["us_aqi_nitrogen_dioxide"],
+            "SO2": data["us_aqi_sulphur_dioxide"],
+            "CO": data["us_aqi_carbon_monoxide"],
+        })
+
+    except (requests.exceptions.RequestException, KeyError, TypeError,
+            ValueError) as e:
+        print(f"Recent air quality API Error: {e}")
+        return None
+
+
 if __name__ == "__main__":
     fetch_current()

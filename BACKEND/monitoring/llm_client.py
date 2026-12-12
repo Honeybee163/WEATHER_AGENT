@@ -5,6 +5,14 @@ For every call it writes a row to the agent call log (prompt, response,
 latency, status). A failed call is also written to the failure log, with
 the fallback that the agent uses instead. Callers get a result object
 and never an exception, so an agent can always continue with its fallback.
+
+Fallback chain of one call:
+  1. the main model (GROQ_MODEL)
+  2. the backup models (GROQ_FALLBACK_MODELS, another model of the same
+     provider, so one model that is overloaded or retired does not matter)
+  3. the agent's own template (rule-based text, no LLM)
+A missing or wrong key skips the chain, as no model can answer then.
+LLM_DISABLED=1 forces step 3.
 """
 
 import os
@@ -24,9 +32,21 @@ LLM_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 LLM_TIMEOUT_SECONDS = int(os.getenv("LLM_TIMEOUT_SECONDS", "30"))
 
-# One call and one retry. A retry helps for rate limits, timeouts and a
-# badly formatted answer. It does not help when the key is missing.
-MAX_ATTEMPTS = 2
+# Backup models, tried one after the other when the main model fails
+FALLBACK_MODELS = [
+    name.strip()
+    for name in os.getenv(
+        "GROQ_FALLBACK_MODELS", "llama-3.3-70b-versatile,llama-3.1-8b-instant"
+    ).split(",")
+    if name.strip()
+]
+
+MODEL_CHAIN = [LLM_MODEL] + [m for m in FALLBACK_MODELS if m != LLM_MODEL]
+
+# One attempt for every model of the chain. A next attempt helps for rate
+# limits, timeouts, overloaded models and a badly formatted answer. It does
+# not help when the key is missing.
+MAX_ATTEMPTS = int(os.getenv("LLM_MAX_ATTEMPTS", str(len(MODEL_CHAIN))))
 RETRY_WAIT_SECONDS = 2
 
 # Errors where a second try is useless
@@ -42,11 +62,15 @@ class LLMResult:
     call_id: Optional[str] = None
     latency_seconds: float = 0.0
     attempts: int = 0
+    model: Optional[str] = None
     error_type: Optional[str] = None
     error: Optional[str] = None
 
 
 def make_client():
+
+    if os.getenv("LLM_DISABLED") == "1":
+        raise RuntimeError("GROQ_API_KEY is not set (LLM_DISABLED=1)")
 
     # Imported here so that a missing package also uses the fallback
     from groq import Groq
@@ -117,6 +141,9 @@ def call_llm(
 
     for attempt in range(1, max_attempts + 1):
 
+        # Attempt 1 = main model, then the backup models in order
+        model = MODEL_CHAIN[min(attempt, len(MODEL_CHAIN)) - 1]
+
         call_id = store.new_id("call-")
 
         started = time.perf_counter()
@@ -127,7 +154,7 @@ def call_llm(
             client = make_client()
 
             response = client.chat.completions.create(
-                model=LLM_MODEL,
+                model=model,
                 temperature=temperature,
                 max_completion_tokens=max_tokens,
                 messages=messages
@@ -152,7 +179,7 @@ def call_llm(
             "call_time": store.now_utc(),
             "agent": agent,
             "provider": LLM_PROVIDER,
-            "model": LLM_MODEL,
+            "model": model,
             "attempt": attempt,
             "prompt": format_prompt(messages),
             "response": text or "",
@@ -169,21 +196,25 @@ def call_llm(
                 text=text,
                 call_id=call_id,
                 latency_seconds=latency,
-                attempts=attempt
+                attempts=attempt,
+                model=model
             )
+
+        last_try = attempt == max_attempts or error_type in NO_RETRY
+
+        next_model = MODEL_CHAIN[min(attempt + 1, len(MODEL_CHAIN)) - 1]
 
         store.append("llm_failure_log", {
             "failure_id": store.new_id("fail-"),
             "failure_time": store.now_utc(),
             "call_id": call_id,
             "agent": agent,
-            "model": LLM_MODEL,
+            "model": model,
             "error_type": error_type,
             "error": error,
             "latency_seconds": round(latency, 3),
-            "fallback": fallback if attempt == max_attempts or (
-                error_type in NO_RETRY
-            ) else "retry",
+            # What happens after this failure
+            "fallback": fallback if last_try else f"retry with {next_model}",
         })
 
         last = LLMResult(
@@ -192,6 +223,7 @@ def call_llm(
             call_id=call_id,
             latency_seconds=latency,
             attempts=attempt,
+            model=model,
             error_type=error_type,
             error=error
         )

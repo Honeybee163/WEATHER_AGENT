@@ -1,4 +1,5 @@
 import os
+import joblib
 import warnings
 import numpy as np
 import pandas as pd
@@ -39,6 +40,12 @@ SEASONAL_ORDER = (1, 1, 0, 24)
 
 # At least one week of hourly data is needed to learn a daily cycle
 MIN_TRAIN_HOURS = 24 * 7
+
+# When the model is used for a live forecast, its fitted parameters are
+# applied to the newest hours (see serve_forecast). The window is long
+# enough for the daily cycle (24 h) and its seasonal difference.
+SERVE_WINDOW_HOURS = 24 * 14
+SERVE_MIN_REAL_HOURS = 24 * 3
 
 
 # ---------------------------------------
@@ -100,28 +107,27 @@ def train_sarimax(train_series):
 
 def forecast_validation(fitted, validation_series, metric):
 
-    # Walk-forward: forecast the next 24 hours, then add the
-    # real values of those hours (parameters are not refitted)
-    # and forecast the next day.
+    # Exactly 24 hours ahead, like the other models and like the live
+    # forecast: for every hour t of the validation period the model sees the
+    # data up to t (parameters are not refitted) and forecasts t + 24 h.
+    # The result is indexed by the hour that is forecasted.
     results = fitted
 
-    forecasts = []
+    forecasts = {}
 
-    for start in range(0, len(validation_series), FORECAST_HOURS):
+    values = validation_series
 
-        block = validation_series.iloc[start:start + FORECAST_HOURS]
+    for position in range(len(values) - FORECAST_HOURS):
 
-        predicted = results.get_forecast(
-            steps=len(block)
-        ).predicted_mean
+        results = results.extend(values.iloc[position:position + 1])
 
-        predicted.index = block.index
+        target_time = values.index[position + FORECAST_HOURS]
 
-        forecasts.append(predicted)
+        forecasts[target_time] = float(
+            results.get_forecast(steps=FORECAST_HOURS).predicted_mean.iloc[-1]
+        )
 
-        results = results.extend(block)
-
-    forecast = pd.concat(forecasts)
+    forecast = pd.Series(forecasts, dtype="float64")
 
     # Physical limits of each metric
     upper = 100 if metric == "humidity" else None
@@ -193,6 +199,10 @@ def run_metric(metric, train_df, validation_df):
 
     forecast = forecast_validation(fitted, validation_series, metric)
 
+    if forecast.empty:
+        print(f"{metric}: validation period shorter than 24 hours, skipped")
+        return None
+
     # Baseline: the value of the same hour on the previous day
     naive = series.shift(FORECAST_HOURS).reindex(validation_series.index)
 
@@ -217,6 +227,52 @@ def run_metric(metric, train_df, validation_df):
 # Step 6: Save models, predictions and results
 # ---------------------------------------
 
+def model_spec(fitted):
+
+    # The fitted results object holds the filtered state of every training
+    # hour (about 500 MB). Only the settings and the fitted parameters are
+    # needed to forecast: they are applied to the newest data.
+    return {
+        "kind": "sarimax_spec",
+        "order": ORDER,
+        "seasonal_order": SEASONAL_ORDER,
+        "params": np.asarray(fitted.params, dtype=float),
+        "train_end": str(fitted.model.data.row_labels[-1]),
+    }
+
+
+def serve_forecast(spec, series, steps=FORECAST_HOURS):
+
+    # Forecast "steps" hours after the last hour of series, using the saved
+    # parameters. series: hourly Series (NaN = missing hour).
+    series = series.iloc[-SERVE_WINDOW_HOURS:].asfreq("1h")
+
+    if series.notna().sum() < SERVE_MIN_REAL_HOURS:
+        raise ValueError(
+            f"SARIMAX needs {SERVE_MIN_REAL_HOURS} real hours in the last "
+            f"{SERVE_WINDOW_HOURS} hours, found {int(series.notna().sum())}"
+        )
+
+    if series.iloc[-24:].isna().all():
+        raise ValueError("SARIMAX needs data from the last 24 hours")
+
+    model = SARIMAX(
+        series,
+        order=spec["order"],
+        seasonal_order=spec["seasonal_order"],
+        enforce_stationarity=False,
+        enforce_invertibility=False
+    )
+
+    with warnings.catch_warnings():
+
+        warnings.simplefilter("ignore")
+
+        results = model.smooth(spec["params"])
+
+        return float(results.get_forecast(steps=steps).predicted_mean.iloc[-1])
+
+
 def save_outputs(models, predictions, results):
 
     os.makedirs(MODEL_DIR, exist_ok=True)
@@ -225,7 +281,11 @@ def save_outputs(models, predictions, results):
 
     for metric, fitted in models.items():
 
-        fitted.save(f"{MODEL_DIR}/sarimax_{metric}.pkl")
+        joblib.dump(
+            model_spec(fitted),
+            f"{MODEL_DIR}/sarimax_{metric}.pkl",
+            compress=3
+        )
 
     # timestamp = the hour that is being forecasted
     predictions.index = predictions.index.tz_localize(TIMEZONE)

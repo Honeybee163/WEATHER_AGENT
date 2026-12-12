@@ -6,6 +6,9 @@ import pandas as pd
 from datetime import datetime
 from dotenv import load_dotenv
 
+from feature_store import model_cache
+from monitoring import store
+
 load_dotenv()
 
 
@@ -64,6 +67,11 @@ PREDICTION_FILES = {
 PRIMARY_METRIC = "MAE"
 MIN_IMPROVEMENT_PERCENT = 1.0
 
+# Version of the model files and of the validation method. A champion with
+# an older version (for example the 500 MB SARIMAX files, or the SARIMAX
+# validation over 1-24 hours) is replaced by the new best model.
+MODEL_FORMAT_VERSION = 2
+
 LEDGER_NAME = "forecast_ledger"
 # Version 2: version 1 was created without stream=True
 LEDGER_VERSION = 2
@@ -77,25 +85,16 @@ FORECAST_HOURS = 24
 
 def connect_to_hopsworks():
 
-    # Imported here so that the tests and the local mode work without
-    # the hopsworks package
-    import hopsworks
+    # One shared login (monitoring.store), see feature_store/fallback.py
+    from monitoring import store
 
-    # strip(): a pasted secret often carries a space, quotes or a newline,
-    # which breaks the Hopsworks login
-    api_key = os.getenv("HOPSWORKS_API_KEY", "").strip().strip("\"'").strip()
-    project_name = os.getenv("HOPSWORKS_PROJECT", "").strip().strip("\"'").strip()
-
-    if not api_key or not project_name:
+    if not store.fs_enabled():
         raise ValueError(
             "HOPSWORKS_API_KEY and HOPSWORKS_PROJECT "
-            "must be set in the .env file."
+            "must be set (and DISABLE_HOPSWORKS must not be 1)."
         )
 
-    project = hopsworks.login(
-        project=project_name,
-        api_key_value=api_key
-    )
+    project = store.get_project()
 
     print(f"Connected to Hopsworks project: {project.name}")
 
@@ -147,9 +146,19 @@ def get_champion(registry, model_name):
     try:
         versions = registry.get_models(model_name)
 
-    except Exception:
-        # Model name does not exist yet
-        return None
+    except Exception as error:
+
+        text = str(error).lower()
+
+        # A name that does not exist yet is "no champion". Any other error
+        # (network, login, quota) must not look like "no champion", else
+        # version 1 would be registered again.
+        if any(word in text for word in (
+            "not found", "does not exist", "no model", "404", "360000"
+        )):
+            return None
+
+        raise
 
     if not versions:
         return None
@@ -166,6 +175,9 @@ def should_replace(candidate, champion):
 
     if champion_score is None:
         return True, "champion has no validation score"
+
+    if champion.training_metrics.get("format_version", 1) < MODEL_FORMAT_VERSION:
+        return True, "champion has an old model format"
 
     if not candidate["beats_naive"]:
         return False, "does not beat the naive baseline"
@@ -196,6 +208,7 @@ def register_model(registry, row, version):
         "RMSE": float(row["RMSE"]),
         "R2": float(row["R2"]),
         "validation_score": float(row[PRIMARY_METRIC]),
+        "format_version": float(MODEL_FORMAT_VERSION),
     }
 
     info = {
@@ -239,15 +252,97 @@ def register_model(registry, row, version):
     )
 
 
+def scores_of(row):
+
+    return {
+        "MAE": float(row["MAE"]),
+        "RMSE": float(row["RMSE"]),
+        "R2": float(row["R2"]),
+        "format_version": float(MODEL_FORMAT_VERSION),
+    }
+
+
+def cache_row(row, version, source):
+
+    # Copy the registered model (and the LSTM scaler) into the model cache
+    scaler = (
+        f"{BEST_MODEL_DIR}/lstm_scaler.joblib"
+        if row["model"] == "lstm" else None
+    )
+
+    model_cache.cache_model(
+        row["metric"], row["model_name"], row["model"], version,
+        scores_of(row), row["model_file"], scaler, source=source
+    )
+
+
+def ensure_cached(champion, row):
+
+    # The champion that was kept: keep a cached copy of it too, so that the
+    # Forecast Agent still has a model when the registry is down
+    cached = model_cache.cached_entry(row["metric"])
+
+    if cached is not None and cached["version"] == champion.version:
+        return
+
+    try:
+        files = model_cache.find_files(champion.download())
+
+        kind = next(
+            (k for k in ("random_forest", "sarimax", "lstm") if files[k]),
+            None
+        )
+
+        model_cache.cache_model(
+            row["metric"], row["model_name"], kind, champion.version,
+            champion.training_metrics, files[kind], files["scaler"],
+            source="registry download"
+        )
+
+    except Exception as error:
+        print(f"WARNING: champion of {row['metric']} not cached - {error}")
+
+
 def register_best_models(registry, best):
 
     decisions = []
 
     for _, row in best.iterrows():
 
-        champion = get_champion(registry, row["model_name"])
+        place = "hopsworks"
 
-        replace, reason = should_replace(row, champion)
+        try:
+            if registry is None:
+                raise RuntimeError("the Model Registry is not reachable")
+
+            champion = get_champion(registry, row["model_name"])
+
+            replace, reason = should_replace(row, champion)
+
+            if replace:
+                register_model(
+                    registry, row, champion.version + 1 if champion else 1
+                )
+
+        except Exception as error:
+
+            # Hopsworks fallback: the same champion rule against the scores
+            # of the model cache; the model is kept in the cache
+            print(
+                f"WARNING: Model Registry failed for {row['model_name']} "
+                f"({error}). Using the local model cache."
+            )
+
+            store.log_fallback(
+                f"model_registry.{row['metric']}", "Hopsworks Model Registry",
+                "local model cache", error
+            )
+
+            place = "local cache"
+
+            champion = model_cache.cached_champion(row["metric"])
+
+            replace, reason = should_replace(row, champion)
 
         champion_version = champion.version if champion else None
 
@@ -264,13 +359,20 @@ def register_best_models(registry, best):
                 champion_version + 1 if champion else 1
             )
 
-            register_model(registry, row, registered_version)
+            cache_row(
+                row, registered_version,
+                "registry" if place == "hopsworks" else "local only"
+            )
 
         else:
+
             print(
                 f"Kept: {row['model_name']} version {champion_version} "
                 f"({reason})"
             )
+
+            if place == "hopsworks" and champion is not None:
+                ensure_cached(champion, row)
 
         decisions.append({
             "checked_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -283,6 +385,7 @@ def register_best_models(registry, best):
             "decision": "registered" if replace else "kept champion",
             "new_version": registered_version,
             "reason": reason,
+            "stored_in": place,
         })
 
     return pd.DataFrame(decisions)
@@ -294,10 +397,13 @@ def show_registry(registry, best):
 
     for model_name in best["model_name"]:
 
-        for model in sorted(
-            registry.get_models(model_name),
-            key=lambda item: item.version
-        ):
+        try:
+            models = registry.get_models(model_name)
+        except Exception as error:
+            print(f"{model_name}: not readable ({error})")
+            continue
+
+        for model in sorted(models, key=lambda item: item.version):
 
             scores = {
                 key: round(value, 3)
@@ -469,22 +575,36 @@ def run_model_registry(write_ledger=True):
     # holds the live forecasts of the Forecast Agent only.
     print("\nStarting Model Registry...")
 
-    project = connect_to_hopsworks()
-
-    registry = project.get_model_registry()
-
-    feature_store = project.get_feature_store()
-
     best = load_best_models()
+
+    registry, feature_store = None, None
+
+    try:
+        project = connect_to_hopsworks()
+
+        registry = project.get_model_registry()
+
+        feature_store = project.get_feature_store()
+
+    except Exception as error:
+
+        # Hopsworks fallback: the champion rule runs on the model cache
+        print(f"WARNING: Hopsworks is not available ({error}).")
+
+        store.log_fallback(
+            "model_registry", "Hopsworks Model Registry",
+            "local model cache", error
+        )
 
     decisions = register_best_models(registry, best)
 
     print("\nChampion Decisions:")
     print(decisions.drop(columns="checked_at").round(3).to_string(index=False))
 
-    show_registry(registry, best)
+    if registry is not None:
+        show_registry(registry, best)
 
-    if write_ledger:
+    if write_ledger and feature_store is not None:
 
         ledger = create_forecast_ledger(feature_store)
 

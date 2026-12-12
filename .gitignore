@@ -3,6 +3,11 @@ BACKEND/data/
 
 # Ignore large trained model files
 BACKEND/models/saved_models/
+BACKEND/models/cache/
+model-cache/
+
+# Local mirror (Hopsworks fallback store): it is the git branch data-mirror
+mirror/
 *.pkl
 *.joblib
 *.h5

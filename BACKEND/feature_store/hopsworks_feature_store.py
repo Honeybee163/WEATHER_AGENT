@@ -41,6 +41,100 @@ FEATURE_COLUMNS = {
     "temperature_rolling_3h": "temp_rolling_3h",
 }
 
+# ---------------------------------------
+# Engineered features and targets (second feature group)
+# ---------------------------------------
+# weather_features holds the raw observations. This group holds the model
+# features (time features, rolling means, rates of change) and the targets
+# (the value 24 hours later). The newest 24 hours have no target (empty):
+# they are used for forecasting only.
+
+ENGINEERED_GROUP_NAME = "weather_engineered_features"
+ENGINEERED_GROUP_VERSION = 1
+
+ENGINEERED_COLUMNS = [
+    "timestamp", "temperature", "humidity", "precipitation",
+    "rain_probability", "uv_index", "wind_speed", "wind_direction", "AQI",
+    "PM2.5", "PM10", "O3", "NO2", "SO2", "CO", "hour", "day", "month",
+    "day_of_week", "hour_sin", "hour_cos", "month_sin", "month_cos",
+    "temperature_rolling_3h", "humidity_rolling_3h", "AQI_rolling_3h",
+    "wind_speed_rolling_3h", "temperature_change", "humidity_change",
+    "AQI_change", "wind_speed_change", "rain_flag", "wind_dir_sin",
+    "wind_dir_cos", "target_temperature", "target_humidity",
+    "target_precipitation", "target_uv_index", "target_AQI",
+    "target_wind_speed", "target_rain_probability", "target_wind_dir_sin",
+    "target_wind_dir_cos",
+]
+
+ENGINEERED_INTEGERS = ["hour", "day", "month", "day_of_week"]
+
+
+def engineered_name(column):
+
+    # Hopsworks feature names are lowercase without dots
+    return column.lower().replace(".", "")
+
+
+def prepare_engineered(frame):
+
+    # Fixed schema: missing columns (for example the targets of the newest
+    # 24 hours) are empty, never missing
+    data = frame.reindex(columns=ENGINEERED_COLUMNS).copy()
+
+    data["timestamp"] = pd.to_datetime(data["timestamp"], utc=True)
+
+    data = data.dropna(subset=["timestamp"]).drop_duplicates(
+        subset=["timestamp"], keep="last"
+    ).sort_values("timestamp").reset_index(drop=True)
+
+    for column in ENGINEERED_COLUMNS[1:]:
+
+        data[column] = (
+            data[column].fillna(0).astype("int64")
+            if column in ENGINEERED_INTEGERS
+            else pd.to_numeric(data[column], errors="coerce").astype("float64")
+        )
+
+    return data.rename(columns={c: engineered_name(c) for c in data.columns})
+
+
+def get_engineered_group(feature_store):
+
+    return feature_store.get_or_create_feature_group(
+        name=ENGINEERED_GROUP_NAME,
+        version=ENGINEERED_GROUP_VERSION,
+        description="Engineered features and 24-hour targets of the models",
+        primary_key=[TIME_COLUMN],
+        event_time=TIME_COLUMN,
+    )
+
+
+def write_engineered_features(feature_store, frame, last_rows=None):
+
+    # Not essential for the forecast: the Forecast Agent and the training
+    # run rebuild the same frame from the observations. A failure is logged
+    # and returned, it never stops a run.
+    try:
+        data = prepare_engineered(
+            frame.tail(last_rows) if last_rows else frame
+        )
+
+        get_engineered_group(feature_store).insert(
+            data,
+            write_options={"wait_for_job": False}
+        )
+
+        print(f"Engineered features written: {len(data)} rows")
+
+        return True
+
+    except Exception as error:
+
+        print(f"WARNING: engineered features not written - {error}")
+
+        return False
+
+
 # Each row is one hour, so the time is the unique key
 TIME_COLUMN = "timestamp"
 
@@ -53,25 +147,17 @@ INTEGER_COLUMNS = ["hour", "month"]
 
 def connect_to_hopsworks():
 
-    # Imported here so that the local feature store can use
-    # this file without installing hopsworks
-    import hopsworks
+    # One shared login (monitoring.store): a down Hopsworks costs one
+    # timeout per run, not one per call.
+    from monitoring import store
 
-    # strip(): a pasted secret often carries a space, quotes or a newline,
-    # which breaks the Hopsworks login
-    api_key = os.getenv("HOPSWORKS_API_KEY", "").strip().strip("\"'").strip()
-    project_name = os.getenv("HOPSWORKS_PROJECT", "").strip().strip("\"'").strip()
-
-    if not api_key or not project_name:
+    if not store.fs_enabled():
         raise ValueError(
             "HOPSWORKS_API_KEY and HOPSWORKS_PROJECT "
-            "must be set in the .env file."
+            "must be set (and DISABLE_HOPSWORKS must not be 1)."
         )
 
-    project = hopsworks.login(
-        project=project_name,
-        api_key_value=api_key
-    )
+    project = store.get_project()
 
     print(f"Connected to Hopsworks project: {project.name}")
 

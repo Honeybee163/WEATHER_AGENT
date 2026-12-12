@@ -193,9 +193,11 @@ def save_outputs(models, predictions, results):
 
     for metric, model in models.items():
 
+        # compress: the registry upload and the model cache stay small
         joblib.dump(
             model,
-            f"{MODEL_DIR}/rf_{metric}.joblib"
+            f"{MODEL_DIR}/rf_{metric}.joblib",
+            compress=3
         )
 
     predictions.to_csv(PREDICTIONS_PATH, index=False)

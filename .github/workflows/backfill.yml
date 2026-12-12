@@ -1,5 +1,9 @@
 name: Historical backfill (manual, run once)
 
+# Same feature code as the hourly pipeline, for past dates. Stores the
+# hourly records in Hopsworks and in the mirror, creates the engineered
+# features and the 24-hour targets. Run it once before the first training.
+
 on:
   workflow_dispatch:
     inputs:
@@ -7,18 +11,23 @@ on:
         description: "days of history"
         default: "90"
 
+permissions:
+  contents: write
+
 jobs:
   backfill:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       PYTHONPATH: BACKEND
+      MIRROR_DIR: ../mirror
       CITY_NAME: ${{ secrets.CITY_NAME }}
       LATITUDE: ${{ secrets.LATITUDE }}
       LONGITUDE: ${{ secrets.LONGITUDE }}
       HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
       HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
       HOPSWORKS_HOSTNAME_VERIFICATION: "False"
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,5 +36,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
-      - working-directory: BACKEND
+      - name: Mirror - pull
+        run: scripts/mirror_sync.sh pull
+      - name: Backfill
+        working-directory: BACKEND
         run: python -m src.ingestion.backfill --days "${{ github.event.inputs.days }}"
+      - name: Mirror - push
+        if: always()
+        run: scripts/mirror_sync.sh push

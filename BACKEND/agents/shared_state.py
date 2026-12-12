@@ -10,9 +10,9 @@ from monitoring import store
 # Configuration
 # ---------------------------------------
 
-STATE_PATH = "data/processed/agent_state.json"
+STATE_PATH = os.path.join(store.MIRROR_DIR, "agent_state.json")
 
-LOG_PATH = "logs/agents.log"
+LOG_PATH = os.getenv("AGENT_LOG_PATH", "logs/agents.log")
 
 # One row in the feature group, updated by every run
 STATE_KEY = "latest"
@@ -24,7 +24,7 @@ STATE_KEY = "latest"
 
 def get_logger(name):
 
-    os.makedirs("logs", exist_ok=True)
+    os.makedirs(os.path.dirname(LOG_PATH) or ".", exist_ok=True)
 
     logger = logging.getLogger(name)
 
@@ -50,8 +50,9 @@ def get_logger(name):
 # Shared state of the agents
 # ---------------------------------------
 # The state is saved in the Feature Store (feature group agent_state),
-# because a GitHub Actions runner starts empty every hour. A local file
-# is the backup when Hopsworks is not available.
+# because a GitHub Actions runner starts empty every hour. The local copy
+# lives in the mirror folder (the `data-mirror` branch on GitHub Actions),
+# so it is the fallback when Hopsworks is not available.
 
 def load_local_state():
 
@@ -64,9 +65,7 @@ def load_local_state():
 
 def load_remote_state():
 
-    if not store.fs_enabled():
-        return {}
-
+    # store.read() uses Hopsworks and falls back to the mirror copy
     try:
         saved = store.read("agent_state")
 
