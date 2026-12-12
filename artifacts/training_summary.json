@@ -1,4 +1,16 @@
 {
+<<<<<<< HEAD
+  "run_id": "train-20261212145811-21a999",
+  "trigger": "manual",
+  "request_id": null,
+  "status": "failed",
+  "rows": 2966,
+  "data_source": "hopsworks+mirror",
+  "hopsworks_status": "ok",
+  "finished_at": "2026-12-12T15:01:22.932217+00:00",
+  "duration_seconds": 191.7,
+=======
+
   "run_id": "train-20261212145811-21a999",
   "trigger": "manual",
   "request_id": null,
