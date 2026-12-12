@@ -1,23 +1,109 @@
 {
-<<<<<<< HEAD
-  "run_id": "train-20261212145811-21a999",
+  "run_id": "train-20261212162546-8ca8f3",
   "trigger": "manual",
   "request_id": null,
-  "status": "failed",
-  "rows": 2966,
-  "data_source": "hopsworks+mirror",
+  "status": "ok",
+  "rows": 2967,
+  "data_source": "hopsworks",
   "hopsworks_status": "ok",
-  "finished_at": "2026-12-12T15:01:22.932217+00:00",
-  "duration_seconds": 191.7,
-=======
-  "run_id": "train-20261212145811-21a999",
-  "trigger": "manual",
-  "request_id": null,
-  "status": "failed",
-  "rows": 2966,
-  "data_source": "hopsworks+mirror",
-  "hopsworks_status": "ok",
-  "finished_at": "2026-12-12T15:01:22.932217+00:00",
-  "duration_seconds": 191.7,
-  "decisions": []
+  "finished_at": "2026-12-12T16:29:31.960317+00:00",
+  "duration_seconds": 223.0,
+  "decisions": [
+    {
+      "metric": "temperature",
+      "model_name": "temperature_model",
+      "model_type": "sarimax",
+      "candidate_MAE": 0.6594177724,
+      "champion_version": 2.0,
+      "champion_MAE": 0.4212991825,
+      "decision": "registered",
+      "new_version": 3,
+      "reason": "champion has an old model format",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "humidity",
+      "model_name": "humidity_model",
+      "model_type": "sarimax",
+      "candidate_MAE": 4.0543751261,
+      "champion_version": 2.0,
+      "champion_MAE": 3.5565947817,
+      "decision": "registered",
+      "new_version": 3,
+      "reason": "champion has an old model format",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "precipitation",
+      "model_name": "rain_model",
+      "model_type": "sarimax",
+      "candidate_MAE": 0.0019184652,
+      "champion_version": 1.0,
+      "champion_MAE": 0.0570526536,
+      "decision": "registered",
+      "new_version": 2,
+      "reason": "champion has an old model format",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "uv_index",
+      "model_name": "uv_model",
+      "model_type": "sarimax",
+      "candidate_MAE": 0.0868221487,
+      "champion_version": 1.0,
+      "champion_MAE": 0.1561295608,
+      "decision": "registered",
+      "new_version": 2,
+      "reason": "champion has an old model format",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "AQI",
+      "model_name": "aqi_model",
+      "model_type": "lstm",
+      "candidate_MAE": 23.6076991443,
+      "champion_version": 2.0,
+      "champion_MAE": 11.0219119056,
+      "decision": "registered",
+      "new_version": 3,
+      "reason": "champion has an old model format",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "wind_speed",
+      "model_name": "wind_model",
+      "model_type": "lstm",
+      "candidate_MAE": 0.4672135873,
+      "champion_version": 2.0,
+      "champion_MAE": 0.4260143382,
+      "decision": "registered",
+      "new_version": 3,
+      "reason": "champion has an old model format",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "rain_probability",
+      "model_name": "rain_probability_model",
+      "model_type": "random_forest",
+      "candidate_MAE": 5.5988281522,
+      "champion_version": null,
+      "champion_MAE": null,
+      "decision": "registered",
+      "new_version": 1,
+      "reason": "first model",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "wind_direction",
+      "model_name": "wind_direction_model",
+      "model_type": "random_forest",
+      "candidate_MAE": 54.6064980818,
+      "champion_version": null,
+      "champion_MAE": null,
+      "decision": "registered",
+      "new_version": 1,
+      "reason": "first model",
+      "stored_in": "hopsworks"
+    }
+  ]
 }

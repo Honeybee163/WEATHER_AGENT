@@ -389,7 +389,7 @@ when Hopsworks is down.
 
 <!-- AGENT_PERFORMANCE:START -->
 ### Agent performance
-_Generated 2026-12-12 16:10 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-12 16:30 UTC from the Hopsworks Feature Store_
 
 #### LLM calls and failures
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
@@ -433,7 +433,16 @@ _no drift event logged_
 _no fallback was needed so far_
 
 #### Models (latest training)
-_no training run yet_
+| metric           | model         |    MAE |   RMSE |     R2 |   MAE_vs_naive_% | beats_naive   |
+|:-----------------|:--------------|-------:|-------:|-------:|-----------------:|:--------------|
+| temperature      | sarimax       |  0.659 |  0.859 |  0.957 |           -5.275 | False         |
+| humidity         | sarimax       |  4.054 |  5.049 |  0.882 |            6.489 | True          |
+| precipitation    | sarimax       |  0.002 |  0.019 | -0.509 |            0     | False         |
+| uv_index         | sarimax       |  0.087 |  0.201 |  0.972 |          -10.381 | False         |
+| AQI              | lstm          | 23.608 | 30.012 |  0.292 |           18.473 | True          |
+| wind_speed       | lstm          |  0.467 |  0.603 | -0.05  |           29.568 | True          |
+| rain_probability | random_forest |  5.599 |  8.866 | -0.741 |            6.911 | True          |
+| wind_direction   | random_forest | 54.606 | 71.502 |  0.04  |            5.548 | True          |
 
 Last training runs:
 
