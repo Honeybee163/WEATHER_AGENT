@@ -200,3 +200,25 @@ The chance of rain is low, with a probability of 12 % and no measurable rainfa
 
 Public safety recommendations  
 Given the unhealthy AQI of 157, the primary safety warning remains to limit outdoor activities and keep windows closed. People with asthma, heart disease, or other respiratory conditions should take extra precautions. Even though rain is unlikely, stay informed of any updates, and consider using air‑purifying devices indoors to improve indoor air quality.",1.593,success,
+call-20261213151216-89e6e4,2026-12-13 15:12:17+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 13.07 °C
+- humidity: 82.74 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 156.0 AQI
+- wind_speed: 0.0 m/s
+- rain_probability: 11.19 %
+- wind_direction: 356.58 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{""Unhealthy AQI"": {""general_public"": ""Stay indoors as much as possible and keep windows closed to reduce exposure to polluted air."", ""sensitive_groups"": ""Stay inside, avoid strenuous activities, and keep medication handy."", ""outdoor_workers"": ""Limit time outdoors, wear protective masks, and take frequent breaks in clean air.""}}",1.337,success,
