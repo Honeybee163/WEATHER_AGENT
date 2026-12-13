@@ -2,3 +2,6 @@ run_key,run_id,trigger,agent,status,started_at,duration_seconds,message
 20261212-163445-4ae0-forecast,20261212-163445-4ae0,alert_check,forecast,ok,2026-12-12 11:34:45.480064+00:00,17.27,"forecast for 2026-12-13T16:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok); naive fallback for AQI, wind_speed"
 20261212-163445-4ae0-alert,20261212-163445-4ae0,alert_check,alert,ok,2026-12-12 11:35:02.758636+00:00,1.91,"2 alert(s): Unhealthy AQI, High Humidity (texts: llm)"
 20261212-163445-4ae0-report,20261212-163445-4ae0,alert_check,report,ok,2026-12-12 11:35:04.668585+00:00,1.72,report written by llm
+20261213-001208-1f4d-forecast,20261213-001208-1f4d,alert_check,forecast,ok,2026-12-12 19:12:08.123614+00:00,12.14,"forecast for 2026-12-14T00:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok); naive fallback for AQI, wind_speed"
+20261213-001208-1f4d-alert,20261213-001208-1f4d,alert_check,alert,ok,2026-12-12 19:12:20.268276+00:00,1.41,"2 alert(s): Poor Air For Sensitive Groups, High Humidity (texts: llm)"
+20261213-001208-1f4d-report,20261213-001208-1f4d,alert_check,report,ok,2026-12-12 19:12:21.686847+00:00,1.95,report written by llm

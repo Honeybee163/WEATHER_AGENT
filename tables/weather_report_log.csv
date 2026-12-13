@@ -16,3 +16,20 @@ Public safety recommendations
 Given the unhealthy AQI, limit outdoor activities and keep windows closed to reduce inhalation of polluted air. The high humidity of 90 % calls for the use of dehumidifiers or keeping indoor spaces well ventilated to deter mold growth. Follow these precautions to stay comfortable and safe.
 
 Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,"Unhealthy AQI, High Humidity"
+2026-12-13 00:12:23+00:00,2026-12-13 00:00:00+00:00,2026-12-14 00:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 13 Dec 2026, 05:12 AM PKT
+Forecast for: 14 Dec 2026, 05:00 AM PKT (about 24 hours ahead)
+
+Weather overview  
+The temperature will be a cool 9.9 °C with a gentle breeze from the north‑east at 49 degrees, moving at 3.7 km/h. The UV index will be zero, indicating no risk from sun exposure. Overall conditions will feel damp due to the high humidity.
+
+Air quality conditions  
+The US Air Quality Index is expected to be 104, placing it in the “moderate” range. This level can affect sensitive groups such as children, the elderly, and people with respiratory conditions. It is advisable to limit prolonged outdoor activities and keep windows closed where possible.
+
+Rain expectations  
+Rainfall intensity is forecast at 0.0 mm per hour and the probability of rain is only 7 %. With such a low chance, precipitation is unlikely, but the lingering moisture in the air contributes to the high humidity.
+
+Public safety recommendations  
+Because the AQI is 104, sensitive individuals should consider staying indoors and reducing exertion outdoors. The humidity of 96 % can make the environment feel damp, so stay hydrated and use a fan or dehumidifier if available. Monitor any changes in air quality and adjust activities accordingly.
+
+Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,"Poor Air For Sensitive Groups, High Humidity"
