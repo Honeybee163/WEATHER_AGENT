@@ -5,8 +5,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import html
+
 import plotly.express as px
 import plotly.graph_objects as go
+import plotly.io as pio
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -14,6 +17,88 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import data_access as da  # noqa: E402
 
 st.set_page_config(page_title="AgentWeather", page_icon="🌤️", layout="wide")
+
+# ------------------------------------------------------------------ styling
+ACCENT = "#4f8df7"
+COLORWAY = ["#4f8df7", "#f7a14f", "#34c38f", "#a76ff2", "#f46a6a", "#2bb8c7", "#e6c229", "#8a94a6"]
+
+pio.templates["agentweather"] = go.layout.Template(
+    layout=dict(
+        colorway=COLORWAY,
+        font=dict(family="Inter, system-ui, sans-serif", size=13),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        xaxis=dict(gridcolor="rgba(128,128,128,0.15)", zeroline=False, linecolor="rgba(128,128,128,0.3)"),
+        yaxis=dict(gridcolor="rgba(128,128,128,0.15)", zeroline=False, linecolor="rgba(128,128,128,0.3)"),
+        title=dict(font=dict(size=15)),
+        margin=dict(l=10, r=10, t=45, b=10),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
+        hoverlabel=dict(font_size=12),
+    )
+)
+pio.templates.default = "agentweather"
+px.defaults.template = "agentweather"
+
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+html, body, [class*="css"], .stMarkdown, .stDataFrame { font-family: 'Inter', system-ui, sans-serif; }
+.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1280px; }
+#MainMenu, footer { visibility: hidden; }
+
+/* hero */
+.aw-hero { padding: 26px 30px; border-radius: 18px; color: #fff; margin-bottom: 14px;
+  background: linear-gradient(135deg, #1f3c88 0%, #4f8df7 55%, #5bc0eb 100%);
+  box-shadow: 0 8px 24px rgba(31,60,136,0.25); }
+.aw-hero h1 { margin: 0; font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; color: #fff; padding: 0; }
+.aw-hero p { margin: 6px 0 14px 0; opacity: 0.9; font-size: 0.98rem; }
+.aw-pill { display: inline-block; padding: 4px 12px; margin: 0 8px 4px 0; border-radius: 999px;
+  background: rgba(255,255,255,0.18); font-size: 0.8rem; font-weight: 500; backdrop-filter: blur(4px); }
+
+/* tabs */
+.stTabs [data-baseweb="tab-list"] { gap: 6px; border-bottom: 1px solid rgba(128,128,128,0.25); }
+.stTabs [data-baseweb="tab"] { height: 44px; padding: 0 16px; border-radius: 10px 10px 0 0; font-weight: 500; }
+.stTabs [aria-selected="true"] { color: #4f8df7 !important; font-weight: 600; }
+
+/* headings */
+h2, h3 { font-weight: 650 !important; letter-spacing: -0.3px; }
+h3 { margin-top: 1.4rem !important; }
+
+/* forecast cards */
+.aw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 18px 0; }
+@media (max-width: 1000px) { .aw-grid { grid-template-columns: repeat(2, 1fr); } }
+.aw-card { padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.22);
+  background: rgba(128,128,128,0.07); transition: transform .15s ease, box-shadow .15s ease; }
+.aw-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+.aw-card .ic { font-size: 1.5rem; }
+.aw-card .lb { font-size: 0.78rem; text-transform: uppercase; letter-spacing: .6px; opacity: .65; margin-top: 4px; font-weight: 600; }
+.aw-card .vl { font-size: 1.6rem; font-weight: 700; margin-top: 2px; letter-spacing: -0.5px; }
+.aw-card .sb { font-size: 0.82rem; margin-top: 4px; opacity: .8; }
+.aw-chip { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-top: 8px; }
+.aw-up { background: rgba(244,106,106,0.16); color: #e04f4f; }
+.aw-down { background: rgba(52,195,143,0.18); color: #1f9d6f; }
+.aw-flat { background: rgba(128,128,128,0.18); }
+
+/* alerts */
+.aw-alert { padding: 12px 16px; border-radius: 12px; margin: 10px 0 4px 0; font-weight: 600;
+  border-left: 6px solid; }
+.aw-watch { background: rgba(247,200,79,0.16); border-color: #f7c84f; }
+.aw-warning { background: rgba(247,161,79,0.18); border-color: #f7a14f; }
+.aw-severe { background: rgba(244,106,106,0.18); border-color: #f46a6a; }
+
+/* built-in widgets */
+[data-testid="stMetric"] { padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(128,128,128,0.22);
+  background: rgba(128,128,128,0.07); }
+[data-testid="stMetricLabel"] { opacity: .7; font-weight: 600; }
+[data-testid="stDataFrame"] { border-radius: 12px; overflow: hidden; border: 1px solid rgba(128,128,128,0.2); }
+[data-testid="stExpander"] { border-radius: 12px; border: 1px solid rgba(128,128,128,0.22); }
+[data-testid="stAlert"] { border-radius: 12px; }
+.stButton > button { border-radius: 10px; font-weight: 600; border: 1px solid rgba(79,141,247,0.5); }
+.stButton > button:hover { border-color: #4f8df7; color: #4f8df7; }
+.aw-report { padding: 18px 22px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.22);
+  background: rgba(79,141,247,0.06); }
+</style>
+""", unsafe_allow_html=True)
 
 CITY = da.secret("CITY_NAME") or "Lahore"
 
@@ -30,6 +115,23 @@ METRICS = {
 }
 
 SEVERITY_ICON = {"watch": "🟡", "warning": "🟠", "severe": "🔴"}
+
+METRIC_ICON = {
+    "temperature": "🌡️", "aqi": "😷", "precipitation": "🌧️", "rain_probability": "☔",
+    "humidity": "💧", "uv_index": "🔆", "wind_speed": "💨", "wind_direction": "🧭",
+}
+
+
+def forecast_card(icon, label, value, sub="", delta=None):
+    chip = ""
+    if delta is not None:
+        cls = "aw-up" if delta > 0.05 else "aw-down" if delta < -0.05 else "aw-flat"
+        arrow = "▲" if delta > 0.05 else "▼" if delta < -0.05 else "■"
+        chip = f'<span class="aw-chip {cls}">{arrow} {delta:+.1f} vs now</span>'
+    sub_html = f'<div class="sb">{html.escape(sub)}</div>' if sub else ""
+    return (f'<div class="aw-card"><div class="ic">{icon}</div>'
+            f'<div class="lb">{html.escape(label)}</div>'
+            f'<div class="vl">{html.escape(value)}</div>{sub_html}{chip}</div>')
 
 COMPASS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
            "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
@@ -84,8 +186,14 @@ obs = obs.sort_values("timestamp")
 if "precipitation" in obs:
     obs["rain_flag"] = (obs["precipitation"] >= 0.1) * 100.0
 
-st.title(f"🌤️ AgentWeather - {CITY}")
-st.caption("24-hour forecasts of weather and air quality, made by a LangGraph agent system.")
+MODE_LABEL = {"live": "🟢 Live · Hopsworks", "mirror": "🟠 Fallback · GitHub mirror", "demo": "🟣 Demo data"}
+st.markdown(
+    f'''<div class="aw-hero"><h1>🌤️ AgentWeather · {html.escape(CITY)}</h1>
+    <p>24-hour forecasts of weather and air quality, made by a LangGraph agent system.</p>
+    <span class="aw-pill">{MODE_LABEL.get(data["mode"], data["mode"])}</span>
+    <span class="aw-pill">🕒 Updated {html.escape(str(state.get("updated_at", "n/a")))} UTC</span>
+    <span class="aw-pill">🎯 Forecast for {html.escape(str(state.get("target_time", "n/a")))}</span></div>''',
+    unsafe_allow_html=True)
 
 if data["mode"] == "demo":
     st.warning("DEMO DATA: Hopsworks and the data mirror are not available, so this is synthetic data."
@@ -95,15 +203,12 @@ elif data["mode"] == "mirror":
             + (f" ({data['error'][:120]})" if data.get("error") else " (no keys set)")
             + ". Showing the real data of the GitHub mirror (fallback store).")
 
-cols = st.columns(3)
-cols[0].caption(f"Agent state updated: {state.get('updated_at', 'n/a')} UTC")
-cols[1].caption(f"Forecast for: {state.get('target_time', 'n/a')}")
-if cols[2].button("Refresh data"):
+if st.button("🔄 Refresh data"):
     st.cache_data.clear()
     st.rerun()
 
-tabs = st.tabs(["Forecast", "Agent Activity", "EDA", "Explainability",
-                "Drift & Models", "Failed Agent Calls"])
+tabs = st.tabs(["🌤️ Forecast", "🤖 Agent Activity", "📊 EDA", "🔍 Explainability",
+                "📉 Drift & Models", "⚠️ Failed Agent Calls"])
 
 # ---------------------------------------------------------------- Forecast
 with tabs[0]:
@@ -112,19 +217,22 @@ with tabs[0]:
         st.info("No forecast yet. Run the hourly workflow first.")
     else:
         st.subheader("Forecast for the next 24 hours")
-        cards = st.columns(4)
-        for i, (key, (label, unit, column)) in enumerate(METRICS.items()):
+        card_html = []
+        for key, (label, unit, column) in METRICS.items():
             value = forecast.get(key)
             if value is None:
                 continue
             current = obs[column].dropna().iloc[-1] if column in obs and obs[column].notna().any() else None
-            shown = f"{compass(value)} ({value:.0f}°)" if key == "wind_direction" else f"{value:.1f} {unit}".strip()
+            shown, sub = f"{value:.1f} {unit}".strip(), ""
+            if key == "wind_direction":
+                shown, sub = f"{compass(value)}", f"{value:.0f}°"
             if key == "aqi":
-                shown = f"{value:.0f} - {aqi_label(value)}"
+                shown, sub = f"{value:.0f}", aqi_label(value)
             delta = None
             if current is not None and key != "wind_direction":
-                delta = f"{value - current:+.1f} vs now"
-            cards[i % 4].metric(label, shown, delta)
+                delta = float(value - current)
+            card_html.append(forecast_card(METRIC_ICON.get(key, "•"), label, shown, sub, delta))
+        st.markdown(f'<div class="aw-grid">{"".join(card_html)}</div>', unsafe_allow_html=True)
 
         st.subheader("Observed last 72 hours and the forecast")
         recent = obs[obs["timestamp"] >= obs["timestamp"].max() - pd.Timedelta(hours=72)]
@@ -137,18 +245,23 @@ with tabs[0]:
             if column not in recent or key not in forecast:
                 continue
             fig = go.Figure()
-            fig.add_scatter(x=recent["timestamp"], y=recent[column], mode="lines", name="observed")
+            fig.add_scatter(x=recent["timestamp"], y=recent[column], mode="lines", name="observed",
+                            line=dict(width=2.5, color=ACCENT), fill="tozeroy",
+                            fillcolor="rgba(79,141,247,0.08)")
             if target is not None:
                 fig.add_scatter(x=[target], y=[forecast[key]], mode="markers", name="forecast +24h",
-                                marker=dict(size=12, symbol="star", color="crimson"))
-            fig.update_layout(title=f"{label} {('(' + unit + ')') if unit else ''}", height=280,
-                              margin=dict(l=10, r=10, t=40, b=10), legend=dict(orientation="h"))
+                                marker=dict(size=15, symbol="star", color="#f46a6a",
+                                            line=dict(width=1, color="white")))
+            fig.update_layout(title=f"{METRIC_ICON.get(key, '')} {label} {('(' + unit + ')') if unit else ''}",
+                              height=290, hovermode="x unified")
             chart_cols[i % 2].plotly_chart(fig, width="stretch")
 
     st.subheader("Weather report")
     if state.get("weather_report"):
         st.caption(f"Written by: {state.get('report_source', '?')} | {state.get('report_generated_at', '')}")
+        st.markdown('<div class="aw-report">', unsafe_allow_html=True)
         st.markdown(state["weather_report"])
+        st.markdown('</div>', unsafe_allow_html=True)
     else:
         st.info("No report yet.")
     reports = data.get("weather_report_log", pd.DataFrame())
@@ -167,7 +280,11 @@ with tabs[1]:
         st.success("No hazards are forecast for the next 24 hours.")
     for item in sorted(details, key=lambda d: -["watch", "warning", "severe"].index(d["severity"])):
         texts = state.get("warnings", {}).get(item["alert"], {})
-        with st.expander(f"{SEVERITY_ICON.get(item['severity'], '')} {item['alert']} - {item['severity']}", expanded=True):
+        st.markdown(
+            f'<div class="aw-alert aw-{item["severity"]}">{SEVERITY_ICON.get(item["severity"], "")} '
+            f'{html.escape(str(item["alert"]))} · {html.escape(str(item["severity"]).title())}</div>',
+            unsafe_allow_html=True)
+        with st.expander("Details and advice", expanded=True):
             st.write(f"Forecast {item['metric']}: **{item['value']:.1f}**")
             if texts:
                 a, b, c = st.columns(3)
