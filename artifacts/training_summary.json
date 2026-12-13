@@ -1,23 +1,109 @@
 {
-<<<<<<< HEAD
-  "run_id": "train-20261212145811-21a999",
-  "trigger": "manual",
-  "request_id": null,
-  "status": "failed",
-  "rows": 2966,
+  "run_id": "train-20261213133423-bb3847",
+  "trigger": "drift",
+  "request_id": "retrain-20261213133313-caab02",
+  "status": "ok",
+  "rows": 2971,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
-  "finished_at": "2026-12-12T15:01:22.932217+00:00",
-  "duration_seconds": 191.7,
-=======
-  "run_id": "train-20261212145811-21a999",
-  "trigger": "manual",
-  "request_id": null,
-  "status": "failed",
-  "rows": 2966,
-  "data_source": "hopsworks+mirror",
-  "hopsworks_status": "ok",
-  "finished_at": "2026-12-12T15:01:22.932217+00:00",
-  "duration_seconds": 191.7,
-  "decisions": []
+  "finished_at": "2026-12-13T13:36:13.800366+00:00",
+  "duration_seconds": 106.3,
+  "decisions": [
+    {
+      "metric": "temperature",
+      "model_name": "temperature_model",
+      "model_type": "sarimax",
+      "candidate_MAE": 0.6608843034,
+      "champion_version": 3,
+      "champion_MAE": 0.6594177724,
+      "decision": "kept champion",
+      "new_version": null,
+      "reason": "does not beat the naive baseline",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "humidity",
+      "model_name": "humidity_model",
+      "model_type": "sarimax",
+      "candidate_MAE": 4.0336871351,
+      "champion_version": 3,
+      "champion_MAE": 4.0543751261,
+      "decision": "kept champion",
+      "new_version": null,
+      "reason": "improvement 0.51% is below 1.0%",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "precipitation",
+      "model_name": "rain_model",
+      "model_type": "sarimax",
+      "candidate_MAE": 0.0019138756,
+      "champion_version": 2,
+      "champion_MAE": 0.0019184652,
+      "decision": "kept champion",
+      "new_version": null,
+      "reason": "improvement 0.24% is below 1.0%",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "uv_index",
+      "model_name": "uv_model",
+      "model_type": "sarimax",
+      "candidate_MAE": 0.0893495551,
+      "champion_version": 2,
+      "champion_MAE": 0.0868221487,
+      "decision": "kept champion",
+      "new_version": null,
+      "reason": "does not beat the naive baseline",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "AQI",
+      "model_name": "aqi_model",
+      "model_type": "lstm",
+      "candidate_MAE": 23.9765844499,
+      "champion_version": 3,
+      "champion_MAE": 23.6076991443,
+      "decision": "kept champion",
+      "new_version": null,
+      "reason": "improvement -1.56% is below 1.0%",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "wind_speed",
+      "model_name": "wind_model",
+      "model_type": "lstm",
+      "candidate_MAE": 0.461114132,
+      "champion_version": 4,
+      "champion_MAE": 0.4611141317,
+      "decision": "kept champion",
+      "new_version": null,
+      "reason": "improvement -0.00% is below 1.0%",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "rain_probability",
+      "model_name": "rain_probability_model",
+      "model_type": "random_forest",
+      "candidate_MAE": 5.4703382807,
+      "champion_version": 2,
+      "champion_MAE": 5.4703382807,
+      "decision": "kept champion",
+      "new_version": null,
+      "reason": "improvement 0.00% is below 1.0%",
+      "stored_in": "hopsworks"
+    },
+    {
+      "metric": "wind_direction",
+      "model_name": "wind_direction_model",
+      "model_type": "random_forest",
+      "candidate_MAE": 54.5404869148,
+      "champion_version": 1,
+      "champion_MAE": 54.6064980818,
+      "decision": "kept champion",
+      "new_version": null,
+      "reason": "improvement 0.12% is below 1.0%",
+      "stored_in": "hopsworks"
+    }
+  ]
 }
