@@ -33,3 +33,20 @@ Public safety recommendations
 Because the AQI is 104, sensitive individuals should consider staying indoors and reducing exertion outdoors. The humidity of 96 % can make the environment feel damp, so stay hydrated and use a fan or dehumidifier if available. Monitor any changes in air quality and adjust activities accordingly.
 
 Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,"Poor Air For Sensitive Groups, High Humidity"
+2026-12-13 13:32:56+00:00,2026-12-13 13:00:00+00:00,2026-12-14 13:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 13 Dec 2026, 06:32 PM PKT
+Forecast for: 14 Dec 2026, 06:00 PM PKT (about 24 hours ahead)
+
+Weather overview  
+The forecast for Lahore shows a cool temperature of 15.4 °C with high humidity at 78 %. The sky will be clear of precipitation, and the UV index will be zero, indicating no sunburn risk. Winds are calm at 0.0 km/h, blowing from the north (358 degrees), so there is little to no breeze to affect comfort levels.
+
+Air quality conditions  
+Air quality is classified as unhealthy with an AQI of 157. This level of particulate matter can irritate the respiratory system, especially for sensitive groups. Residents are advised to limit outdoor activities and keep windows closed to reduce exposure to the polluted air.
+
+Rain expectations  
+The chance of rain is low, with a probability of 12 % and no measurable rainfall expected (0.0 mm per hour). With calm winds and a dry atmosphere, any isolated showers are unlikely to develop, and the overall weather will remain dry.
+
+Public safety recommendations  
+Given the unhealthy AQI of 157, the primary safety warning remains to limit outdoor activities and keep windows closed. People with asthma, heart disease, or other respiratory conditions should take extra precautions. Even though rain is unlikely, stay informed of any updates, and consider using air‑purifying devices indoors to improve indoor air quality.
+
+Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Unhealthy AQI
