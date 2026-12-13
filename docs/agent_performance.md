@@ -1,5 +1,5 @@
 ### Agent performance
-_Generated 2026-12-13 09:06 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-13 13:36 UTC from the Hopsworks Feature Store_
 
 #### LLM calls and failures
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
@@ -39,6 +39,12 @@ _Precision = share of issued alerts that really happened 24 hours later, recall 
 #### Drift detection
 _no drift event logged_
 
+Retraining requests by status:
+
+| status   |   count |
+|:---------|--------:|
+| done     |       1 |
+
 #### Fallbacks used (Hopsworks / models / LLM)
 _no fallback was needed so far_
 
@@ -58,8 +64,8 @@ Last training runs:
 
 | started_at                       | trigger   |   rows |   duration_seconds | status   |
 |:---------------------------------|:----------|-------:|-------------------:|:---------|
-| 2026-12-10 09:19:55.822316+00:00 | daily     |   2627 |              126.1 | failed   |
 | 2026-12-11 10:51:52.798355+00:00 | daily     |   2627 |              102.2 | failed   |
 | 2026-12-12 10:56:20.682774+00:00 | daily     |   2627 |              116   | failed   |
 | 2026-12-12 14:58:11.214914+00:00 | manual    |   2966 |              191.7 | failed   |
 | 2026-12-12 16:25:46.941361+00:00 | manual    |   2967 |              223   | ok       |
+| 2026-12-13 09:03:04.625390+00:00 | daily     |   2970 |              175   | ok       |
