@@ -1,134 +1,107 @@
-# AgentWeather
+# 🌤️ AgentWeather
 
-24-hour forecasts of **six weather and air-quality metrics** for one city
-(default: Lahore): **AQI, temperature, precipitation (mm) and rain probability,
-humidity, UV index, wind (speed and direction)**. The system is a serverless
-pipeline: GitHub Actions collects data every hour, Hopsworks stores features,
-models and logs, four LangGraph agents forecast, warn, report and watch for
-drift, and a Streamlit dashboard shows everything.
+**24-hour forecasts of weather and air quality for one city (default: Lahore), made by an automated pipeline and four LangGraph agents.**
 
-Every external service has a fallback, so a failing API does not stop the
-system: **Hopsworks → local mirror**, **LLM → backup models → templates**,
-**Model Registry → model cache → naive forecast**.
+| | |
+|---|---|
+| **Predicts** | AQI · temperature · precipitation (mm) and rain probability · humidity · UV index · wind speed and direction |
+| **Collects data** | every hour (GitHub Actions) from OpenWeather and AQICN |
+| **Stores** | features, models and logs in Hopsworks, with a local fallback copy |
+| **Shows** | forecasts, alerts, a news-style report, EDA, SHAP/LIME, drift and failed calls in a Streamlit dashboard |
 
-## Submission
+Every external service has a fallback, so a failing API does not stop the system:
+
+> **Hopsworks → local mirror** · **LLM → backup models → templates** · **Model Registry → model cache → naive forecast**
+
+---
+
+## 📌 Submission
 
 | Item | Where |
 |---|---|
-| GitHub repository | this repository (submit its URL only) |
-| Forecasting system | `BACKEND/` + `.github/workflows/` (hourly ingestion, daily training, drift-triggered training) |
-| Dashboard (public URL) | **`https://<your-app>.streamlit.app`** ← put the URL of your deployed app here, see [Deploy the dashboard](#5-deploy-the-dashboard) |
-| Report | [Report](#report) at the end of this README (data sources, imputation, model choices, issues and fixes, agent performance, alert quality, drift detection, LLM call failures) |
+| GitHub repository | this repository |
+| Forecasting system | `BACKEND/` and `.github/workflows/` |
+| Dashboard (public URL) | **`https://<your-app>.streamlit.app`** ← replace with your deployed URL |
+| Report | [Report](#-report) at the end of this README |
+
+## 📑 Contents
+
+1. [How it works](#-how-it-works)
+2. [Quick start](#-quick-start)
+3. [Fallbacks](#-fallbacks)
+4. [Requirements coverage](#-requirements-coverage)
+5. [Project layout and tests](#-project-layout-and-tests)
+6. [Troubleshooting](#-troubleshooting)
+7. [Report](#-report)
 
 ---
 
-## 1. Architecture
+## 🧭 How it works
 
 ```
-                    GitHub Actions
- ┌───────────────────────────────────────────────────────────────────┐
- │ hourly_pipeline.yml (every hour)                                   │
- │   OpenWeather + AQICN ──► fuse / clean ──► ingestion               │
- │                                   │                                │
- │                                   ├──► local mirror  (always)      │
- │                                   └──► Hopsworks Feature Store     │
- │   LangGraph:  Forecast ─► Alert ─► Weather Report ─► Drift         │
- │   (state shared between runs)                                      │
- │ train.yml (daily + when Drift Agent asks)                          │
- │   features+targets ─► SARIMAX / Random Forest / LSTM ─► champion   │
- │   rule ─► Hopsworks Model Registry (+ model cache)                 │
- │ backfill.yml (once) ─► same feature code for past dates            │
- └───────────────────────────────────────────────────────────────────┘
-          │                         │                         │
-   Hopsworks Feature Store    Hopsworks Model Registry   branch `data-mirror`
-   weather_features           one model per metric       (fallback copy of the
-   weather_engineered_features                            observations, logs,
-   forecast_ledger, logs ...                              agent state)
-          └──────────────┬──────────┴─────────────────────────┘
-                   Streamlit dashboard
-        (Hopsworks → data-mirror → demo data, always marked)
+ GitHub Actions
+ ├─ hourly_pipeline.yml   every hour
+ │    OpenWeather + AQICN → fuse and clean → local mirror + Hopsworks
+ │    LangGraph: Forecast → Alert → Weather Report → Drift
+ ├─ train.yml             daily, and when the Drift Agent asks
+ │    SARIMAX / Random Forest / LSTM → champion rule → Model Registry
+ └─ backfill.yml          once, same feature code for past dates
+
+ Storage:   Hopsworks Feature Store · Model Registry · branch `data-mirror` (fallback copy)
+ Dashboard: Streamlit  (Hopsworks → data-mirror → demo data, always marked)
 ```
 
-### The four agents (one LangGraph graph, `BACKEND/agents/workflow.py`)
+### The four agents
 
-| Agent | Job | Runs | Fallback |
+All four are nodes of one LangGraph graph (`BACKEND/agents/workflow.py`) and share a state that survives between runs.
+
+| Agent | What it does | When | If something fails |
 |---|---|---|---|
-| Forecast | Latest features + best model → 24-hour forecast for 8 outputs (6 metrics; precipitation also as rain probability, wind as speed and direction). Saved in the Forecast Ledger | hourly, after ingestion | model cache → naive forecast (value 24 h ago) per metric |
-| Alert | Fixed rules on all six metrics; texts for the general public, sensitive groups and outdoor workers | hourly | LLM chain → rule templates |
-| Weather Report | One news-style report from forecasts and alerts | daily (first run after 07:00 PKT) and after a new alert | LLM chain → Python template |
-| Drift | Data drift (live vs training features) and model drift (recent error vs validation error); alerts the team and starts an extra training run | daily | reference file → oldest 70 % of the data; registry → model cache |
-
-The agents share one state (`agent_state` feature group, local copy in the
-mirror) that survives between runs. Every run is logged in `agent_run_log`.
+| **Forecast** | Latest features + best model → 24-hour-ahead forecast for every metric, saved in the Forecast Ledger | hourly | cached model, then naive forecast (value of 24 h ago) |
+| **Alert** | Fixed rules on all six metrics; texts for the general public, sensitive groups and outdoor workers | hourly | LLM chain, then templates |
+| **Weather Report** | One news-style report from forecasts and alerts | daily (first run after 07:00 PKT) and after a new alert | LLM chain, then template |
+| **Drift** | Data drift and model drift; alerts the team and starts an extra training run | daily | reference file, then oldest 70 % of the data |
 
 ---
 
-## 2. Requirements coverage
+## 🚀 Quick start
 
-| Requirement | Implementation | Status |
-|---|---|---|
-| Fetch OpenWeather + AQICN, fuse and time-align | `data_sources/`, `data_processing/merge_data.py` (one record per timestamp, sources kept side by side, hourly grid in `feature_engineering/`) | done |
-| Documented imputation | `data_cleaning/cleaning.py`, see [Imputation](#imputation) | done |
-| Time + derived features | hour, day, month, weekday, sin/cos, rolling 3 h means, rates of change, rain flag, wind sin/cos | done |
-| Features and raw observations in Hopsworks | `weather_features` (raw) + `weather_engineered_features` (features and 24 h targets) | done (engineered group added) |
-| Pipeline every hour | `hourly_pipeline.yml` | restored (was missing from the working tree) |
-| Historical backfill, 24 h targets, newest 24 h forecast-only | `src/ingestion/backfill.py` + `build_feature_frame` | done; the 5-day archive gap is closed |
-| ≥ 3 model families, time split, naive baseline, RMSE/MAE/R² | SARIMAX, Random Forest (+ extra models), LSTM; 70/15/15 time split | done |
-| Model Registry, replace only when better | champion rule (≥ 1 % lower MAE) in `feature_store/model_registry.py` | done |
-| Training daily and on drift | `train.yml` (cron + `workflow_dispatch` from the Drift Agent) | restored |
-| Four agents in one LangGraph graph, shared state | `agents/workflow.py`, `agents/shared_state.py` | done |
-| Fixed-rule alerts for all six metrics, three audiences | `agents/alert_agent.py` | done |
-| LLM with proper fallbacks | `monitoring/llm_client.py` (model chain → templates) | improved |
-| Data and model drift, alert team, trigger training | `agents/drift_agent.py` (+ GitHub issue as team alert) | done |
-| Forecast Ledger, agent call log, failure log, drift log in the Feature Store | `monitoring/store.py` | done, with Hopsworks fallback |
-| Dashboard: forecasts, report, agent panel, EDA, SHAP/LIME, drift, failed calls | `FRONTEND/app.py` | done |
-| EDA before modelling | `BACKEND/notebooks/eda.ipynb`, `eda.json` in the dashboard | done |
-| Explainability | SHAP (Random Forest) and LIME | done |
+### 1. Secrets
 
----
+GitHub → Settings → Secrets and variables → Actions:
 
-## 3. Fallbacks (what happens when something fails)
+`CITY_NAME` · `LATITUDE` · `LONGITUDE` · `OPENWEATHER_API_KEY` · `AQICN_API_TOKEN` · `HOPSWORKS_API_KEY` · `HOPSWORKS_PROJECT` · `GROQ_API_KEY`
+Optional: `GROQ_MODEL` · `TEAM_WEBHOOK_URL`
 
-| Component | Primary | Fallback 1 | Fallback 2 | Logged in |
-|---|---|---|---|---|
-| Observations (write) | Hopsworks feature group | local mirror (written **first**); the missing hours are sent again by the next run (`unsynced_since.txt`) | – | `fallback_log` |
-| Observations (read) | Hopsworks + mirror combined | mirror alone | – | `fallback_log` |
-| Log tables, forecast ledger | Hopsworks | local CSV copy | rows wait in `_pending/` and are sent by the next `flush()` (also when that run adds no rows) | `fallback_log` |
-| Agent state | Hopsworks `agent_state` | `mirror/agent_state.json` | – | – |
-| Models | Model Registry champion | model cache (`models/cache`, kept by `actions/cache`) | naive forecast (value 24 h ago) | `fallback_log`, state `fallback_metrics` |
-| Champion rule in training | registry champion scores | scores in the model cache | – | `training_runs.decisions_json` (`stored_in`) |
-| LLM text | main model (`GROQ_MODEL`) | backup models (`GROQ_FALLBACK_MODELS`) | rule templates | `agent_call_log`, `llm_failure_log` |
-| Drift reference | `artifacts/drift_reference.json` | oldest 70 % of the observations | – | `fallback_log` |
-| Dashboard data | Hopsworks | GitHub branch `data-mirror` (real data) | demo data (marked) | banner on the page |
-| Team alert | webhook (optional) | `team_alerts.log` | GitHub issue | `drift_log` |
+Also set Settings → Actions → General → Workflow permissions to **Read and write**.
+Never commit a `.env` file. `.env.example` lists every variable.
 
-The branch `data-mirror` is a separate branch on purpose: an hourly commit on
-`main` would redeploy the dashboard every hour. Two workflows can push at the
-same time: CSV files are merged line by line (`merge=union`).
+### 2. First run, in this order
 
----
+1. Actions → **Historical backfill** → `days = 90`
+2. Actions → **Training** → `reason = manual`
+3. **Hourly ingestion and agents** now runs by itself every hour
+4. Deploy the dashboard (step 3)
 
-## 4. Setup
+### 3. Deploy the dashboard
 
-### Secrets (GitHub → Settings → Secrets and variables → Actions)
+Streamlit Community Cloud → New app → this repository, branch `main`, main file `FRONTEND/app.py`. Add these secrets:
 
-`CITY_NAME`, `LATITUDE`, `LONGITUDE`, `OPENWEATHER_API_KEY`, `AQICN_API_TOKEN`,
-`HOPSWORKS_API_KEY`, `HOPSWORKS_PROJECT`, `GROQ_API_KEY`; optional
-`GROQ_MODEL`, `TEAM_WEBHOOK_URL`. (`GITHUB_TOKEN` is provided by GitHub.)
-Never commit a `.env` file; `.env.example` lists every variable.
+```toml
+HOPSWORKS_API_KEY = "..."
+HOPSWORKS_PROJECT = "..."
+CITY_NAME = "Lahore"
+GITHUB_REPOSITORY = "owner/repo"   # for the data-mirror fallback
+# GITHUB_TOKEN = "..."             # only for a private repository
+```
 
-### First run (in this order)
+Then put the public URL in the Submission table above.
 
-1. Actions → **Historical backfill** → run with `days = 90` (more history, better models).
-2. Actions → **Training** → run once (`reason = manual`). It needs several minutes (longer with the LSTM).
-3. The **Hourly ingestion and agents** workflow now runs by itself every hour.
-4. Deploy the dashboard (next section).
-
-### Local run
+### Run locally
 
 ```bash
 pip install -r requirements-train.txt
-cp .env.example .env          # fill in the keys
+cp .env.example .env              # fill in the keys
 cd BACKEND
 python -m src.ingestion.backfill --days 90
 python -m training.train_pipeline --reason manual
@@ -137,255 +110,253 @@ python -m agents.workflow --trigger daily
 streamlit run ../FRONTEND/app.py
 ```
 
-Without Hopsworks keys (or with `DISABLE_HOPSWORKS=1`) everything runs on the
-local mirror (`BACKEND/data/mirror`) and the model cache.
-
-## 5. Deploy the dashboard
-
-Streamlit Community Cloud → New app → this repository, branch `main`, main file
-`FRONTEND/app.py`, requirements `FRONTEND/requirements.txt`. Secrets
-(App → Settings → Secrets):
-
-```toml
-HOPSWORKS_API_KEY = "..."
-HOPSWORKS_PROJECT = "..."
-CITY_NAME = "Lahore"
-GITHUB_REPOSITORY = "owner/repo"   # for the data-mirror fallback
-# GITHUB_TOKEN = "..."             # only when the repository is private
-```
-
-Put the public URL in the table at the top of this README.
-EDA and SHAP/LIME come from `artifacts/`, which the training workflow commits.
-
-## 6. Tests
-
-```bash
-pip install -r requirements-train.txt
-python -m pytest -q          # 39 tests, no network, no keys needed
-python -m reports.fault_injection     # LLM failure scenarios (run in BACKEND/)
-```
-
-The tests include a fake Hopsworks (Feature Store and Model Registry) for the
-primary path, outage and recovery scenarios, the model cache, SARIMAX serving,
-and the dashboard in demo and mirror mode.
-
-## 7. Repository layout
-
-```
-.github/workflows/   hourly_pipeline, train, backfill, ci
-scripts/mirror_sync.sh  pull/push of the data-mirror branch
-BACKEND/
-  data_sources/ data_processing/ data_cleaning/ feature_engineering/
-  feature_store/     hopsworks_feature_store, model_registry, fallback (mirror), model_cache
-  models/            baseline, sarimax, random_forest, lstm, extra_models, model_comparison
-  training/          train_pipeline, artifacts (EDA, drift reference, LIME), retraining_requests
-  agents/            workflow (LangGraph), forecast / alert / weather_report / drift agents
-  monitoring/        store (log tables + fallback), llm_client (model chain)
-  reports/           build_report (agent performance), fault_injection
-  src/ingestion/     main (hourly), backfill
-FRONTEND/            Streamlit app + data access (Hopsworks → mirror → demo)
-artifacts/           EDA, SHAP, LIME, model comparison, drift reference (committed by training)
-tests/
-```
-
-## 8. Troubleshooting
-
-* **No forecast on the dashboard** – run backfill and training once; the hourly workflow needs a registered model or a cached model, otherwise it uses the naive forecast and says so.
-* **Hopsworks login fails** – the run continues in fallback mode; see the `fallback_log` table and the *Failed Agent Calls* tab. Check `HOPSWORKS_API_KEY` for spaces or quotes (they are stripped, but a wrong project name is not fixed).
-* **Scheduled workflows stop after 60 days without repository activity** – GitHub disables them; re-enable under Actions.
-* **Private repository** – the dashboard needs `GITHUB_TOKEN` in its secrets to read the `data-mirror` branch.
+With `DISABLE_HOPSWORKS=1` everything runs on the local mirror and the model cache.
 
 ---
 
-# Report
+## 🛟 Fallbacks
 
-## 9. Data sources
+| Component | Primary | Fallback | Last resort |
+|---|---|---|---|
+| Observations (write) | Hopsworks | local mirror, written **first**; missing hours are sent again by the next run | – |
+| Observations (read) | Hopsworks + mirror | mirror alone | – |
+| Log tables, Forecast Ledger | Hopsworks | local CSV copy | rows wait in `_pending/` and are sent by the next run |
+| Agent state | Hopsworks | `mirror/agent_state.json` | – |
+| Models | Model Registry | model cache (`actions/cache`) | naive forecast |
+| Champion rule in training | registry scores | scores in the model cache | – |
+| LLM text | main model | backup models | rule templates |
+| Drift reference | `drift_reference.json` | oldest 70 % of the observations | – |
+| Dashboard data | Hopsworks | branch `data-mirror` (real data) | demo data (marked) |
+| Team alert | webhook (optional) | log file | GitHub issue |
+
+The branch `data-mirror` is separate on purpose: an hourly commit on `main` would redeploy the dashboard every hour. If two workflows push at the same time, CSV files are merged line by line.
+
+---
+
+## ✅ Requirements coverage
+
+| Requirement | Where | Status |
+|---|---|---|
+| Fetch OpenWeather + AQICN, fuse, time-align | `data_sources/`, `data_processing/merge_data.py` | ✅ |
+| Documented imputation | `data_cleaning/cleaning.py` ([details](#imputation)) | ✅ |
+| Time and derived features | `feature_engineering/f_engineering.py` | ✅ |
+| Features and raw data in Hopsworks | `weather_features` and `weather_engineered_features` | ✅ |
+| Pipeline every hour | `hourly_pipeline.yml` | ✅ restored |
+| Backfill, 24 h targets, newest 24 h forecast-only | `src/ingestion/backfill.py` | ✅ |
+| 3 model families, time split, naive baseline, RMSE/MAE/R² | SARIMAX, Random Forest, LSTM | ✅ |
+| Replace model only when better | champion rule in `feature_store/model_registry.py` | ✅ |
+| Training daily and on drift | `train.yml` | ✅ restored |
+| Four agents, one graph, shared state | `agents/workflow.py` | ✅ |
+| Fixed-rule alerts, three audiences | `agents/alert_agent.py` | ✅ |
+| LLM with fallbacks | `monitoring/llm_client.py` | ✅ improved |
+| Data and model drift, alert team, trigger training | `agents/drift_agent.py` | ✅ |
+| Ledger, call log, failure log, drift log in the Feature Store | `monitoring/store.py` | ✅ |
+| Dashboard with all components | `FRONTEND/app.py` | ✅ |
+| EDA, SHAP, LIME | `notebooks/eda.ipynb`, `training/artifacts.py` | ✅ |
+
+---
+
+## 🗂️ Project layout and tests
+
+```
+.github/workflows/   hourly_pipeline · train · backfill · ci
+scripts/             mirror_sync.sh (pull/push of the data-mirror branch)
+BACKEND/
+  data_sources/  data_processing/  data_cleaning/  feature_engineering/
+  feature_store/     Hopsworks, model registry, mirror fallback, model cache
+  models/            baseline, SARIMAX, Random Forest, LSTM
+  training/          train pipeline, EDA/SHAP/LIME artifacts, retraining requests
+  agents/            LangGraph workflow and the four agents
+  monitoring/        log tables with fallback, LLM client
+  reports/           agent performance report, LLM fault injection
+  src/ingestion/     hourly ingestion, backfill
+FRONTEND/            Streamlit dashboard
+artifacts/           EDA, SHAP, LIME, model comparison (committed by training)
+tests/
+```
+
+```bash
+python -m pytest -q                  # 39 tests, no network and no keys needed
+python -m reports.fault_injection    # LLM failure scenarios (run inside BACKEND/)
+```
+
+The tests cover a fake Hopsworks for the primary path, outage and recovery, the model cache, SARIMAX serving, and the dashboard in demo and mirror mode.
+
+---
+
+## 🔧 Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| No forecast on the dashboard | Run backfill and training once. Without a model the naive forecast is used and shown as such. |
+| Hopsworks login fails | The run continues in fallback mode. See the `fallback_log` table and the *Failed Agent Calls* tab. Check the project name. |
+| LLM calls always fail | Open the `llm_failure_log` table and read the `error` column (wrong key, wrong `GROQ_MODEL`, rate limit). The templates keep the system working. |
+| Scheduled workflows stop | GitHub disables them after 60 days without repository activity. Re-enable under Actions. |
+| Private repository | The dashboard needs `GITHUB_TOKEN` in its secrets to read the `data-mirror` branch. |
+
+---
+
+# 📝 Report
+
+## 1. Data sources
 
 | Source | Used for | Access |
 |---|---|---|
-| OpenWeather (current weather) | temperature, humidity, precipitation, wind speed/direction | hourly, API key |
-| AQICN (current air quality) | AQI, PM2.5, PM10, O3, NO2, SO2, CO | hourly, token |
-| Open-Meteo archive + air-quality API | history for the backfill (same variables; UV index) | no key |
-| Open-Meteo forecast API with `past_days` | the last ~8 days up to now (the archive is 5 days late) | no key |
+| OpenWeather (current) | temperature, humidity, precipitation, wind speed and direction | hourly, API key |
+| AQICN (current) | AQI, PM2.5, PM10, O3, NO2, SO2, CO | hourly, token |
+| Open-Meteo archive + air quality | history for the backfill, UV index | no key |
+| Open-Meteo forecast API (`past_days`) | the last ~8 days up to now (the archive is 5 days late) | no key |
 
-Both live sources are fused into **one record per timestamp**: the sources hold
-different variables, so they are kept side by side as separate features (no
-averaging needed). If one source is down, the hour is still stored with the
-other source's values and the gap is handled by the imputation below.
-Live records come at a random minute; they are aligned to a full-hour grid
-(`feature_engineering/f_engineering.py`, last record of the hour wins).
+The two live sources hold different variables, so they are fused into **one record per timestamp** and kept side by side as separate features. If one source is down, the hour is still stored with the other source's values. Live records arrive at a random minute and are aligned to a full-hour grid (the last record of the hour wins).
 
-## 10. Imputation (documented strategy)
+## 2. Imputation
+
+<a id="imputation"></a>
 
 | Variable | Strategy | Why |
 |---|---|---|
-| temperature, humidity, wind speed | time interpolation, **only** when the gap between two real values is ≤ 3 h | smooth variables; longer gaps are not invented |
-| wind direction | circular interpolation (sin/cos), 359° and 1° are neighbours | an angle cannot be averaged |
-| AQI and pollutants | forward fill only if the last real value is ≤ 1 h old | pollution changes fast; a stale value would mislead |
-| precipitation, rain probability, UV | never invented | zero rain and zero UV are real values, a guess would bias the models |
-| impossible values | marked missing (temperature outside −80…60 °C, humidity outside 0…100 %, UV > 20, negative rain/AQI …) | sensor/API errors |
-| statistical outliers | reported (IQR rule), not removed | extreme weather and pollution peaks are real |
-| long outages | rows stay empty and are dropped from training; the rate of change is only calculated across ≤ 3 h | no fabricated history |
+| Temperature, humidity, wind speed | time interpolation, only for gaps of 3 h or less | smooth variables; longer gaps are not invented |
+| Wind direction | circular interpolation (sin/cos) | 359° and 1° are neighbours |
+| AQI and pollutants | forward fill only if the last real value is 1 h old or less | pollution changes fast |
+| Precipitation, rain probability, UV | never invented | zero rain and zero UV are real values |
+| Impossible values | marked missing (e.g. humidity outside 0–100 %) | sensor or API errors |
+| Statistical outliers | reported (IQR rule), not removed | extremes are real |
+| Long outages | rows stay empty and are left out of training | no fabricated history |
 
-A missing-values report is written by the cleaning step. The Forecast Agent
-uses the same function as training (`build_feature_frame`), so there is no
-training/serving skew.
+**Features:** hour, day, month, weekday, sin/cos of hour and month, 3 h rolling means, rates of change, rain flag, wind-direction sin/cos.
+**Targets:** the exact value 24 hours later, matched by timestamp (so a gap cannot shift a target). The newest 24 hours have no target and are used for forecasting only.
+The Forecast Agent uses the same function as training, so there is no training/serving skew.
 
-Features: hour, day, month, weekday, sin/cos of hour and month, 3 h rolling
-means (temperature, humidity, AQI, wind), rate of change (same four), rain
-flag (≥ 0.1 mm), wind-direction sin/cos. **Targets** are the exact value 24
-hours later (matched by timestamp, not `shift(-24)`, so gaps cannot shift a
-target). The newest 24 hours have no target and are used for forecasting only.
-Rain probability is learned from the 0/100 rain flag, wind direction as sin and
-cos that are turned back into degrees.
-
-## 11. Model choices and evaluation
+## 3. Model choices and evaluation
 
 | Family | Model | Notes |
 |---|---|---|
-| Statistical | SARIMAX (1,0,1)(1,1,0,24) per metric | daily seasonality; missing hours are allowed |
-| Classical ML | Random Forest (200 trees) per metric; classifier for rain probability; sin/cos regressor for wind direction | SHAP and LIME explain this model |
-| Deep learning | LSTM (64 units, dropout 0.2, 48 h input, 50 epochs with early stopping) | multi-output |
+| Statistical | SARIMAX (1,0,1)(1,1,0,24) | daily seasonality; tolerates missing hours |
+| Classical ML | Random Forest (200 trees), rain-probability classifier, wind-direction sin/cos regressor | explained with SHAP and LIME |
+| Deep learning | LSTM (64 units, dropout 0.2, 48 h input, early stopping) | multi-output |
 
-* **Split:** time-based 70 % train / 15 % validation / 15 % test. No shuffling.
-* **Baseline:** the naive forecast, the value of 24 hours ago, for every metric.
-* **Metrics:** RMSE, MAE, R² per metric and model; `MAE vs naive %` shows the gain over the baseline.
-* **Champion rule:** per metric the best validation MAE is chosen; it replaces the registered model only if it is at least 1 % better (or if the champion has an old file format). The first model is registered without a champion.
-* **Explainability:** SHAP (mean |SHAP| per feature) and LIME for the newest forecast.
+* **Split:** time-based 70 % train / 15 % validation / 15 % test, no shuffling.
+* **Baseline:** the naive forecast, the value of 24 hours ago.
+* **Metrics:** RMSE, MAE and R² per metric and model.
+* **Champion rule:** the best validation MAE per metric replaces the registered model only if it is at least 1 % better.
 
-### Offline verification on synthetic data
+<details>
+<summary><b>Offline verification on synthetic data</b> (not real Lahore results)</summary>
 
-The live city numbers appear in the generated section below after the first
-training run. To prove that the pipeline works end to end, it was run on 90
-days of synthetic data (seasonal and daily cycles, noise, API outages, sensor
-gaps). **These are not real Lahore results**:
+The pipeline was run end to end on 90 days of synthetic data (seasonal cycles, noise, API outages, sensor gaps):
 
-| metric | selected model | MAE | R² | MAE gain vs naive |
+| Metric | Selected model | MAE | R² | MAE gain vs naive |
 |---|---|---|---|---|
-| temperature | SARIMAX | 1.04 | 0.91 | 9.1 % |
-| humidity | Random Forest | 5.99 | 0.52 | 21.1 % |
-| precipitation | SARIMAX | 0.57 | −0.67 | −7.3 % (no model beats the baseline) |
+| Temperature | SARIMAX | 1.04 | 0.91 | 9.1 % |
+| Humidity | Random Forest | 5.99 | 0.52 | 21.1 % |
+| Precipitation | SARIMAX | 0.57 | −0.67 | −7.3 % (no model beats the baseline) |
 | UV index | SARIMAX | 0.0005 | 1.00 | 95 % (synthetic UV is a perfect curve) |
 | AQI | Random Forest | 19.2 | 0.48 | 18.9 % |
-| wind speed | Random Forest | 0.78 | −0.01 | 30.1 % |
-| rain probability | Random Forest | 25.6 | −0.06 | 29.1 % |
-| wind direction (°) | Random Forest | 31.4 | −0.01 | 18.6 % |
+| Wind speed | Random Forest | 0.78 | −0.01 | 30.1 % |
+| Rain probability | Random Forest | 25.6 | −0.06 | 29.1 % |
+| Wind direction (°) | Random Forest | 31.4 | −0.01 | 18.6 % |
 
-Precipitation is the weakest metric by nature (rare, bursty, hard 24 hours
-ahead); the dashboard shows `beats_naive = False` instead of hiding it.
+Precipitation is the weakest metric by nature (rare and bursty). The dashboard shows `beats_naive = False` instead of hiding it.
 
-## 12. Issues found and fixes
+</details>
 
-The project was audited, run end to end and tested. Findings and fixes:
+## 4. Issues found and fixes
 
-| # | Issue | Effect | Fix |
-|---|---|---|---|
-| 1 | `.github/workflows/` was deleted in the working tree | no hourly ingestion, no daily/drift training | all four workflows restored and extended (mirror, model cache, permissions) |
-| 2 | SARIMAX model files were **≈ 509 MB each** (fitted results hold the state of every training hour) | Model Registry upload/download fails or is very slow; the last training run was recorded as `failed` | only settings + fitted parameters are saved (**≈ 8 KB**); the parameters are applied to the newest 14 days when forecasting. Random Forest files are compressed |
-| 3 | SARIMAX was validated on 1–24 h horizons but served at exactly +24 h | champion selection was biased towards SARIMAX | validation is now exactly 24 h ahead from every hour |
-| 4 | SARIMAX serving needed 24 real hours in the last 48 h and extended from the training end | forecasts fell back to naive; logs showed "needs 24 real hours" | forecasting applies the saved parameters to a recent window and tolerates missing hours |
-| 5 | The weather archive is 5 days late | hole between history and live data | the last days come from the forecast API with `past_days` |
-| 6 | Hopsworks down = ingestion, forecast, drift, training and dashboard fail | data lost (runners are empty every hour) | mirror + pending files + model cache, see [Fallbacks](#3-fallbacks-what-happens-when-something-fails) |
-| 7 | A registry error looked like "no champion" | version 1 could be registered again | only "not found" means no champion; other errors use the cache |
-| 8 | `DRIFT_REFERENCE_PATH` in the hourly workflow pointed to `BACKEND/artifacts/...` | drift check always failed | path candidates + fallback reference |
-| 9 | Only raw data and 3 derived columns were stored | engineered features and targets were not in the Feature Store | `weather_engineered_features` group (fixed schema), written by backfill, hourly run and training |
-| 10 | LLM: one model, one retry | one overloaded model meant templates | chain: main model → backup models → templates; `LLM_DISABLED=1` |
-| 11 | Report history, drift events and ledger used separate Hopsworks code without fallback | lost rows during an outage | unified in `store.py` (`weather_report_log`, `drift_log`, `forecast_ledger`) |
-| 12 | Pending rows of a table were only retried when that table got new rows (found by the new Hopsworks test) | rows could wait forever | `flush()` also retries tables that have pending files |
-| 13 | `.env` with real keys was inside the zip | key leak risk | removed from the delivery; **rotate the keys** (see below) |
-| 14 | Tests wrote into the real `logs/agents.log` | misleading logs | tests use a temporary log |
-| 15 | Team alert only went to a file/webhook | no alert without a webhook | also opens a GitHub issue |
-| 16 | EDA notebook read a file that the pipeline no longer creates | notebook failed | reads the mirror/observations file |
+<details open>
+<summary><b>16 issues</b> found by auditing, running and testing the project</summary>
 
-> **Security:** the uploaded zip contained a `.env` file with real keys
-> (Groq, OpenWeather, AQICN, Hopsworks). It is not in the returned project.
-> Treat those keys as exposed: create new keys, update the GitHub secrets and
-> the Streamlit secrets.
+| # | Issue | Fix |
+|---|---|---|
+| 1 | `.github/workflows/` was deleted, so no hourly ingestion or training | all workflows restored and extended |
+| 2 | SARIMAX model files were about **509 MB each**; registry upload failed and training was marked `failed` | only settings and parameters are saved (**about 8 KB**) |
+| 3 | SARIMAX was validated on 1–24 h horizons but served at exactly +24 h | validation is now exactly 24 h ahead |
+| 4 | SARIMAX serving needed 24 real hours and fell back to naive | parameters are applied to a recent window; missing hours are allowed |
+| 5 | The weather archive is 5 days late | the last days come from the forecast API (`past_days`) |
+| 6 | Hopsworks down made ingestion, forecast, drift, training and dashboard fail | mirror, pending files and model cache |
+| 7 | A registry error looked like "no champion" | only "not found" means no champion |
+| 8 | Drift reference path in the workflow was wrong | path candidates and a fallback reference |
+| 9 | Engineered features and targets were not in the Feature Store | new group `weather_engineered_features` |
+| 10 | One LLM model, one retry | main model, backup models, templates |
+| 11 | Report history, drift events and ledger had no fallback | unified in `store.py` |
+| 12 | Pending rows of a table were only retried when that table got new rows | `flush()` retries all pending tables |
+| 13 | `.env` with real keys was inside the zip | removed; **rotate the keys** |
+| 14 | Tests wrote into the real log file | tests use a temporary log |
+| 15 | Team alert only went to a file or webhook | also opens a GitHub issue |
+| 16 | EDA notebook read a file that no longer exists | reads the mirror file |
 
-**Not verifiable offline** (needs your accounts): the real OpenWeather, AQICN,
-Open-Meteo, Groq and Hopsworks calls. The Hopsworks code path is tested with a
-fake that has the same method names; the first real run will show if your
-Hopsworks version needs a small change (look at the `fallback_log` table).
+</details>
 
-## 13. Agent performance
+> 🔐 **Security:** the original zip contained a `.env` file with real keys (Groq, OpenWeather, AQICN, Hopsworks). Treat them as exposed: create new keys and update the GitHub and Streamlit secrets.
+
+**Not verifiable offline:** the real OpenWeather, AQICN, Open-Meteo, Groq and Hopsworks calls. The Hopsworks path is tested with a fake that has the same method names.
+
+## 5. Agent performance
 
 ### Alert quality
 
-The rules (fixed, `agents/alert_agent.py`) check all six metrics:
+Fixed rules check all six metrics:
 
 | Metric | Alert | Rule |
 |---|---|---|
-| AQI | Poor air for sensitive groups / Unhealthy / Hazardous | > 100 / > 150 / > 300 |
+| AQI | Poor for sensitive groups / Unhealthy / Hazardous | > 100 / > 150 / > 300 |
 | Temperature | Extreme heat / Cold wave | > 40 °C / < 5 °C |
 | UV index | High / Extreme | ≥ 8 / ≥ 11 |
 | Precipitation | Rain expected / Heavy rain | ≥ 0.5 / ≥ 7.6 mm per hour |
 | Rain probability | Rain likely | ≥ 70 % |
-| Humidity | High humidity / Very dry air | > 85 % / < 20 % |
+| Humidity | High / Very dry | > 85 % / < 20 % |
 | Wind | Strong winds / Gale | ≥ 10.8 / ≥ 17.2 m/s |
 
-Ranges of one metric do not overlap (only the highest level fires). Every alert
-has three texts (public, sensitive groups, outdoor workers).
-**Alert quality is measured against reality:** the rules are applied to the
-forecasts in the ledger and to what was observed at the target time;
-precision = alerts that really happened, recall = real hazards that were
-announced 24 h before. The numbers are in the generated section below (they
-need a few days of live forecasts).
+Only the highest level of a metric fires. Every alert has three texts (public, sensitive groups, outdoor workers).
+**Quality is measured against reality:** the rules are applied to the forecasts in the ledger and to what was observed 24 hours later. *Precision* is the share of alerts that really happened, *recall* is the share of real hazards that were announced. Live numbers are in [section 6](#6-live-results-generated).
 
 ### Drift detection
 
 | Check | Method | Threshold |
 |---|---|---|
-| Data drift | PSI (10 bins) and KS test, last 7 days of live data vs training data, 8 features | feature drifted if PSI ≥ 0.25 **and** KS p < 0.05; data drift if ≥ 2 features drifted |
-| Model drift | MAE of the last 7 days of ledger forecasts (matched to observations ±30 min, ≥ 5 pairs) vs validation MAE | recent MAE > 2 × validation MAE and above a minimum error per metric |
-| Action | log in `drift_log` (time, metric, type, score, threshold, action), alert the team (log file, webhook, GitHub issue), create a retraining request and start `train.yml` (`reason=drift`) | – |
+| Data drift | PSI (10 bins) and KS test, last 7 days vs training data, 8 features | feature drifted if PSI ≥ 0.25 **and** KS p < 0.05; data drift if at least 2 features drifted |
+| Model drift | MAE of the last 7 days of ledger forecasts vs validation MAE | recent MAE > 2 × validation MAE |
+| Action | log in `drift_log`, alert the team (log, webhook, GitHub issue), create a retraining request, start `train.yml` | – |
 
-A request is created once and closed by the training run that answers it, so a
-drifting system does not start a training run every day. In the synthetic
-end-to-end run the drift agent flagged the seasonal shift of temperature, AQI
-and PM (PSI 0.7–4.8) and created one retraining request.
+One open request at a time: a drifting system does not start a training run every day.
 
-### LLM call failures (measured with fault injection)
+### LLM call failures (fault injection)
 
-`python -m reports.fault_injection` replaces the LLM by a fake client that
-fails in the ways seen in real life. Result (both agents, one run each):
+`python -m reports.fault_injection` replaces the LLM with a fake client that fails in real-life ways (both agents, one run each):
 
-| Scenario | Alert texts by | Report by | LLM calls | Failed | Valid alerts | Valid report |
-|---|---|---|---|---|---|---|
-| LLM healthy | llm | llm | 2 | 0 | yes | yes |
-| Main model overloaded (503), backup answers | llm | llm | 4 | 2 | yes | yes |
-| Rate limit (429) on every model | template | template | 6 | 6 | yes | yes |
-| Timeout on every model | template | template | 6 | 6 | yes | yes |
-| Answer is not JSON / has no sections | template | template | 6 | 6 | yes | yes |
-| LLM invents a number | llm + template | template | 4 | 3 | yes | yes |
-| API key missing | template | template | 2 | 2 | yes | yes |
+| Scenario | Alert texts by | Report by | Calls | Failed | Valid output |
+|---|---|---|---|---|---|
+| LLM healthy | llm | llm | 2 | 0 | ✅ |
+| Main model overloaded (503), backup answers | llm | llm | 4 | 2 | ✅ |
+| Rate limit (429) on every model | template | template | 6 | 6 | ✅ |
+| Timeout on every model | template | template | 6 | 6 | ✅ |
+| Answer is not JSON | template | template | 6 | 6 | ✅ |
+| LLM invents a number | llm + template | template | 4 | 3 | ✅ |
+| API key missing | template | template | 2 | 2 | ✅ |
 
-Every scenario ends with valid alerts and a complete report. The prompt,
-response, latency and status of every call are in `agent_call_log`; failed
-calls (error type: `timeout`, `rate_limit`, `config`, `validation`, …) are also
-in `llm_failure_log` with the fallback that was used. Numbers in LLM texts that
-are not in the forecast are rejected (validation) and replaced by the template.
-Real failure rates of the deployed system are in the generated section below
-and in the dashboard tab *Failed Agent Calls*.
+Every scenario ends with valid alerts and a complete report. Prompt, response, latency and status of every call are in `agent_call_log`; failed calls are also in `llm_failure_log` with the fallback that was used. Numbers in LLM texts that are not in the forecast are rejected and replaced by the template.
 
-### Fallback verification
+<details>
+<summary><b>Fallback verification</b> (tests)</summary>
 
 | Scenario | Test | Result |
 |---|---|---|
-| Hopsworks login fails during ingestion | `test_ingestion_survives_hopsworks_outage` | run succeeds, row in mirror, outage marked |
-| Outage, then recovery | `test_outage_then_recovery_sends_the_missing_hours` | Hopsworks gets all missing hours, pending logs sent |
+| Hopsworks login fails during ingestion | `test_ingestion_survives_hopsworks_outage` | run succeeds, row in mirror |
+| Outage, then recovery | `test_outage_then_recovery_sends_the_missing_hours` | Hopsworks gets all missing hours |
 | Insert fails, then works | `test_failed_flush_keeps_rows_and_next_flush_sends_them` | no rows lost, no duplicates |
-| Forecast without Hopsworks and without models | `test_forecast_agent_runs_without_hopsworks_and_models` | 8 forecasts (naive), ledger rows written |
-| Registry down, cached model exists | `test_forecast_uses_cached_model_when_registry_is_down` | cached model used |
+| No Hopsworks, no models | `test_forecast_agent_runs_without_hopsworks_and_models` | naive forecasts, ledger written |
+| Registry down, model cached | `test_forecast_uses_cached_model_when_registry_is_down` | cached model used |
 | Registry down during training | `test_local_champion_rule_when_registry_is_down` | champion rule runs on the cache |
-| Registry up | `test_registry_champion_rule_with_hopsworks_up` | register / keep / replace, cache updated |
-| Concurrent workflow pushes | tested with a local git remote | rows of both runs kept |
-| Dashboard without Hopsworks | `test_mirror_mode_shows_real_mirror_data` | real mirror data, banner shown |
+| Registry up | `test_registry_champion_rule_with_hopsworks_up` | register, keep or replace |
+| Concurrent workflow pushes | local git remote | rows of both runs kept |
+| Dashboard without Hopsworks | `test_mirror_mode_shows_real_mirror_data` | mirror data shown with a banner |
 
-### Live results (generated)
+</details>
 
-The section between the markers is rewritten by the training workflow
-(`python -m reports.build_report`) from the Feature Store, or from the mirror
-when Hopsworks is down.
+## 6. Live results (generated)
+
+Rewritten by the training workflow (`python -m reports.build_report`) from the Feature Store, or from the mirror when Hopsworks is down.
+
+**Reading this snapshot:** about 95 % of LLM calls failed, so almost every alert text and report was written by the templates, which is why the output stayed valid. The drift agent failed in 10 of 11 runs. Both points are listed under [Limitations](#7-limitations-and-next-steps).
 
 <!-- AGENT_PERFORMANCE:START -->
 ### Agent performance
@@ -462,9 +433,12 @@ Last training runs:
 
 <!-- AGENT_PERFORMANCE:END -->
 
-## 14. Limitations and next steps
+## 7. Limitations and next steps
 
-* Hourly cron on GitHub Actions can start a few minutes late; the pipeline takes the last record of each hour.
-* Rain and wind need more than 90 days of history to beat the baseline clearly; backfill more days when the APIs allow.
-* Alert quality needs a few days of live forecasts before precision and recall mean something.
-* Seasonal change triggers data drift in the first months (the training period is short); more history reduces this.
+* **LLM failure rate is high (about 95 %) in the live snapshot.** The error type is only logged as `error`, so the cause is not yet classified. Read the `error` column of `llm_failure_log` (likely a wrong key or model name) and fix it; the templates keep the system working meanwhile.
+* **The drift agent failed in 10 of 11 runs.** The `drift_status` and `drift_error` fields in the agent state show why.
+* Temperature and UV index currently do not beat the naive baseline (negative gain). More history should help.
+* Rain and wind need more than 90 days of history to beat the baseline clearly.
+* Alert precision and recall need a few more days of live forecasts to be meaningful.
+* Seasonal change triggers data drift in the first months; more history reduces this.
+* The hourly cron can start a few minutes late; the pipeline takes the last record of each hour.
