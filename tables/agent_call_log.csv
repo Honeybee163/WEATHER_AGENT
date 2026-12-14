@@ -287,3 +287,25 @@ Rainfall is expected to be negligible at 0.0 mm per hour, and the probability of
 
 Public safety recommendations
 Unhealthy AQI: The air quality index is 238.0, which is unhealthy; stay indoors and keep windows closed as much as possible. People with respiratory conditions should limit outdoor exposure and consider using a mask if they must go outside. Monitor local updates for any changes in air quality or weather.",3.848,success,
+call-20261214224332-19d573,2026-12-14 22:43:34+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 8.46 °C
+- humidity: 83.75 %
+- precipitation: 0.02 mm per hour
+- uv_index: 0.02 UV index
+- aqi: 199.0 AQI
+- wind_speed: 1.03 m/s
+- rain_probability: 6.17 %
+- wind_direction: 357.62 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{""Unhealthy AQI"": {""general_public"": ""The air quality index is 199.0, indicating unhealthy conditions; stay indoors as much as possible and keep windows closed."", ""sensitive_groups"": ""With an AQI of 199.0, children, elderly, and those with respiratory or heart conditions should avoid outdoor activities and use any prescribed inhalers."", ""outdoor_workers"": ""An AQI of 199.0 means you should wear a proper mask, limit exposure, and take frequent breaks in clean air.""}}",1.96,success,

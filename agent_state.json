@@ -1,23 +1,23 @@
 {
-  "run_id": "20261214-050828-9027",
-  "run_trigger": "daily",
+  "run_id": "20261214-224311-bd81",
+  "run_trigger": "alert_check",
   "last_reported_alerts": [
     "Unhealthy AQI"
   ],
   "last_daily_date": "2026-12-14",
-  "updated_at": "2026-12-14 05:10:30",
+  "updated_at": "2026-12-14 22:44:08",
   "forecast": {
-    "temperature": 12.45,
-    "humidity": 80.01,
+    "temperature": 8.46,
+    "humidity": 83.75,
     "precipitation": 0.02,
-    "uv_index": 1.83,
-    "aqi": 238.0,
-    "wind_speed": 1.54,
-    "rain_probability": 11.79,
-    "wind_direction": 264.26
+    "uv_index": 0.02,
+    "aqi": 199.0,
+    "wind_speed": 1.03,
+    "rain_probability": 6.17,
+    "wind_direction": 357.62
   },
-  "forecast_time": "2026-12-14T05:00:00+00:00",
-  "target_time": "2026-12-15T05:00:00+00:00",
+  "forecast_time": "2026-12-14T22:00:00+00:00",
+  "target_time": "2026-12-15T22:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -27,8 +27,8 @@
     },
     "humidity": {
       "model_name": "humidity_model",
-      "model_version": 3,
-      "model_type": "sarimax",
+      "model_version": 4,
+      "model_type": "random_forest",
       "note": null
     },
     "precipitation": {
@@ -57,13 +57,13 @@
     },
     "rain_probability": {
       "model_name": "rain_probability_model",
-      "model_version": 2,
+      "model_version": 3,
       "model_type": "random_forest",
       "note": null
     },
     "wind_direction": {
       "model_name": "wind_direction_model",
-      "model_version": 1,
+      "model_version": 2,
       "model_type": "random_forest",
       "note": null
     }
@@ -72,7 +72,7 @@
     "AQI",
     "wind_speed"
   ],
-  "features_age_hours": 0.1,
+  "features_age_hours": 0.7,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
@@ -85,19 +85,19 @@
     {
       "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 238.0,
+      "value": 199.0,
       "severity": "warning"
     }
   ],
   "warnings": {
     "Unhealthy AQI": {
-      "general_public": "The air quality index is 238.0, which is unhealthy; stay indoors and keep windows closed as much as possible.",
-      "sensitive_groups": "With an AQI of 238.0, people with asthma, heart conditions, the elderly, children, and pregnant individuals should remain inside and use an air purifier if available.",
-      "outdoor_workers": "Because the AQI is 238.0, limit outdoor tasks and wear a protective mask if you must be outside."
+      "general_public": "The air quality index is 199.0, indicating unhealthy conditions; stay indoors as much as possible and keep windows closed.",
+      "sensitive_groups": "With an AQI of 199.0, children, elderly, and those with respiratory or heart conditions should avoid outdoor activities and use any prescribed inhalers.",
+      "outdoor_workers": "An AQI of 199.0 means you should wear a proper mask, limit exposure, and take frequent breaks in clean air."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-14 05:08:48",
+  "alerts_checked_at": "2026-12-14 22:43:34",
   "alert_status": "ok",
   "weather_report": "LAHORE WEATHER REPORT\nIssued: 14 Dec 2026, 10:08 AM PKT\nForecast for: 15 Dec 2026, 10:00 AM PKT (about 24 hours ahead)\n\nWeather overview\nThe forecast for Lahore shows a cool temperature of 12.4 \u00b0C with high humidity at 80 %. A gentle breeze from the west at 264 degrees is expected, moving at about 5.5 km/h. The UV index will be low at 2, indicating minimal sunburn risk.\n\nAir quality conditions\nThe air quality index is projected to be 238, placing it in the unhealthy range. This level of pollution can affect sensitive groups and the general public alike. Residents should be aware of the potential health impacts associated with such an AQI.\n\nRain expectations\nRainfall is expected to be negligible at 0.0 mm per hour, and the probability of rain stands at 12 %. While the chance of precipitation is low, a brief shower cannot be completely ruled out.\n\nPublic safety recommendations\nUnhealthy AQI: The air quality index is 238.0, which is unhealthy; stay indoors and keep windows closed as much as possible. People with respiratory conditions should limit outdoor exposure and consider using a mask if they must go outside. Monitor local updates for any changes in air quality or weather.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
   "report_source": "llm",
