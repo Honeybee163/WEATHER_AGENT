@@ -360,7 +360,7 @@ Rewritten by the training workflow (`python -m reports.build_report`) from the F
 
 <!-- AGENT_PERFORMANCE:START -->
 ### Agent performance
-_Generated 2026-12-14 05:14 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-14 09:31 UTC from the Hopsworks Feature Store_
 
 #### LLM calls and failures
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
@@ -407,14 +407,21 @@ _Precision = share of issued alerts that really happened 24 hours later, recall 
 | 2026-12-13 13:33:11+00:00 | wind_speed  | data         | 0.344404 |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 created, training workflow started on GitHub Actions | PSI; mean 1.36 (training) -> 1.43 (live)     |
 | 2026-12-13 13:33:11+00:00 | PM2.5       | data         | 0.515255 |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 created, training workflow started on GitHub Actions | PSI; mean 153.08 (training) -> 157.38 (live) |
 | 2026-12-13 13:33:11+00:00 | PM10        | data         | 0.964614 |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 created, training workflow started on GitHub Actions | PSI; mean 64.72 (training) -> 61.19 (live)   |
+| 2026-12-14 05:09:09+00:00 | temperature | data         | 8.28352  |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 27.97 (training) -> 14.37 (live)   |
+| 2026-12-14 05:09:09+00:00 | humidity    | data         | 0.333089 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 70.60 (training) -> 78.84 (live)   |
+| 2026-12-14 05:09:09+00:00 | uv_index    | data         | 0.911805 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 1.36 (training) -> 0.50 (live)     |
+| 2026-12-14 05:09:09+00:00 | AQI         | data         | 0.50266  |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 158.79 (training) -> 156.66 (live) |
+| 2026-12-14 05:09:09+00:00 | wind_speed  | data         | 0.300068 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 1.36 (training) -> 1.40 (live)     |
+| 2026-12-14 05:09:09+00:00 | PM2.5       | data         | 0.395114 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 153.08 (training) -> 157.06 (live) |
+| 2026-12-14 05:09:09+00:00 | PM10        | data         | 0.877643 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 64.72 (training) -> 61.73 (live)   |
 
-Checks made: 16, drifted: 7
+Checks made: 32, drifted: 14
 
 Retraining requests by status:
 
 | status   |   count |
 |:---------|--------:|
-| done     |       2 |
+| done     |       1 |
 
 #### Fallbacks used (Hopsworks / models / LLM)
 _no fallback was needed so far_
@@ -435,11 +442,11 @@ Last training runs:
 
 | started_at                       | trigger   |   rows |   duration_seconds | status   |
 |:---------------------------------|:----------|-------:|-------------------:|:---------|
-| 2026-12-11 10:51:52.798355+00:00 | daily     |   2627 |              102.2 | failed   |
 | 2026-12-12 10:56:20.682774+00:00 | daily     |   2627 |              116   | failed   |
 | 2026-12-12 14:58:11.214914+00:00 | manual    |   2966 |              191.7 | failed   |
 | 2026-12-12 16:25:46.941361+00:00 | manual    |   2967 |              223   | ok       |
 | 2026-12-13 09:03:04.625390+00:00 | daily     |   2970 |              175   | ok       |
+| 2026-12-14 05:10:27.538199+00:00 | drift     |   2974 |              175.5 | ok       |
 
 <!-- AGENT_PERFORMANCE:END -->
 
