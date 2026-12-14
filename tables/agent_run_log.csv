@@ -11,3 +11,7 @@ run_key,run_id,trigger,agent,status,started_at,duration_seconds,message
 20261213-133237-d465-drift,20261213-133237-d465,daily,drift,ok,2026-12-13 08:32:56.132323+00:00,19.05,drift detected
 20261213-151158-bd1b-forecast,20261213-151158-bd1b,alert_check,forecast,ok,2026-12-13 10:11:58.682482+00:00,17.53,"forecast for 2026-12-14T15:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok); naive fallback for AQI, wind_speed"
 20261213-151158-bd1b-alert,20261213-151158-bd1b,alert_check,alert,ok,2026-12-13 10:12:16.221279+00:00,1.35,1 alert(s): Unhealthy AQI (texts: llm)
+20261214-050828-9027-forecast,20261214-050828-9027,daily,forecast,ok,2026-12-14 00:08:28.812755+00:00,17.48,"forecast for 2026-12-15T05:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok); naive fallback for AQI, wind_speed"
+20261214-050828-9027-alert,20261214-050828-9027,daily,alert,ok,2026-12-14 00:08:46.300227+00:00,1.71,1 alert(s): Unhealthy AQI (texts: llm)
+20261214-050828-9027-report,20261214-050828-9027,daily,report,ok,2026-12-14 00:08:48.009005+00:00,3.86,report written by llm
+20261214-050828-9027-drift,20261214-050828-9027,daily,drift,ok,2026-12-14 00:08:51.870251+00:00,21.18,drift detected
