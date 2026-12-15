@@ -67,3 +67,20 @@ Public safety recommendations
 Unhealthy AQI: The air quality index is 238.0, which is unhealthy; stay indoors and keep windows closed as much as possible. People with respiratory conditions should limit outdoor exposure and consider using a mask if they must go outside. Monitor local updates for any changes in air quality or weather.
 
 Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Unhealthy AQI
+2026-12-15 16:53:12+00:00,2026-12-15 16:00:00+00:00,2026-12-16 16:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 15 Dec 2026, 09:53 PM PKT
+Forecast for: 16 Dec 2026, 09:00 PM PKT (about 24 hours ahead)
+
+Weather overview
+The forecast for Lahore shows a cool temperature of 11.9 °C with high humidity at 78 %. A gentle breeze from the north at 357 degrees is moving at 7.4 km/h. The UV index is zero, and there is no measurable rainfall expected. These conditions are expected to persist throughout the period.  
+
+Air quality conditions
+Air quality is rated as unhealthy with an AQI of 161. This level of pollution can affect sensitive groups and the general public. Residents are advised to limit outdoor activities and keep windows shut to reduce exposure to indoor pollutants.  
+
+Rain expectations
+The chance of rain is modest at 13 % and the forecast indicates no rain falling at a rate of 0.0 mm per hour. With such a low probability, precipitation is unlikely to impact daily plans, though a brief shower cannot be completely ruled out.  
+
+Public safety recommendations
+Given the unhealthy AQI, stay indoors whenever possible and keep windows closed. If you must go outside, consider wearing a protective mask and limit strenuous activity. Dress warmly for the cool temperature, and stay aware of the light north wind that may carry dust. Residents should monitor any updates from local authorities.
+
+Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Unhealthy AQI
