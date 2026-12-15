@@ -1,7 +1,20 @@
 ### Agent performance
-_Generated 2026-12-14 09:31 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-15 15:25 UTC from the Hopsworks Feature Store_
 
 #### LLM calls and failures
+**Last 24 hours**
+
+_no LLM call in this window_
+
+**Last 7 days**
+
+| agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
+|:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
+| alert_agent          |      15 |       12 |            0.69 |            3.01 |             80   |
+| weather_report_agent |      13 |       11 |            0.87 |            4.21 |             84.6 |
+
+**All time**
+
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
 | alert_agent          |      40 |       36 |            0.43 |            2.32 |             90   |
@@ -19,13 +32,23 @@ Failures by type and what happened next:
 Calls that ended in the template fallback: 23 (every one produced a valid alert or report).
 
 #### Agent runs
+**Last 24 hours**
+
 | agent    | status   |   runs |
 |:---------|:---------|-------:|
-| alert    | ok       |     25 |
+| alert    | ok       |      1 |
+| forecast | ok       |      1 |
+
+**All time**
+
+| agent    | status   |   runs |
+|:---------|:---------|-------:|
+| alert    | ok       |     26 |
 | drift    | failed   |     10 |
 | drift    | ok       |      3 |
-| forecast | ok       |     25 |
+| forecast | ok       |     26 |
 | report   | ok       |     15 |
+
 
 #### Alert quality
 | alert                         |   alerts_issued |   correct |   missed |   precision_% |   recall_% |
@@ -37,22 +60,18 @@ Calls that ended in the template fallback: 23 (every one produced a valid alert 
 _Precision = share of issued alerts that really happened 24 hours later, recall = share of real hazards that were announced._
 
 #### Drift detection
-| event_time                | metric      | drift_type   |    score |   threshold | action_taken                                                                                                            | detail                                       |
-|:--------------------------|:------------|:-------------|---------:|------------:|:------------------------------------------------------------------------------------------------------------------------|:---------------------------------------------|
-| 2026-12-13 13:33:11+00:00 | temperature | data         | 8.28352  |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 created, training workflow started on GitHub Actions | PSI; mean 27.97 (training) -> 14.22 (live)   |
-| 2026-12-13 13:33:11+00:00 | humidity    | data         | 0.365938 |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 created, training workflow started on GitHub Actions | PSI; mean 70.60 (training) -> 79.19 (live)   |
-| 2026-12-13 13:33:11+00:00 | uv_index    | data         | 0.920467 |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 created, training workflow started on GitHub Actions | PSI; mean 1.36 (training) -> 0.47 (live)     |
-| 2026-12-13 13:33:11+00:00 | AQI         | data         | 1.08809  |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 created, training workflow started on GitHub Actions | PSI; mean 158.79 (training) -> 157.02 (live) |
-| 2026-12-13 13:33:11+00:00 | wind_speed  | data         | 0.344404 |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 created, training workflow started on GitHub Actions | PSI; mean 1.36 (training) -> 1.43 (live)     |
-| 2026-12-13 13:33:11+00:00 | PM2.5       | data         | 0.515255 |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 created, training workflow started on GitHub Actions | PSI; mean 153.08 (training) -> 157.38 (live) |
-| 2026-12-13 13:33:11+00:00 | PM10        | data         | 0.964614 |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 created, training workflow started on GitHub Actions | PSI; mean 64.72 (training) -> 61.19 (live)   |
-| 2026-12-14 05:09:09+00:00 | temperature | data         | 8.28352  |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 27.97 (training) -> 14.37 (live)   |
-| 2026-12-14 05:09:09+00:00 | humidity    | data         | 0.333089 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 70.60 (training) -> 78.84 (live)   |
-| 2026-12-14 05:09:09+00:00 | uv_index    | data         | 0.911805 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 1.36 (training) -> 0.50 (live)     |
-| 2026-12-14 05:09:09+00:00 | AQI         | data         | 0.50266  |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 158.79 (training) -> 156.66 (live) |
-| 2026-12-14 05:09:09+00:00 | wind_speed  | data         | 0.300068 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 1.36 (training) -> 1.40 (live)     |
-| 2026-12-14 05:09:09+00:00 | PM2.5       | data         | 0.395114 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 153.08 (training) -> 157.06 (live) |
-| 2026-12-14 05:09:09+00:00 | PM10        | data         | 0.877643 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 created, training workflow started on GitHub Actions | PSI; mean 64.72 (training) -> 61.73 (live)   |
+| event_time                | metric      | drift_type   |   score |   threshold | action_taken                                                           |
+|:--------------------------|:------------|:-------------|--------:|------------:|:-----------------------------------------------------------------------|
+| 2026-12-13 13:33:11+00:00 | PM10        | data         |    0.96 |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 cre |
+| 2026-12-14 05:09:09+00:00 | temperature | data         |    8.28 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
+| 2026-12-14 05:09:09+00:00 | humidity    | data         |    0.33 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
+| 2026-12-14 05:09:09+00:00 | uv_index    | data         |    0.91 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
+| 2026-12-14 05:09:09+00:00 | AQI         | data         |    0.5  |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
+| 2026-12-14 05:09:09+00:00 | wind_speed  | data         |    0.3  |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
+| 2026-12-14 05:09:09+00:00 | PM2.5       | data         |    0.4  |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
+| 2026-12-14 05:09:09+00:00 | PM10        | data         |    0.88 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
+
+_14 drift rows in total, the newest 8 are shown._
 
 Checks made: 32, drifted: 14
 
@@ -81,8 +100,8 @@ Last training runs:
 
 | started_at                       | trigger   |   rows |   duration_seconds | status   |
 |:---------------------------------|:----------|-------:|-------------------:|:---------|
-| 2026-12-12 10:56:20.682774+00:00 | daily     |   2627 |              116   | failed   |
 | 2026-12-12 14:58:11.214914+00:00 | manual    |   2966 |              191.7 | failed   |
 | 2026-12-12 16:25:46.941361+00:00 | manual    |   2967 |              223   | ok       |
 | 2026-12-13 09:03:04.625390+00:00 | daily     |   2970 |              175   | ok       |
 | 2026-12-14 05:10:27.538199+00:00 | drift     |   2974 |              175.5 | ok       |
+| 2026-12-14 09:27:47.862871+00:00 | daily     |   2974 |              158.1 | ok       |
