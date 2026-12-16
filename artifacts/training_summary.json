@@ -1,13 +1,13 @@
 {
-  "run_id": "train-20261215152212-68cdaa",
+  "run_id": "train-20261216092927-608e5e",
   "trigger": "daily",
   "request_id": null,
   "status": "ok",
-  "rows": 2975,
+  "rows": 2977,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
-  "finished_at": "2026-12-15T15:24:38.983326+00:00",
-  "duration_seconds": 144.4,
+  "finished_at": "2026-12-16T09:31:38.933980+00:00",
+  "duration_seconds": 129.5,
   "decisions": [
     {
       "metric": "temperature",
@@ -61,7 +61,7 @@
       "metric": "AQI",
       "model_name": "aqi_model",
       "model_type": "lstm",
-      "candidate_MAE": 24.4310495241,
+      "candidate_MAE": 24.4310495698,
       "champion_version": 3,
       "champion_MAE": 23.6076991443,
       "decision": "kept champion",
@@ -73,12 +73,12 @@
       "metric": "wind_speed",
       "model_name": "wind_model",
       "model_type": "lstm",
-      "candidate_MAE": 0.4526183989,
+      "candidate_MAE": 0.4526183982,
       "champion_version": 5,
       "champion_MAE": 0.4526183982,
       "decision": "kept champion",
       "new_version": null,
-      "reason": "improvement -0.00% is below 1.0%",
+      "reason": "improvement 0.00% is below 1.0%",
       "stored_in": "hopsworks"
     },
     {

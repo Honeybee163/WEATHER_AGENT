@@ -1,24 +1,27 @@
 ### Agent performance
-_Generated 2026-12-15 15:25 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-16 09:32 UTC from the Hopsworks Feature Store_
 
 #### LLM calls and failures
 **Last 24 hours**
 
-_no LLM call in this window_
+| agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
+|:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
+| alert_agent          |       2 |        0 |            1.69 |            2.07 |                0 |
+| weather_report_agent |       2 |        0 |            4.09 |            4.2  |                0 |
 
 **Last 7 days**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |      15 |       12 |            0.69 |            3.01 |             80   |
-| weather_report_agent |      13 |       11 |            0.87 |            4.21 |             84.6 |
+| alert_agent          |      15 |       10 |            0.89 |            3.01 |             66.7 |
+| weather_report_agent |      13 |        9 |            1.48 |            4.43 |             69.2 |
 
 **All time**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |      40 |       36 |            0.43 |            2.32 |             90   |
-| weather_report_agent |      24 |       21 |            0.64 |            3.78 |             87.5 |
+| alert_agent          |      42 |       36 |            0.49 |            2.2  |             85.7 |
+| weather_report_agent |      26 |       21 |            0.9  |            4.15 |             80.8 |
 
 Failures by type and what happened next:
 
@@ -36,18 +39,20 @@ Calls that ended in the template fallback: 23 (every one produced a valid alert 
 
 | agent    | status   |   runs |
 |:---------|:---------|-------:|
-| alert    | ok       |      1 |
-| forecast | ok       |      1 |
+| alert    | ok       |      2 |
+| drift    | ok       |      2 |
+| forecast | ok       |      2 |
+| report   | ok       |      2 |
 
 **All time**
 
 | agent    | status   |   runs |
 |:---------|:---------|-------:|
-| alert    | ok       |     26 |
+| alert    | ok       |     28 |
 | drift    | failed   |     10 |
-| drift    | ok       |      3 |
-| forecast | ok       |     26 |
-| report   | ok       |     15 |
+| drift    | ok       |      5 |
+| forecast | ok       |     28 |
+| report   | ok       |     17 |
 
 
 #### Alert quality
@@ -62,18 +67,18 @@ _Precision = share of issued alerts that really happened 24 hours later, recall 
 #### Drift detection
 | event_time                | metric      | drift_type   |   score |   threshold | action_taken                                                           |
 |:--------------------------|:------------|:-------------|--------:|------------:|:-----------------------------------------------------------------------|
-| 2026-12-13 13:33:11+00:00 | PM10        | data         |    0.96 |        0.25 | team alert sent; retraining: request retrain-20261213133313-caab02 cre |
-| 2026-12-14 05:09:09+00:00 | temperature | data         |    8.28 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
-| 2026-12-14 05:09:09+00:00 | humidity    | data         |    0.33 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
-| 2026-12-14 05:09:09+00:00 | uv_index    | data         |    0.91 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
-| 2026-12-14 05:09:09+00:00 | AQI         | data         |    0.5  |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
-| 2026-12-14 05:09:09+00:00 | wind_speed  | data         |    0.3  |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
-| 2026-12-14 05:09:09+00:00 | PM2.5       | data         |    0.4  |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
-| 2026-12-14 05:09:09+00:00 | PM10        | data         |    0.88 |        0.25 | team alert sent; retraining: request retrain-20261214050911-abca80 cre |
+| 2026-12-15 16:53:33+00:00 | PM10        | data         |    2.02 |        0.25 | logged only; retraining: cooldown: the last training was 2 h ago (limi |
+| 2026-12-16 08:08:38+00:00 | PM2.5       | data         |    2.46 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
+| 2026-12-16 08:08:38+00:00 | temperature | data         |    5.95 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
+| 2026-12-16 08:08:38+00:00 | humidity    | data         |    2.63 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
+| 2026-12-16 08:08:38+00:00 | uv_index    | data         |    0.82 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
+| 2026-12-16 08:08:38+00:00 | AQI         | data         |    2.44 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
+| 2026-12-16 08:08:38+00:00 | wind_speed  | data         |    0.8  |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
+| 2026-12-16 08:08:38+00:00 | PM10        | data         |    2.02 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
 
-_14 drift rows in total, the newest 8 are shown._
+_27 drift rows in total, the newest 8 are shown._
 
-Checks made: 32, drifted: 14
+Checks made: 64, drifted: 27
 
 Retraining requests by status:
 
@@ -100,8 +105,8 @@ Last training runs:
 
 | started_at                       | trigger   |   rows |   duration_seconds | status   |
 |:---------------------------------|:----------|-------:|-------------------:|:---------|
-| 2026-12-12 14:58:11.214914+00:00 | manual    |   2966 |              191.7 | failed   |
 | 2026-12-12 16:25:46.941361+00:00 | manual    |   2967 |              223   | ok       |
 | 2026-12-13 09:03:04.625390+00:00 | daily     |   2970 |              175   | ok       |
 | 2026-12-14 05:10:27.538199+00:00 | drift     |   2974 |              175.5 | ok       |
 | 2026-12-14 09:27:47.862871+00:00 | daily     |   2974 |              158.1 | ok       |
+| 2026-12-15 15:22:12.838144+00:00 | daily     |   2975 |              144.4 | ok       |
