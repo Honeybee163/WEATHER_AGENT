@@ -84,3 +84,20 @@ Public safety recommendations
 Given the unhealthy AQI, stay indoors whenever possible and keep windows closed. If you must go outside, consider wearing a protective mask and limit strenuous activity. Dress warmly for the cool temperature, and stay aware of the light north wind that may carry dust. Residents should monitor any updates from local authorities.
 
 Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Unhealthy AQI
+2026-12-16 08:08:16+00:00,2026-12-16 08:00:00+00:00,2026-12-17 08:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 16 Dec 2026, 01:08 PM PKT
+Forecast for: 17 Dec 2026, 01:00 PM PKT (about 24 hours ahead)
+
+Weather overview
+The forecast for Lahore about a day from now shows a mild temperature of 18.5 °C with relative humidity at 58 %. A gentle breeze will blow from the north‑north‑west at 9.3 km/h, and the UV index will be low at 2, indicating minimal sun‑related risk. Overall conditions are cool and calm.
+
+Air quality conditions
+The air quality index is expected to be 157, which places it in the unhealthy range. This level of pollution can affect sensitive groups such as children, the elderly, and people with respiratory conditions. Residents are advised to limit outdoor activities while the air quality remains elevated.
+
+Rain expectations
+Rainfall is forecast at 0.0 mm per hour and the probability of rain stands at 10 %. With such a low chance, precipitation is unlikely, though a brief shower cannot be completely ruled out. The light north‑north‑west wind will not significantly alter the dry outlook.
+
+Public safety recommendations
+Because the AQI is unhealthy, stay indoors as much as possible and keep windows closed if feasible. If you must go outside, consider wearing a mask and limiting strenuous exertion. The low UV index reduces the need for sunscreen, but a light jacket is advisable given the cool temperature. Remain aware of any updates to air‑quality alerts.
+
+Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Unhealthy AQI

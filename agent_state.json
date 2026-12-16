@@ -1,23 +1,23 @@
 {
-  "run_id": "20261215-165245-8bd6",
+  "run_id": "20261216-080747-aa75",
   "run_trigger": "daily",
   "last_reported_alerts": [
     "Unhealthy AQI"
   ],
-  "last_daily_date": "2026-12-15",
-  "updated_at": "2026-12-15 16:54:33",
+  "last_daily_date": "2026-12-16",
+  "updated_at": "2026-12-16 08:10:26",
   "forecast": {
-    "temperature": 11.91,
-    "humidity": 77.92,
-    "precipitation": 0.0,
-    "uv_index": 0.01,
-    "aqi": 161.0,
-    "wind_speed": 2.06,
-    "rain_probability": 12.79,
-    "wind_direction": 356.57
+    "temperature": 18.52,
+    "humidity": 58.27,
+    "precipitation": 0.01,
+    "uv_index": 1.59,
+    "aqi": 157.0,
+    "wind_speed": 2.57,
+    "rain_probability": 9.96,
+    "wind_direction": 336.42
   },
-  "forecast_time": "2026-12-15T16:00:00+00:00",
-  "target_time": "2026-12-16T16:00:00+00:00",
+  "forecast_time": "2026-12-16T08:00:00+00:00",
+  "target_time": "2026-12-17T08:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -72,7 +72,7 @@
     "AQI",
     "wind_speed"
   ],
-  "features_age_hours": 0.9,
+  "features_age_hours": 0.1,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
@@ -85,23 +85,23 @@
     {
       "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 161.0,
+      "value": 157.0,
       "severity": "warning"
     }
   ],
   "warnings": {
     "Unhealthy AQI": {
-      "general_public": "Air quality is unhealthy with an AQI of 161.0. Stay indoors if possible and keep windows closed.",
-      "sensitive_groups": "People with breathing or heart conditions should stay inside, use a clean\u2011air mask, and avoid any outdoor activity.",
-      "outdoor_workers": "If you must work outside, wear a protective mask, take frequent breaks in clean air, and limit strenuous tasks."
+      "general_public": "The air quality index is 157.0, which is unhealthy. Stay indoors and keep windows closed if possible.",
+      "sensitive_groups": "The air quality index is 157.0, which is unhealthy for children, elderly and those with respiratory conditions. Stay inside, use any air\u2011cleaning device you have, and avoid strenuous activity.",
+      "outdoor_workers": "The air quality index is 157.0, which is unhealthy for people working outside. Wear a certified mask and limit exposure as much as you can."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-15 16:53:07",
+  "alerts_checked_at": "2026-12-16 08:08:12",
   "alert_status": "ok",
-  "weather_report": "LAHORE WEATHER REPORT\nIssued: 15 Dec 2026, 09:53 PM PKT\nForecast for: 16 Dec 2026, 09:00 PM PKT (about 24 hours ahead)\n\nWeather overview\nThe forecast for Lahore shows a cool temperature of 11.9\u202f\u00b0C with high humidity at 78\u202f%. A gentle breeze from the north at 357 degrees is moving at 7.4\u202fkm/h. The UV index is zero, and there is no measurable rainfall expected. These conditions are expected to persist throughout the period.  \n\nAir quality conditions\nAir quality is rated as unhealthy with an AQI of 161. This level of pollution can affect sensitive groups and the general public. Residents are advised to limit outdoor activities and keep windows shut to reduce exposure to indoor pollutants.  \n\nRain expectations\nThe chance of rain is modest at 13\u202f% and the forecast indicates no rain falling at a rate of 0.0\u202fmm per hour. With such a low probability, precipitation is unlikely to impact daily plans, though a brief shower cannot be completely ruled out.  \n\nPublic safety recommendations\nGiven the unhealthy AQI, stay indoors whenever possible and keep windows closed. If you must go outside, consider wearing a protective mask and limit strenuous activity. Dress warmly for the cool temperature, and stay aware of the light north wind that may carry dust. Residents should monitor any updates from local authorities.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
+  "weather_report": "LAHORE WEATHER REPORT\nIssued: 16 Dec 2026, 01:08 PM PKT\nForecast for: 17 Dec 2026, 01:00 PM PKT (about 24 hours ahead)\n\nWeather overview\nThe forecast for Lahore about a day from now shows a mild temperature of 18.5\u202f\u00b0C with relative humidity at 58\u202f%. A gentle breeze will blow from the north\u2011north\u2011west at 9.3\u202fkm/h, and the UV index will be low at 2, indicating minimal sun\u2011related risk. Overall conditions are cool and calm.\n\nAir quality conditions\nThe air quality index is expected to be 157, which places it in the unhealthy range. This level of pollution can affect sensitive groups such as children, the elderly, and people with respiratory conditions. Residents are advised to limit outdoor activities while the air quality remains elevated.\n\nRain expectations\nRainfall is forecast at 0.0\u202fmm per hour and the probability of rain stands at 10\u202f%. With such a low chance, precipitation is unlikely, though a brief shower cannot be completely ruled out. The light north\u2011north\u2011west wind will not significantly alter the dry outlook.\n\nPublic safety recommendations\nBecause the AQI is unhealthy, stay indoors as much as possible and keep windows closed if feasible. If you must go outside, consider wearing a mask and limiting strenuous exertion. The low UV index reduces the need for sunscreen, but a light jacket is advisable given the cool temperature. Remain aware of any updates to air\u2011quality alerts.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
   "report_source": "llm",
-  "report_generated_at": "2026-12-15 21:53:12",
+  "report_generated_at": "2026-12-16 13:08:16",
   "report_saved": {
     "local": true,
     "feature_store": "weather_report_log (store.flush)"
@@ -112,80 +112,80 @@
       {
         "feature": "temperature",
         "train_mean": 21.757786032689452,
-        "live_mean": 13.984660194174758,
-        "psi": 5.956543422327845,
-        "ks_statistic": 0.7676971681645725,
-        "ks_p_value": 5.366061972002783e-54,
+        "live_mean": 14.09102272727273,
+        "psi": 5.946570711056079,
+        "ks_statistic": 0.7738754558962583,
+        "ks_p_value": 3.1344891812520803e-48,
         "drifted": true,
         "note": null
       },
       {
         "feature": "humidity",
         "train_mean": 65.27191679049034,
-        "live_mean": 82.83495145631068,
-        "psi": 1.5402355349428367,
-        "ks_statistic": 0.5231033338622888,
-        "ks_p_value": 4.251170424362159e-23,
+        "live_mean": 84.7840909090909,
+        "psi": 2.6304570086966725,
+        "ks_statistic": 0.6124206402809672,
+        "ks_p_value": 3.061792663067815e-28,
         "drifted": true,
         "note": null
       },
       {
         "feature": "precipitation",
         "train_mean": 0.0005943536404160476,
-        "live_mean": 0.10291262135922331,
+        "live_mean": 0.12045454545454547,
         "psi": 0.0,
-        "ks_statistic": 0.22032920267170616,
-        "ks_p_value": 0.00027251495818929604,
+        "ks_statistic": 0.2583918681615561,
+        "ks_p_value": 4.5234875647416624e-05,
         "drifted": false,
         "note": null
       },
       {
         "feature": "uv_index",
         "train_mean": 0.8080980683506687,
-        "live_mean": 0.40242718446601944,
-        "psi": 0.2790578735511934,
-        "ks_statistic": 0.13986064426780537,
-        "ks_p_value": 0.05436585425700256,
-        "drifted": false,
+        "live_mean": 0.33693181818181817,
+        "psi": 0.8160582807416262,
+        "ks_statistic": 0.1651019856814805,
+        "ks_p_value": 0.0251263440886255,
+        "drifted": true,
         "note": null
       },
       {
         "feature": "AQI",
         "train_mean": 182.05794947994056,
-        "live_mean": 155.75728155339806,
-        "psi": 2.3862428708894488,
-        "ks_statistic": 0.47329015132936136,
-        "ks_p_value": 8.882590432315283e-19,
+        "live_mean": 153.9090909090909,
+        "psi": 2.4405717478047224,
+        "ks_statistic": 0.4856814804808861,
+        "ks_p_value": 2.4886754225338444e-17,
         "drifted": true,
         "note": null
       },
       {
         "feature": "wind_speed",
         "train_mean": 1.1367607726597324,
-        "live_mean": 1.4746601941747572,
-        "psi": 0.595294795889364,
-        "ks_statistic": 0.2577359742639103,
-        "ks_p_value": 1.0117222675681759e-05,
+        "live_mean": 1.5545454545454547,
+        "psi": 0.8029845931137776,
+        "ks_statistic": 0.3147203836282588,
+        "ks_p_value": 2.429675922818325e-07,
         "drifted": true,
         "note": null
       },
       {
         "feature": "PM2.5",
         "train_mean": 182.074294205052,
-        "live_mean": 156.28155339805826,
-        "psi": 2.4039787951012026,
-        "ks_statistic": 0.47329015132936136,
-        "ks_p_value": 8.882590432315283e-19,
+        "live_mean": 154.52272727272728,
+        "psi": 2.459997908717888,
+        "ks_statistic": 0.4856814804808861,
+        "ks_p_value": 2.4886754225338444e-17,
         "drifted": true,
         "note": null
       },
       {
         "feature": "PM10",
         "train_mean": 78.93610698365528,
-        "live_mean": 63.76699029126213,
-        "psi": 2.0200709127859717,
-        "ks_statistic": 0.45654149655938486,
-        "ks_p_value": 1.9277651960242436e-17,
+        "live_mean": 64.3409090909091,
+        "psi": 2.0209040888189316,
+        "ks_statistic": 0.40877009320545726,
+        "ks_p_value": 3.1456235998689647e-12,
         "drifted": true,
         "note": null
       }
@@ -193,6 +193,7 @@
     "drifted_features": [
       "temperature",
       "humidity",
+      "uv_index",
       "AQI",
       "wind_speed",
       "PM2.5",
@@ -281,11 +282,11 @@
   "drift_detected": true,
   "drift_actions": {
     "event": {
-      "event_time": "2026-12-15T16:53:33+00:00",
+      "event_time": "2026-12-16T08:08:38+00:00",
       "drift_type": "data",
-      "drifted_features": "temperature, humidity, AQI, wind_speed, PM2.5, PM10",
+      "drifted_features": "temperature, humidity, uv_index, AQI, wind_speed, PM2.5, PM10",
       "drifted_metrics": "",
-      "summary": "Data drift - temperature: PSI 5.96, mean 21.8 (training) -> 14.0 (live) | Data drift - humidity: PSI 1.54, mean 65.3 (training) -> 82.8 (live) | Data drift - AQI: PSI 2.39, mean 182.1 (training) -> 155.8 (live) | Data drift - wind_speed: PSI 0.60, mean 1.1 (training) -> 1.5 (live) | Data drift - PM2.5: PSI 2.40, mean 182.1 (training) -> 156.3 (live) | Data drift - PM10: PSI 2.02, mean 78.9 (training) -> 63.8 (live)"
+      "summary": "Data drift - temperature: PSI 5.95, mean 21.8 (training) -> 14.1 (live) | Data drift - humidity: PSI 2.63, mean 65.3 (training) -> 84.8 (live) | Data drift - uv_index: PSI 0.82, mean 0.8 (training) -> 0.3 (live) | Data drift - AQI: PSI 2.44, mean 182.1 (training) -> 153.9 (live) | Data drift - wind_speed: PSI 0.80, mean 1.1 (training) -> 1.6 (live) | Data drift - PM2.5: PSI 2.46, mean 182.1 (training) -> 154.5 (live) | Data drift - PM10: PSI 2.02, mean 78.9 (training) -> 64.3 (live)"
     },
     "event_saved": {
       "local": true,
@@ -297,11 +298,11 @@
       "request_id": null,
       "dispatch": {
         "ok": false,
-        "note": "cooldown: the last training was 2 h ago (limit 72 h), no new training run"
+        "note": "cooldown: the last training was 17 h ago (limit 72 h), no new training run"
       }
     },
     "team_alert": {
-      "message": "DRIFT ALERT - AgentWeather (2026-12-15T16:53:33+00:00)\nData drift - temperature: PSI 5.96, mean 21.8 (training) -> 14.0 (live)\nData drift - humidity: PSI 1.54, mean 65.3 (training) -> 82.8 (live)\nData drift - AQI: PSI 2.39, mean 182.1 (training) -> 155.8 (live)\nData drift - wind_speed: PSI 0.60, mean 1.1 (training) -> 1.5 (live)\nData drift - PM2.5: PSI 2.40, mean 182.1 (training) -> 156.3 (live)\nData drift - PM10: PSI 2.02, mean 78.9 (training) -> 63.8 (live)\nRetraining: cooldown: the last training was 2 h ago (limit 72 h), no new training run",
+      "message": "DRIFT ALERT - AgentWeather (2026-12-16T08:08:38+00:00)\nData drift - temperature: PSI 5.95, mean 21.8 (training) -> 14.1 (live)\nData drift - humidity: PSI 2.63, mean 65.3 (training) -> 84.8 (live)\nData drift - uv_index: PSI 0.82, mean 0.8 (training) -> 0.3 (live)\nData drift - AQI: PSI 2.44, mean 182.1 (training) -> 153.9 (live)\nData drift - wind_speed: PSI 0.80, mean 1.1 (training) -> 1.6 (live)\nData drift - PM2.5: PSI 2.46, mean 182.1 (training) -> 154.5 (live)\nData drift - PM10: PSI 2.02, mean 78.9 (training) -> 64.3 (live)\nRetraining: cooldown: the last training was 17 h ago (limit 72 h), no new training run",
       "webhook_sent": false,
       "issue_opened": false
     }
