@@ -1,23 +1,23 @@
 {
-  "run_id": "20261216-080747-aa75",
-  "run_trigger": "daily",
+  "run_id": "20261216-185948-2466",
+  "run_trigger": "alert_check",
   "last_reported_alerts": [
     "Unhealthy AQI"
   ],
   "last_daily_date": "2026-12-16",
-  "updated_at": "2026-12-16 08:10:26",
+  "updated_at": "2026-12-16 19:00:42",
   "forecast": {
-    "temperature": 18.52,
-    "humidity": 58.27,
-    "precipitation": 0.01,
-    "uv_index": 1.59,
-    "aqi": 157.0,
-    "wind_speed": 2.57,
-    "rain_probability": 9.96,
-    "wind_direction": 336.42
+    "temperature": 11.61,
+    "humidity": 84.03,
+    "precipitation": 0.0,
+    "uv_index": 0.01,
+    "aqi": 158.0,
+    "wind_speed": 0.0,
+    "rain_probability": 8.97,
+    "wind_direction": 351.05
   },
-  "forecast_time": "2026-12-16T08:00:00+00:00",
-  "target_time": "2026-12-17T08:00:00+00:00",
+  "forecast_time": "2026-12-16T18:00:00+00:00",
+  "target_time": "2026-12-17T18:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -72,7 +72,7 @@
     "AQI",
     "wind_speed"
   ],
-  "features_age_hours": 0.1,
+  "features_age_hours": 1.0,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
@@ -85,19 +85,19 @@
     {
       "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 157.0,
+      "value": 158.0,
       "severity": "warning"
     }
   ],
   "warnings": {
     "Unhealthy AQI": {
-      "general_public": "The air quality index is 157.0, which is unhealthy. Stay indoors and keep windows closed if possible.",
-      "sensitive_groups": "The air quality index is 157.0, which is unhealthy for children, elderly and those with respiratory conditions. Stay inside, use any air\u2011cleaning device you have, and avoid strenuous activity.",
-      "outdoor_workers": "The air quality index is 157.0, which is unhealthy for people working outside. Wear a certified mask and limit exposure as much as you can."
+      "general_public": "The air quality index is 158.0, which is unhealthy. Stay indoors and keep windows closed if possible.",
+      "sensitive_groups": "The AQI of 158.0 can affect health. Stay inside, keep windows shut, and use a mask if you need to go out.",
+      "outdoor_workers": "With an AQI of 158.0, limit time outdoors and wear a protective mask when working outside."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-16 08:08:12",
+  "alerts_checked_at": "2026-12-16 19:00:05",
   "alert_status": "ok",
   "weather_report": "LAHORE WEATHER REPORT\nIssued: 16 Dec 2026, 01:08 PM PKT\nForecast for: 17 Dec 2026, 01:00 PM PKT (about 24 hours ahead)\n\nWeather overview\nThe forecast for Lahore about a day from now shows a mild temperature of 18.5\u202f\u00b0C with relative humidity at 58\u202f%. A gentle breeze will blow from the north\u2011north\u2011west at 9.3\u202fkm/h, and the UV index will be low at 2, indicating minimal sun\u2011related risk. Overall conditions are cool and calm.\n\nAir quality conditions\nThe air quality index is expected to be 157, which places it in the unhealthy range. This level of pollution can affect sensitive groups such as children, the elderly, and people with respiratory conditions. Residents are advised to limit outdoor activities while the air quality remains elevated.\n\nRain expectations\nRainfall is forecast at 0.0\u202fmm per hour and the probability of rain stands at 10\u202f%. With such a low chance, precipitation is unlikely, though a brief shower cannot be completely ruled out. The light north\u2011north\u2011west wind will not significantly alter the dry outlook.\n\nPublic safety recommendations\nBecause the AQI is unhealthy, stay indoors as much as possible and keep windows closed if feasible. If you must go outside, consider wearing a mask and limiting strenuous exertion. The low UV index reduces the need for sunscreen, but a light jacket is advisable given the cool temperature. Remain aware of any updates to air\u2011quality alerts.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
   "report_source": "llm",
