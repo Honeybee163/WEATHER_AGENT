@@ -666,3 +666,31 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""With AQI at 159.0, wear a certified mask and take frequent breaks in shaded, well‑ventilated areas.""
   }
 }",1.98,success,
+call-20261217234156-f59208,2026-12-17 23:41:58+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 8.91 °C
+- humidity: 83.93 %
+- precipitation: 0.01 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 159.0 AQI
+- wind_speed: 1.03 m/s
+- rain_probability: 5.02 %
+- wind_direction: 328.47 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Air quality is unhealthy with AQI 159.0; limit outdoor activities and keep windows closed."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, children, elderly, and pregnant women should stay indoors and use air‑purifying masks because AQI is 159.0."",
+    ""outdoor_workers"": ""Workers outdoors should take frequent breaks in shaded areas, wear protective masks, and monitor symptoms as AQI reaches 159.0.""
+  }
+}",1.884,success,
