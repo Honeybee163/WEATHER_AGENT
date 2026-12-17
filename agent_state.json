@@ -1,23 +1,23 @@
 {
-  "run_id": "20261217-150812-351a",
+  "run_id": "20261217-194812-68d3",
   "run_trigger": "alert_check",
   "last_reported_alerts": [
     "Unhealthy AQI"
   ],
   "last_daily_date": "2026-12-17",
-  "updated_at": "2026-12-17 15:09:15",
+  "updated_at": "2026-12-17 19:49:13",
   "forecast": {
-    "temperature": 13.96,
-    "humidity": 65.84,
+    "temperature": 10.96,
+    "humidity": 81.79,
     "precipitation": 0.0,
     "uv_index": 0.0,
-    "aqi": 160.0,
-    "wind_speed": 1.54,
-    "rain_probability": 6.01,
-    "wind_direction": 301.86
+    "aqi": 159.0,
+    "wind_speed": 1.03,
+    "rain_probability": 4.79,
+    "wind_direction": 329.16
   },
-  "forecast_time": "2026-12-17T15:00:00+00:00",
-  "target_time": "2026-12-18T15:00:00+00:00",
+  "forecast_time": "2026-12-17T19:00:00+00:00",
+  "target_time": "2026-12-18T19:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -72,7 +72,7 @@
     "AQI",
     "wind_speed"
   ],
-  "features_age_hours": 0.1,
+  "features_age_hours": 0.8,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
@@ -85,19 +85,19 @@
     {
       "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 160.0,
+      "value": 159.0,
       "severity": "warning"
     }
   ],
   "warnings": {
     "Unhealthy AQI": {
-      "general_public": "The air quality is unhealthy with AQI 160, so stay indoors and keep windows closed.",
-      "sensitive_groups": "People with asthma, heart problems, children, the elderly, and pregnant women should avoid going outside and keep any inhalers or medication handy.",
-      "outdoor_workers": "If you must work outside, take frequent breaks in clean indoor areas, wear a protective mask, and limit strenuous activity while the AQI remains at 160."
+      "general_public": "The air quality is unhealthy with AQI at 159.0. Consider limiting outdoor activities and keep windows closed.",
+      "sensitive_groups": "AQI of 159.0 can affect health; stay indoors, keep doors shut, and use air purifiers if possible.",
+      "outdoor_workers": "With AQI at 159.0, wear a certified mask and take frequent breaks in shaded, well\u2011ventilated areas."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-17 15:08:34",
+  "alerts_checked_at": "2026-12-17 19:48:32",
   "alert_status": "ok",
   "weather_report": "LAHORE WEATHER REPORT\nIssued: 17 Dec 2026, 08:08 PM PKT\nForecast for: 18 Dec 2026, 08:00 PM PKT (about 24 hours ahead)\n\nWeather overview  \nThe forecast for Lahore shows a cool temperature of 14.0\u202f\u00b0C with a relative humidity of 66\u202f%. Light breezes will come from the west\u2011north\u2011west at a speed of 5.5\u202fkm/h. The UV index will be zero, indicating no risk from sun exposure.\n\nAir quality conditions  \nThe air quality index is expected to be 160, placing it in the unhealthy range. Residents should be aware that the polluted air can affect breathing and outdoor activities.\n\nRain expectations  \nRainfall is predicted to be 0.0\u202fmm per hour, and the probability of rain stands at 6\u202f%. With such a low chance, precipitation is unlikely to occur.\n\nPublic safety recommendations  \nBecause the AQI is unhealthy, stay indoors as much as possible and keep windows closed to limit exposure to polluted air. The low UV index reduces the need for sun protection, but maintain awareness of the cool temperature and light wind when stepping outside. Follow any additional local advisories that may be issued.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
   "report_source": "llm",

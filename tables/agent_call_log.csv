@@ -638,3 +638,31 @@ Rainfall is predicted to be 0.0 mm per hour, and the probability of rain stand
 
 Public safety recommendations  
 Because the AQI is unhealthy, stay indoors as much as possible and keep windows closed to limit exposure to polluted air. The low UV index reduces the need for sun protection, but maintain awareness of the cool temperature and light wind when stepping outside. Follow any additional local advisories that may be issued.",1.506,success,
+call-20261217194830-b25ba5,2026-12-17 19:48:32+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 10.96 °C
+- humidity: 81.79 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 159.0 AQI
+- wind_speed: 1.03 m/s
+- rain_probability: 4.79 %
+- wind_direction: 329.16 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""The air quality is unhealthy with AQI at 159.0. Consider limiting outdoor activities and keep windows closed."",
+    ""sensitive_groups"": ""AQI of 159.0 can affect health; stay indoors, keep doors shut, and use air purifiers if possible."",
+    ""outdoor_workers"": ""With AQI at 159.0, wear a certified mask and take frequent breaks in shaded, well‑ventilated areas.""
+  }
+}",1.98,success,
