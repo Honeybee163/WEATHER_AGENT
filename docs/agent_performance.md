@@ -1,27 +1,27 @@
 ### Agent performance
-_Generated 2026-12-16 09:32 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-17 01:47 UTC from the Hopsworks Feature Store_
 
 #### LLM calls and failures
 **Last 24 hours**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |       2 |        0 |            1.69 |            2.07 |                0 |
-| weather_report_agent |       2 |        0 |            4.09 |            4.2  |                0 |
+| alert_agent          |       2 |        0 |            1.73 |            2.08 |                0 |
+| weather_report_agent |       2 |        0 |            4.08 |            4.19 |                0 |
 
 **Last 7 days**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |      15 |       10 |            0.89 |            3.01 |             66.7 |
-| weather_report_agent |      13 |        9 |            1.48 |            4.43 |             69.2 |
+| alert_agent          |      14 |        8 |            1.03 |            3.14 |             57.1 |
+| weather_report_agent |      14 |        9 |            1.68 |            4.4  |             64.3 |
 
 **All time**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |      42 |       36 |            0.49 |            2.2  |             85.7 |
-| weather_report_agent |      26 |       21 |            0.9  |            4.15 |             80.8 |
+| alert_agent          |      43 |       36 |            0.51 |            2.19 |             83.7 |
+| weather_report_agent |      27 |       21 |            1.02 |            4.21 |             77.8 |
 
 Failures by type and what happened next:
 
@@ -39,20 +39,20 @@ Calls that ended in the template fallback: 23 (every one produced a valid alert 
 
 | agent    | status   |   runs |
 |:---------|:---------|-------:|
-| alert    | ok       |      2 |
-| drift    | ok       |      2 |
-| forecast | ok       |      2 |
+| alert    | ok       |      3 |
+| drift    | ok       |      1 |
+| forecast | ok       |      3 |
 | report   | ok       |      2 |
 
 **All time**
 
 | agent    | status   |   runs |
 |:---------|:---------|-------:|
-| alert    | ok       |     28 |
+| alert    | ok       |     30 |
 | drift    | failed   |     10 |
 | drift    | ok       |      5 |
-| forecast | ok       |     28 |
-| report   | ok       |     17 |
+| forecast | ok       |     30 |
+| report   | ok       |     18 |
 
 
 #### Alert quality
@@ -87,7 +87,10 @@ Retraining requests by status:
 | done     |       1 |
 
 #### Fallbacks used (Hopsworks / models / LLM)
-_no fallback was needed so far_
+| component             | primary                 | fallback                               |   times |
+|:----------------------|:------------------------|:---------------------------------------|--------:|
+| ingestion             | Hopsworks Feature Store | local mirror                           |       1 |
+| store.forecast_ledger | Hopsworks insert        | pending file (retried at the next run) |       1 |
 
 #### Models (latest training)
 | metric           | model         |    MAE |   RMSE |     R2 |   MAE_vs_naive_% | beats_naive   |
@@ -105,8 +108,8 @@ Last training runs:
 
 | started_at                       | trigger   |   rows |   duration_seconds | status   |
 |:---------------------------------|:----------|-------:|-------------------:|:---------|
-| 2026-12-12 16:25:46.941361+00:00 | manual    |   2967 |              223   | ok       |
 | 2026-12-13 09:03:04.625390+00:00 | daily     |   2970 |              175   | ok       |
 | 2026-12-14 05:10:27.538199+00:00 | drift     |   2974 |              175.5 | ok       |
 | 2026-12-14 09:27:47.862871+00:00 | daily     |   2974 |              158.1 | ok       |
 | 2026-12-15 15:22:12.838144+00:00 | daily     |   2975 |              144.4 | ok       |
+| 2026-12-16 09:29:27.533597+00:00 | daily     |   2977 |              129.5 | ok       |

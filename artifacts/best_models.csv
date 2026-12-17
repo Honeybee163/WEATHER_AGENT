@@ -1,9 +1,9 @@
 metric,model,rows,MAE,RMSE,R2,MAE_vs_naive_%,beats_naive,model_file
 temperature,sarimax,418,0.6608816475618701,0.8600405162486432,0.9568919778042734,-5.31777685126256,False,models/best_models/temperature_sarimax.pkl
-humidity,random_forest,418,4.00202158806106,5.024216567174967,0.8833828064721081,7.012505624818048,True,models/best_models/humidity_random_forest.joblib
+humidity,random_forest,418,4.002021588061061,5.024216567174967,0.8833828064721081,7.0125056248180275,True,models/best_models/humidity_random_forest.joblib
 precipitation,sarimax,418,0.0019138755980861242,0.0189651769947082,-0.5092307424615035,1.1329912702473521e-14,True,models/best_models/precipitation_sarimax.pkl
 uv_index,sarimax,418,0.09061670430963403,0.2043358339935432,0.9716491845849587,-9.950021484548692,False,models/best_models/uv_index_sarimax.pkl
-AQI,lstm,418,24.431049569790936,30.926310031518142,0.24816960306278613,18.71873033928199,True,models/best_models/AQI_lstm.keras
-wind_speed,lstm,418,0.45261839820054994,0.5878454345808166,0.0017409340327393386,31.451271576873236,True,models/best_models/wind_speed_lstm.keras
+AQI,lstm,418,24.4310495241444,30.926310328671473,0.2481695886149642,18.718730491146466,True,models/best_models/AQI_lstm.keras
+wind_speed,lstm,418,0.45261839889070743,0.5878454297889095,0.001740950307645761,31.451271472349383,True,models/best_models/wind_speed_lstm.keras
 rain_probability,random_forest,442,5.37338172239565,8.751074503746274,-0.7001397800206985,8.009597244070891,True,models/best_models/rain_probability_random_forest.joblib
 wind_direction,random_forest,442,54.03802911205154,70.80140154555764,0.0639598352710625,6.539329834376349,True,models/best_models/wind_direction_random_forest.joblib
