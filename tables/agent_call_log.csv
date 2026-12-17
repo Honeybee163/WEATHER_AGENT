@@ -461,3 +461,62 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""With an AQI of 158.0, limit time outdoors and wear a protective mask when working outside.""
   }
 }",1.838,success,
+call-20261217005900-9a3052,2026-12-17 00:59:01+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 8.98 °C
+- humidity: 81.06 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 146.0 AQI
+- wind_speed: 1.03 m/s
+- rain_probability: 4.09 %
+- wind_direction: 333.94 degrees
+
+Triggered alerts: Poor Air For Sensitive Groups
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{""Poor Air For Sensitive Groups"": {""general_public"": ""The air quality index is 146.0, which is unhealthy. Limit prolonged outdoor activities if possible."", ""sensitive_groups"": ""The air quality index is 146.0, which can affect health. Stay indoors and keep windows closed."", ""outdoor_workers"": ""The air quality index is 146.0, which is unsafe for breathing. Wear a protective mask if you must work outside.""}}",1.342,success,
+call-20261217005901-97b3c8,2026-12-17 00:59:06+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 9.0 °C
+Air Quality Index (US AQI): 146
+Humidity: 81 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 4 %
+UV Index: 0
+Wind speed: 3.7 km/h
+Wind direction: from the north-north-west (334 degrees)
+
+Safety warnings already issued:
+- Poor Air For Sensitive Groups: The air quality index is 146.0, which is unhealthy. Limit prolonged outdoor activities if possible.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview
+The forecast for Lahore about a day ahead shows a cool temperature of 9.0 °C with high humidity at 81 %. Light winds will blow from the north‑north‑west at 3.7 km/h, and the UV index will be zero, indicating no significant sun exposure risk. Overall conditions will feel generally chilly and damp.
+
+Air quality conditions
+The Air Quality Index is expected to be 146, placing it in the unhealthy range for sensitive groups. This level of pollution can aggravate respiratory issues and should be taken seriously by anyone with asthma, heart disease, or similar conditions.
+
+Rain expectations
+The chance of rain is low at 4 % and rainfall intensity is forecast at 0.0 mm per hour. With such a minimal probability, the sky is likely to remain clear and dry throughout the period.
+
+Public safety recommendations
+Because the air quality is unhealthy, limit prolonged outdoor activities if possible, especially for sensitive groups. If you must be outside, consider wearing a protective mask and monitor any breathing discomfort. Stay informed of any updates, keep indoor spaces well‑ventilated, and stay hydrated despite the cool temperatures.",4.207,success,

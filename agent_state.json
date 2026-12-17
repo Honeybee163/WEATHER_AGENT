@@ -1,23 +1,23 @@
 {
-  "run_id": "20261216-185948-2466",
+  "run_id": "20261217-005840-762a",
   "run_trigger": "alert_check",
   "last_reported_alerts": [
-    "Unhealthy AQI"
+    "Poor Air For Sensitive Groups"
   ],
   "last_daily_date": "2026-12-16",
-  "updated_at": "2026-12-16 19:00:42",
+  "updated_at": "2026-12-17 01:00:12",
   "forecast": {
-    "temperature": 11.61,
-    "humidity": 84.03,
+    "temperature": 8.98,
+    "humidity": 81.06,
     "precipitation": 0.0,
-    "uv_index": 0.01,
-    "aqi": 158.0,
-    "wind_speed": 0.0,
-    "rain_probability": 8.97,
-    "wind_direction": 351.05
+    "uv_index": 0.0,
+    "aqi": 146.0,
+    "wind_speed": 1.03,
+    "rain_probability": 4.09,
+    "wind_direction": 333.94
   },
-  "forecast_time": "2026-12-16T18:00:00+00:00",
-  "target_time": "2026-12-17T18:00:00+00:00",
+  "forecast_time": "2026-12-17T00:00:00+00:00",
+  "target_time": "2026-12-18T00:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -79,29 +79,29 @@
   "forecast_status": "ok",
   "forecast_error": null,
   "alerts": [
-    "Unhealthy AQI"
+    "Poor Air For Sensitive Groups"
   ],
   "alert_details": [
     {
-      "alert": "Unhealthy AQI",
+      "alert": "Poor Air For Sensitive Groups",
       "metric": "aqi",
-      "value": 158.0,
-      "severity": "warning"
+      "value": 146.0,
+      "severity": "watch"
     }
   ],
   "warnings": {
-    "Unhealthy AQI": {
-      "general_public": "The air quality index is 158.0, which is unhealthy. Stay indoors and keep windows closed if possible.",
-      "sensitive_groups": "The AQI of 158.0 can affect health. Stay inside, keep windows shut, and use a mask if you need to go out.",
-      "outdoor_workers": "With an AQI of 158.0, limit time outdoors and wear a protective mask when working outside."
+    "Poor Air For Sensitive Groups": {
+      "general_public": "The air quality index is 146.0, which is unhealthy. Limit prolonged outdoor activities if possible.",
+      "sensitive_groups": "The air quality index is 146.0, which can affect health. Stay indoors and keep windows closed.",
+      "outdoor_workers": "The air quality index is 146.0, which is unsafe for breathing. Wear a protective mask if you must work outside."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-16 19:00:05",
+  "alerts_checked_at": "2026-12-17 00:59:01",
   "alert_status": "ok",
-  "weather_report": "LAHORE WEATHER REPORT\nIssued: 16 Dec 2026, 01:08 PM PKT\nForecast for: 17 Dec 2026, 01:00 PM PKT (about 24 hours ahead)\n\nWeather overview\nThe forecast for Lahore about a day from now shows a mild temperature of 18.5\u202f\u00b0C with relative humidity at 58\u202f%. A gentle breeze will blow from the north\u2011north\u2011west at 9.3\u202fkm/h, and the UV index will be low at 2, indicating minimal sun\u2011related risk. Overall conditions are cool and calm.\n\nAir quality conditions\nThe air quality index is expected to be 157, which places it in the unhealthy range. This level of pollution can affect sensitive groups such as children, the elderly, and people with respiratory conditions. Residents are advised to limit outdoor activities while the air quality remains elevated.\n\nRain expectations\nRainfall is forecast at 0.0\u202fmm per hour and the probability of rain stands at 10\u202f%. With such a low chance, precipitation is unlikely, though a brief shower cannot be completely ruled out. The light north\u2011north\u2011west wind will not significantly alter the dry outlook.\n\nPublic safety recommendations\nBecause the AQI is unhealthy, stay indoors as much as possible and keep windows closed if feasible. If you must go outside, consider wearing a mask and limiting strenuous exertion. The low UV index reduces the need for sunscreen, but a light jacket is advisable given the cool temperature. Remain aware of any updates to air\u2011quality alerts.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
+  "weather_report": "LAHORE WEATHER REPORT\nIssued: 17 Dec 2026, 05:59 AM PKT\nForecast for: 18 Dec 2026, 05:00 AM PKT (about 24 hours ahead)\n\nWeather overview\nThe forecast for Lahore about a day ahead shows a cool temperature of 9.0\u202f\u00b0C with high humidity at 81\u202f%. Light winds will blow from the north\u2011north\u2011west at 3.7\u202fkm/h, and the UV index will be zero, indicating no significant sun exposure risk. Overall conditions will feel generally chilly and damp.\n\nAir quality conditions\nThe Air Quality Index is expected to be 146, placing it in the unhealthy range for sensitive groups. This level of pollution can aggravate respiratory issues and should be taken seriously by anyone with asthma, heart disease, or similar conditions.\n\nRain expectations\nThe chance of rain is low at 4\u202f% and rainfall intensity is forecast at 0.0\u202fmm per hour. With such a minimal probability, the sky is likely to remain clear and dry throughout the period.\n\nPublic safety recommendations\nBecause the air quality is unhealthy, limit prolonged outdoor activities if possible, especially for sensitive groups. If you must be outside, consider wearing a protective mask and monitor any breathing discomfort. Stay informed of any updates, keep indoor spaces well\u2011ventilated, and stay hydrated despite the cool temperatures.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
   "report_source": "llm",
-  "report_generated_at": "2026-12-16 13:08:16",
+  "report_generated_at": "2026-12-17 05:59:06",
   "report_saved": {
     "local": true,
     "feature_store": "weather_report_log (store.flush)"

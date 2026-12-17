@@ -1,0 +1,4 @@
+event_id,event_time,component,primary,fallback,reason
+fb-20261217005819-4b4165,2026-12-17 00:58:19+00:00,ingestion,Hopsworks Feature Store,local mirror,"JobExecutionException: The Hopsworks Job failed, use the Hopsworks UI to access the job logs"
+fb-20261217005925-21c10f,2026-12-17 00:59:25+00:00,store.forecast_ledger,Hopsworks insert,pending file (retried at the next run),"Metadata operation error: (url: https://eu-west.cloud.hopsworks.ai/hopsworks-api/api/project/56461/jobs/forecast_ledger_2_offline_fg_materialization/executions). Server response: 
+HTTP code: 400, HTTP reason: Bad Request, body: b'{""errorCode"":130000,""usrMsg"":""The timeout of 10000 ms has been exceeded when getting a connection to 10.3.0.1:443"",""devMsg"":""The timeout of 10000 ms has been exceeded when getting a connection to 10.3.0.1:443"",""errorMsg"":""An error occurred while trying to start this job"
