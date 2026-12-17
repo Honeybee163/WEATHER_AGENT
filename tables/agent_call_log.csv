@@ -520,3 +520,62 @@ The chance of rain is low at 4 % and rainfall intensity is forecast at 0.0 m
 
 Public safety recommendations
 Because the air quality is unhealthy, limit prolonged outdoor activities if possible, especially for sensitive groups. If you must be outside, consider wearing a protective mask and monitor any breathing discomfort. Stay informed of any updates, keep indoor spaces well‑ventilated, and stay hydrated despite the cool temperatures.",4.207,success,
+call-20261217072215-f08325,2026-12-17 07:22:17+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 17.15 °C
+- humidity: 53.78 %
+- precipitation: 0.02 mm per hour
+- uv_index: 2.62 UV index
+- aqi: 145.0 AQI
+- wind_speed: 2.06 m/s
+- rain_probability: 3.97 %
+- wind_direction: 297.72 degrees
+
+Triggered alerts: Poor Air For Sensitive Groups
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{""Poor Air For Sensitive Groups"": {""general_public"": ""The air quality is poor with an AQI of 145.0; keep windows closed and limit outdoor activities if possible."", ""sensitive_groups"": ""People in sensitive groups should stay indoors, avoid strenuous activity, and use air‑cleaning devices if available."", ""outdoor_workers"": ""Outdoor workers should wear a certified mask, take frequent breaks in shaded indoor areas, and monitor symptoms while working.""}}",1.664,success,
+call-20261217072217-300b0e,2026-12-17 07:22:19+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 17.1 °C
+Air Quality Index (US AQI): 145
+Humidity: 54 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 4 %
+UV Index: 3
+Wind speed: 7.4 km/h
+Wind direction: from the west-north-west (298 degrees)
+
+Safety warnings already issued:
+- Poor Air For Sensitive Groups: The air quality is poor with an AQI of 145.0; keep windows closed and limit outdoor activities if possible.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview
+The forecast for Lahore about a day ahead shows a mild temperature of 17.1 °C with a relative humidity of 54 %. Light winds will be coming from the west‑north‑west at 7.4 km/h, blowing from 298 degrees, and the UV index will sit at a modest 3, indicating low to moderate sun exposure. The modest humidity will keep the air feeling comfortable despite the cool temperature.
+
+Air quality conditions
+Air quality is expected to be poor, with a US AQI reading of 145. This level is classified as unhealthy for sensitive groups, meaning pollutants are high enough to affect people with respiratory conditions, children, and the elderly. People with asthma, COPD, or heart disease should be particularly cautious.
+
+Rain expectations
+Rainfall is forecast at 0.0 mm per hour and the chance of precipitation is only 4 %. With such a low probability, rain is unlikely to affect outdoor plans, and the sky should remain largely clear. The light breeze from the west‑north‑west will help keep conditions stable.
+
+Public safety recommendations
+Public safety advice follows the existing warning for sensitive groups. Keep windows closed to limit indoor infiltration of polluted air and, if possible, reduce time spent outdoors, especially for those with asthma or heart conditions. When venturing out, consider wearing a mask, stay hydrated and monitor local health advisories for any updates.",2.699,success,

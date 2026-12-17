@@ -118,3 +118,20 @@ Public safety recommendations
 Because the air quality is unhealthy, limit prolonged outdoor activities if possible, especially for sensitive groups. If you must be outside, consider wearing a protective mask and monitor any breathing discomfort. Stay informed of any updates, keep indoor spaces well‑ventilated, and stay hydrated despite the cool temperatures.
 
 Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Poor Air For Sensitive Groups
+2026-12-17 07:22:19+00:00,2026-12-17 07:00:00+00:00,2026-12-18 07:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 17 Dec 2026, 12:22 PM PKT
+Forecast for: 18 Dec 2026, 12:00 PM PKT (about 24 hours ahead)
+
+Weather overview
+The forecast for Lahore about a day ahead shows a mild temperature of 17.1 °C with a relative humidity of 54 %. Light winds will be coming from the west‑north‑west at 7.4 km/h, blowing from 298 degrees, and the UV index will sit at a modest 3, indicating low to moderate sun exposure. The modest humidity will keep the air feeling comfortable despite the cool temperature.
+
+Air quality conditions
+Air quality is expected to be poor, with a US AQI reading of 145. This level is classified as unhealthy for sensitive groups, meaning pollutants are high enough to affect people with respiratory conditions, children, and the elderly. People with asthma, COPD, or heart disease should be particularly cautious.
+
+Rain expectations
+Rainfall is forecast at 0.0 mm per hour and the chance of precipitation is only 4 %. With such a low probability, rain is unlikely to affect outdoor plans, and the sky should remain largely clear. The light breeze from the west‑north‑west will help keep conditions stable.
+
+Public safety recommendations
+Public safety advice follows the existing warning for sensitive groups. Keep windows closed to limit indoor infiltration of polluted air and, if possible, reduce time spent outdoors, especially for those with asthma or heart conditions. When venturing out, consider wearing a mask, stay hydrated and monitor local health advisories for any updates.
+
+Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Poor Air For Sensitive Groups
