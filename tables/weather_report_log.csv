@@ -135,3 +135,20 @@ Public safety recommendations
 Public safety advice follows the existing warning for sensitive groups. Keep windows closed to limit indoor infiltration of polluted air and, if possible, reduce time spent outdoors, especially for those with asthma or heart conditions. When venturing out, consider wearing a mask, stay hydrated and monitor local health advisories for any updates.
 
 Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Poor Air For Sensitive Groups
+2026-12-17 15:08:36+00:00,2026-12-17 15:00:00+00:00,2026-12-18 15:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 17 Dec 2026, 08:08 PM PKT
+Forecast for: 18 Dec 2026, 08:00 PM PKT (about 24 hours ahead)
+
+Weather overview  
+The forecast for Lahore shows a cool temperature of 14.0 °C with a relative humidity of 66 %. Light breezes will come from the west‑north‑west at a speed of 5.5 km/h. The UV index will be zero, indicating no risk from sun exposure.
+
+Air quality conditions  
+The air quality index is expected to be 160, placing it in the unhealthy range. Residents should be aware that the polluted air can affect breathing and outdoor activities.
+
+Rain expectations  
+Rainfall is predicted to be 0.0 mm per hour, and the probability of rain stands at 6 %. With such a low chance, precipitation is unlikely to occur.
+
+Public safety recommendations  
+Because the AQI is unhealthy, stay indoors as much as possible and keep windows closed to limit exposure to polluted air. The low UV index reduces the need for sun protection, but maintain awareness of the cool temperature and light wind when stepping outside. Follow any additional local advisories that may be issued.
+
+Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Unhealthy AQI

@@ -34,3 +34,6 @@ run_key,run_id,trigger,agent,status,started_at,duration_seconds,message
 20261217-072159-482e-alert,20261217-072159-482e,daily,alert,ok,2026-12-17 02:22:15.473663+00:00,1.67,1 alert(s): Poor Air For Sensitive Groups (texts: llm)
 20261217-072159-482e-report,20261217-072159-482e,daily,report,ok,2026-12-17 02:22:17.150429+00:00,2.71,report written by llm
 20261217-072159-482e-drift,20261217-072159-482e,daily,drift,ok,2026-12-17 02:22:19.861314+00:00,20.67,drift detected
+20261217-150812-351a-forecast,20261217-150812-351a,alert_check,forecast,ok,2026-12-17 10:08:12.035680+00:00,20.83,"forecast for 2026-12-18T15:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok); naive fallback for AQI, wind_speed"
+20261217-150812-351a-alert,20261217-150812-351a,alert_check,alert,ok,2026-12-17 10:08:32.867888+00:00,1.64,1 alert(s): Unhealthy AQI (texts: llm)
+20261217-150812-351a-report,20261217-150812-351a,alert_check,report,ok,2026-12-17 10:08:34.514727+00:00,1.51,report written by llm

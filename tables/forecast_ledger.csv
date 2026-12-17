@@ -87,3 +87,11 @@ forecast_time,target_time,metric,forecast,unit,model_name,model_version
 2026-12-17 07:00:00+00:00,2026-12-18 07:00:00+00:00,wind_speed,2.06,m/s,naive_baseline,0
 2026-12-17 07:00:00+00:00,2026-12-18 07:00:00+00:00,rain_probability,3.972100122100122,%,rain_probability_model,3
 2026-12-17 07:00:00+00:00,2026-12-18 07:00:00+00:00,wind_direction,297.71696688855565,°,wind_direction_model,2
+2026-12-17 15:00:00+00:00,2026-12-18 15:00:00+00:00,temperature,13.960026658711646,°C,temperature_model,3
+2026-12-17 15:00:00+00:00,2026-12-18 15:00:00+00:00,humidity,65.84264682539678,%,humidity_model,4
+2026-12-17 15:00:00+00:00,2026-12-18 15:00:00+00:00,precipitation,0.0,mm,rain_model,2
+2026-12-17 15:00:00+00:00,2026-12-18 15:00:00+00:00,uv_index,0.0,UV,uv_model,2
+2026-12-17 15:00:00+00:00,2026-12-18 15:00:00+00:00,AQI,160.0,AQI,naive_baseline,0
+2026-12-17 15:00:00+00:00,2026-12-18 15:00:00+00:00,wind_speed,1.54,m/s,naive_baseline,0
+2026-12-17 15:00:00+00:00,2026-12-18 15:00:00+00:00,rain_probability,6.009052467140701,%,rain_probability_model,3
+2026-12-17 15:00:00+00:00,2026-12-18 15:00:00+00:00,wind_direction,301.8613957581077,°,wind_direction_model,2

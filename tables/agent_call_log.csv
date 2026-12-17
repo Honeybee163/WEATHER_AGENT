@@ -579,3 +579,62 @@ Rainfall is forecast at 0.0 mm per hour and the chance of precipitation is onl
 
 Public safety recommendations
 Public safety advice follows the existing warning for sensitive groups. Keep windows closed to limit indoor infiltration of polluted air and, if possible, reduce time spent outdoors, especially for those with asthma or heart conditions. When venturing out, consider wearing a mask, stay hydrated and monitor local health advisories for any updates.",2.699,success,
+call-20261217150832-eb20c0,2026-12-17 15:08:34+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 13.96 °C
+- humidity: 65.84 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 160.0 AQI
+- wind_speed: 1.54 m/s
+- rain_probability: 6.01 %
+- wind_direction: 301.86 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{""Unhealthy AQI"": {""general_public"": ""The air quality is unhealthy with AQI 160, so stay indoors and keep windows closed."", ""sensitive_groups"": ""People with asthma, heart problems, children, the elderly, and pregnant women should avoid going outside and keep any inhalers or medication handy."", ""outdoor_workers"": ""If you must work outside, take frequent breaks in clean indoor areas, wear a protective mask, and limit strenuous activity while the AQI remains at 160.""}}",1.636,success,
+call-20261217150834-f94861,2026-12-17 15:08:36+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 14.0 °C
+Air Quality Index (US AQI): 160
+Humidity: 66 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 6 %
+UV Index: 0
+Wind speed: 5.5 km/h
+Wind direction: from the west-north-west (302 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: The air quality is unhealthy with AQI 160, so stay indoors and keep windows closed.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview  
+The forecast for Lahore shows a cool temperature of 14.0 °C with a relative humidity of 66 %. Light breezes will come from the west‑north‑west at a speed of 5.5 km/h. The UV index will be zero, indicating no risk from sun exposure.
+
+Air quality conditions  
+The air quality index is expected to be 160, placing it in the unhealthy range. Residents should be aware that the polluted air can affect breathing and outdoor activities.
+
+Rain expectations  
+Rainfall is predicted to be 0.0 mm per hour, and the probability of rain stands at 6 %. With such a low chance, precipitation is unlikely to occur.
+
+Public safety recommendations  
+Because the AQI is unhealthy, stay indoors as much as possible and keep windows closed to limit exposure to polluted air. The low UV index reduces the need for sun protection, but maintain awareness of the cool temperature and light wind when stepping outside. Follow any additional local advisories that may be issued.",1.506,success,
