@@ -40,7 +40,7 @@ All models are compared on the same validation hours, 24 hours ahead. The test s
 | naive_baseline | 418 | 0.002 | 0.022 | -1.008 | 0.0 |
 | random_forest | 418 | 0.061 | 0.096 | -37.667 | -3064.324 |
 | sarimax | 418 | 0.002 | 0.019 | -0.509 | 0.0 |
-| lstm | 418 | 0.028 | 0.057 | -12.679 | -1367.48 |
+| lstm | 418 | 0.028 | 0.057 | -12.679 | -1367.479 |
 
 ## uv_index
 

@@ -360,29 +360,29 @@ Rewritten by the training workflow (`python -m reports.build_report`) from the F
 
 <!-- AGENT_PERFORMANCE:START -->
 ### Agent performance
-_Generated 2026-12-17 01:47 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-18 00:24 UTC from the Hopsworks Feature Store_
 
 #### LLM calls and failures
 **Last 24 hours**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |       2 |        0 |            1.73 |            2.08 |                0 |
-| weather_report_agent |       2 |        0 |            4.08 |            4.19 |                0 |
+| alert_agent          |       5 |        0 |             1.7 |            1.96 |                0 |
+| weather_report_agent |       3 |        0 |             2.8 |            4.06 |                0 |
 
 **Last 7 days**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |      14 |        8 |            1.03 |            3.14 |             57.1 |
-| weather_report_agent |      14 |        9 |            1.68 |            4.4  |             64.3 |
+| alert_agent          |      14 |        4 |            1.51 |            3.14 |             28.6 |
+| weather_report_agent |      14 |        7 |            1.96 |            4.4  |             50   |
 
 **All time**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |      43 |       36 |            0.51 |            2.19 |             83.7 |
-| weather_report_agent |      27 |       21 |            1.02 |            4.21 |             77.8 |
+| alert_agent          |      47 |       36 |            0.62 |            2.18 |             76.6 |
+| weather_report_agent |      29 |       21 |            1.1  |            4.21 |             72.4 |
 
 Failures by type and what happened next:
 
@@ -400,20 +400,20 @@ Calls that ended in the template fallback: 23 (every one produced a valid alert 
 
 | agent    | status   |   runs |
 |:---------|:---------|-------:|
-| alert    | ok       |      3 |
+| alert    | ok       |      4 |
 | drift    | ok       |      1 |
-| forecast | ok       |      3 |
+| forecast | ok       |      4 |
 | report   | ok       |      2 |
 
 **All time**
 
 | agent    | status   |   runs |
 |:---------|:---------|-------:|
-| alert    | ok       |     30 |
+| alert    | ok       |     34 |
 | drift    | failed   |     10 |
-| drift    | ok       |      5 |
-| forecast | ok       |     30 |
-| report   | ok       |     18 |
+| drift    | ok       |      6 |
+| forecast | ok       |     34 |
+| report   | ok       |     20 |
 
 
 #### Alert quality
@@ -428,18 +428,18 @@ _Precision = share of issued alerts that really happened 24 hours later, recall 
 #### Drift detection
 | event_time                | metric      | drift_type   |   score |   threshold | action_taken                                                           |
 |:--------------------------|:------------|:-------------|--------:|------------:|:-----------------------------------------------------------------------|
-| 2026-12-15 16:53:33+00:00 | PM10        | data         |    2.02 |        0.25 | logged only; retraining: cooldown: the last training was 2 h ago (limi |
 | 2026-12-16 08:08:38+00:00 | PM2.5       | data         |    2.46 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
-| 2026-12-16 08:08:38+00:00 | temperature | data         |    5.95 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
-| 2026-12-16 08:08:38+00:00 | humidity    | data         |    2.63 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
-| 2026-12-16 08:08:38+00:00 | uv_index    | data         |    0.82 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
-| 2026-12-16 08:08:38+00:00 | AQI         | data         |    2.44 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
-| 2026-12-16 08:08:38+00:00 | wind_speed  | data         |    0.8  |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
 | 2026-12-16 08:08:38+00:00 | PM10        | data         |    2.02 |        0.25 | logged only; retraining: cooldown: the last training was 17 h ago (lim |
+| 2026-12-17 07:22:34+00:00 | temperature | data         |    6.64 |        0.25 | logged only; retraining: cooldown: the last training was 6 h ago (limi |
+| 2026-12-17 07:22:34+00:00 | humidity    | data         |    3.51 |        0.25 | logged only; retraining: cooldown: the last training was 6 h ago (limi |
+| 2026-12-17 07:22:34+00:00 | AQI         | data         |    2.62 |        0.25 | logged only; retraining: cooldown: the last training was 6 h ago (limi |
+| 2026-12-17 07:22:34+00:00 | wind_speed  | data         |    1.31 |        0.25 | logged only; retraining: cooldown: the last training was 6 h ago (limi |
+| 2026-12-17 07:22:34+00:00 | PM2.5       | data         |    2.64 |        0.25 | logged only; retraining: cooldown: the last training was 6 h ago (limi |
+| 2026-12-17 07:22:34+00:00 | PM10        | data         |    1.94 |        0.25 | logged only; retraining: cooldown: the last training was 6 h ago (limi |
 
-_27 drift rows in total, the newest 8 are shown._
+_33 drift rows in total, the newest 8 are shown._
 
-Checks made: 64, drifted: 27
+Checks made: 80, drifted: 33
 
 Retraining requests by status:
 
@@ -469,11 +469,11 @@ Last training runs:
 
 | started_at                       | trigger   |   rows |   duration_seconds | status   |
 |:---------------------------------|:----------|-------:|-------------------:|:---------|
-| 2026-12-13 09:03:04.625390+00:00 | daily     |   2970 |              175   | ok       |
 | 2026-12-14 05:10:27.538199+00:00 | drift     |   2974 |              175.5 | ok       |
 | 2026-12-14 09:27:47.862871+00:00 | daily     |   2974 |              158.1 | ok       |
 | 2026-12-15 15:22:12.838144+00:00 | daily     |   2975 |              144.4 | ok       |
 | 2026-12-16 09:29:27.533597+00:00 | daily     |   2977 |              129.5 | ok       |
+| 2026-12-17 01:45:28.860773+00:00 | daily     |   2979 |              108.1 | ok       |
 
 <!-- AGENT_PERFORMANCE:END -->
 
