@@ -694,3 +694,62 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""Workers outdoors should take frequent breaks in shaded areas, wear protective masks, and monitor symptoms as AQI reaches 159.0.""
   }
 }",1.884,success,
+call-20261218052717-02c88d,2026-12-18 05:27:18+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 13.73 °C
+- humidity: 57.77 %
+- precipitation: 0.0 mm per hour
+- uv_index: 2.12 UV index
+- aqi: 161.0 AQI
+- wind_speed: 1.54 m/s
+- rain_probability: 3.17 %
+- wind_direction: 289.19 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{""Unhealthy AQI"": {""general_public"": ""The air quality is unhealthy with an AQI of 161.0, so stay indoors and keep windows closed if possible."", ""sensitive_groups"": ""People with asthma, heart conditions, the elderly, children, and pregnant women should avoid outdoor activities and use a clean‑air mask when stepping outside."", ""outdoor_workers"": ""If you must work outside, take frequent breaks in clean indoor areas and wear a protective mask to reduce inhalation of polluted air.""}}",1.019,success,
+call-20261218052718-065b50,2026-12-18 05:27:21+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 13.7 °C
+Air Quality Index (US AQI): 161
+Humidity: 58 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 3 %
+UV Index: 2
+Wind speed: 5.5 km/h
+Wind direction: from the west-north-west (289 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: The air quality is unhealthy with an AQI of 161.0, so stay indoors and keep windows closed if possible.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview
+Tomorrow’s weather in Lahore will be cool, with the temperature expected to reach 13.7 °C. Humidity will sit around 58 %, making the air feel moderately moist. Light winds will blow from the west‑north‑west at about 5.5 km/h, providing a gentle breeze. The UV index will be low at 2, indicating minimal sun‑burn risk for outdoor activities. Overall, conditions will be calm and mild.
+
+Air quality conditions
+Air quality will be a concern, with the US AQI reported at 161. This level is classified as unhealthy, meaning the air contains pollutants that can affect sensitive groups such as children, the elderly, and those with respiratory conditions. Residents are advised to limit outdoor exertion and keep indoor spaces sealed as much as possible.
+
+Rain expectations
+The chance of rain will be very low, with a 3 % probability and no measurable rainfall expected (0.0 mm per hour). With such a slim likelihood, showers are not anticipated, and the sky should remain largely clear. The light west‑north‑west wind will help keep any moisture from accumulating.
+
+Public safety recommendations
+Given the unhealthy AQI of 161, the primary safety advice is to stay indoors and keep windows closed whenever feasible. People with asthma, heart disease, or other breathing problems should take extra precautions and avoid strenuous outdoor activities. Even for the general public, limiting time spent outside and using air‑purifying measures can reduce exposure to pollutants.",3.286,success,

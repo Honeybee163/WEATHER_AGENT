@@ -46,3 +46,12 @@ Data drift - PM2.5: PSI 2.64, mean 182.1 (training) -> 155.0 (live)
 Data drift - PM10: PSI 1.94, mean 78.9 (training) -> 69.0 (live)
 Retraining: cooldown: the last training was 6 h ago (limit 72 h), no new training run
 
+DRIFT ALERT - AgentWeather (2026-12-18T05:27:44+00:00)
+Data drift - temperature: PSI 6.49, mean 21.8 (training) -> 13.5 (live)
+Data drift - humidity: PSI 2.42, mean 65.3 (training) -> 84.0 (live)
+Data drift - AQI: PSI 2.60, mean 182.1 (training) -> 162.4 (live)
+Data drift - wind_speed: PSI 0.96, mean 1.1 (training) -> 1.3 (live)
+Data drift - PM2.5: PSI 2.70, mean 182.1 (training) -> 163.5 (live)
+Data drift - PM10: PSI 2.44, mean 78.9 (training) -> 82.0 (live)
+Retraining: cooldown: the last training was 5 h ago (limit 72 h), no new training run
+
