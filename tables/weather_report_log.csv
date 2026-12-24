@@ -186,3 +186,20 @@ Public safety recommendations
 Because the AQI is hazardous, stay indoors, keep windows and doors closed, and avoid all outdoor activity. Even with the low rain probability and gentle north‑west wind, the primary concern is the poor air quality. Follow these precautions to protect health until conditions improve.
 
 Note: the forecast of temperature, precipitation, uv_index, AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Hazardous AQI
+2026-12-24 22:03:51+00:00,2026-12-24 22:00:00+00:00,2026-12-25 22:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 25 Dec 2026, 03:03 AM PKT
+Forecast for: 26 Dec 2026, 03:00 AM PKT (about 24 hours ahead)
+
+Weather overview  
+The forecast for Lahore about a day from now shows a cool temperature of 10.6 °C with a very high relative humidity of 86 %. The sky will remain clear, as the UV index is zero and wind is essentially calm, blowing from the north‑west at 319 degrees with a speed of 0.0 km/h.
+
+Air quality conditions  
+The Air Quality Index is expected to be 170, placing it in the “Unhealthy” category. This level of pollution means the air is poor for breathing, especially for sensitive groups such as children, the elderly, and those with respiratory conditions.
+
+Rain expectations  
+Rainfall intensity is forecast at 0.0 mm per hour and the probability of rain is only 7 %. With such a low chance and no measurable precipitation, rain is not a concern for the upcoming period.
+
+Public safety recommendations  
+Because the AQI is unhealthy, stay indoors and keep windows closed to limit exposure to polluted air. The humidity is high, so use a fan or a dehumidifier to reduce dampness inside homes. Although wind is calm, be aware that any outdoor activity may feel damp due to the moisture in the air.
+
+Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,"Unhealthy AQI, High Humidity"

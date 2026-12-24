@@ -1,23 +1,24 @@
 {
-  "run_id": "20261224-163334-39d8",
+  "run_id": "20261224-220329-a137",
   "run_trigger": "alert_check",
   "last_reported_alerts": [
-    "Hazardous AQI"
+    "Unhealthy AQI",
+    "High Humidity"
   ],
   "last_daily_date": "2026-12-24",
-  "updated_at": "2026-12-24 16:34:41",
+  "updated_at": "2026-12-24 22:04:38",
   "forecast": {
-    "temperature": 13.32,
-    "humidity": 80.23,
+    "temperature": 10.57,
+    "humidity": 85.51,
     "precipitation": 0.0,
     "uv_index": 0.0,
-    "aqi": 403.0,
+    "aqi": 170.0,
     "wind_speed": 0.0,
-    "rain_probability": 14.26,
-    "wind_direction": 7.64
+    "rain_probability": 6.96,
+    "wind_direction": 318.68
   },
-  "forecast_time": "2026-12-24T16:00:00+00:00",
-  "target_time": "2026-12-25T16:00:00+00:00",
+  "forecast_time": "2026-12-24T22:00:00+00:00",
+  "target_time": "2026-12-25T22:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -72,36 +73,48 @@
     "AQI",
     "wind_speed"
   ],
-  "features_age_hours": 0.6,
+  "features_age_hours": 0.1,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
   "forecast_status": "ok",
   "forecast_error": null,
   "alerts": [
-    "Hazardous AQI"
+    "Unhealthy AQI",
+    "High Humidity"
   ],
   "alert_details": [
     {
-      "alert": "Hazardous AQI",
+      "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 403.0,
-      "severity": "severe"
+      "value": 170.0,
+      "severity": "warning"
+    },
+    {
+      "alert": "High Humidity",
+      "metric": "humidity",
+      "value": 85.51,
+      "severity": "watch"
     }
   ],
   "warnings": {
-    "Hazardous AQI": {
-      "general_public": "Stay indoors and keep windows closed to reduce exposure to polluted air.",
-      "sensitive_groups": "If you have breathing or heart problems, stay inside, use air purifiers if available, and avoid strenuous activity.",
-      "outdoor_workers": "Limit outdoor work, wear protective masks, and take frequent breaks in clean air areas."
+    "Unhealthy AQI": {
+      "general_public": "Air quality is poor today, so stay indoors and keep windows closed.",
+      "sensitive_groups": "If you have asthma or heart conditions, keep medication ready and avoid going outside.",
+      "outdoor_workers": "Wear a protective mask and take regular breaks in clean air."
+    },
+    "High Humidity": {
+      "general_public": "Humidity is about 85.51%, which can feel damp; use a fan or dehumidifier if possible.",
+      "sensitive_groups": "People with respiratory issues should stay in well\u2011ventilated rooms and drink fluids.",
+      "outdoor_workers": "Take frequent rest breaks, stay hydrated and wear breathable clothing."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-24 16:33:55",
+  "alerts_checked_at": "2026-12-24 22:03:50",
   "alert_status": "ok",
-  "weather_report": "LAHORE WEATHER REPORT\nIssued: 24 Dec 2026, 02:05 PM PKT\nForecast for: 25 Dec 2026, 02:00 PM PKT (about 24 hours ahead)\n\nWeather overview  \nThe forecast for Lahore about a day from now shows a cool temperature of 17.0\u202f\u00b0C with humidity at 67\u202f%. A gentle breeze will be coming from the north\u2011west at 7.4\u202fkm/h, providing a mild, calm feel to the air. The UV index will be very low at 1, indicating minimal sun\u2011related risk.\n\nAir quality conditions  \nAir quality is expected to be hazardous, with an AQI of 430 on the US scale. This level of pollution is dangerous for health, especially for sensitive groups such as children, the elderly, and those with respiratory conditions. Residents should be aware that the air will be heavily laden with pollutants and take precautions accordingly.\n\nRain expectations  \nThe chance of rain is low, at 11\u202f%, and any precipitation would be negligible, with rainfall measured at 0.0\u202fmm per hour. Given the minimal probability, rain is not likely to influence outdoor plans, but the slight chance remains.\n\nPublic safety recommendations  \nBecause the AQI is hazardous, stay indoors, keep windows and doors closed, and avoid all outdoor activity. Even with the low rain probability and gentle north\u2011west wind, the primary concern is the poor air quality. Follow these precautions to protect health until conditions improve.\n\nNote: the forecast of temperature, precipitation, uv_index, AQI, wind_speed is based on the latest observed values (backup method).",
+  "weather_report": "LAHORE WEATHER REPORT\nIssued: 25 Dec 2026, 03:03 AM PKT\nForecast for: 26 Dec 2026, 03:00 AM PKT (about 24 hours ahead)\n\nWeather overview  \nThe forecast for Lahore about a day from now shows a cool temperature of 10.6\u202f\u00b0C with a very high relative humidity of 86\u202f%. The sky will remain clear, as the UV index is zero and wind is essentially calm, blowing from the north\u2011west at 319 degrees with a speed of 0.0\u202fkm/h.\n\nAir quality conditions  \nThe Air Quality Index is expected to be 170, placing it in the \u201cUnhealthy\u201d category. This level of pollution means the air is poor for breathing, especially for sensitive groups such as children, the elderly, and those with respiratory conditions.\n\nRain expectations  \nRainfall intensity is forecast at 0.0\u202fmm per hour and the probability of rain is only 7\u202f%. With such a low chance and no measurable precipitation, rain is not a concern for the upcoming period.\n\nPublic safety recommendations  \nBecause the AQI is unhealthy, stay indoors and keep windows closed to limit exposure to polluted air. The humidity is high, so use a fan or a dehumidifier to reduce dampness inside homes. Although wind is calm, be aware that any outdoor activity may feel damp due to the moisture in the air.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
   "report_source": "llm",
-  "report_generated_at": "2026-12-24 14:05:13",
+  "report_generated_at": "2026-12-25 03:03:51",
   "report_saved": {
     "local": true,
     "feature_store": "weather_report_log (store.flush)"
