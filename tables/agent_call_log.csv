@@ -862,3 +862,25 @@ The chance of rain is low, at 11 %, and any precipitation would be negligible,
 
 Public safety recommendations  
 Because the AQI is hazardous, stay indoors, keep windows and doors closed, and avoid all outdoor activity. Even with the low rain probability and gentle north‑west wind, the primary concern is the poor air quality. Follow these precautions to protect health until conditions improve.",1.019,success,
+call-20261224163354-9e9911,2026-12-24 16:33:55+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 13.32 °C
+- humidity: 80.23 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 403.0 AQI
+- wind_speed: 0.0 m/s
+- rain_probability: 14.26 %
+- wind_direction: 7.64 degrees
+
+Triggered alerts: Hazardous AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{""Hazardous AQI"": {""general_public"": ""Stay indoors and keep windows closed to reduce exposure to polluted air."", ""sensitive_groups"": ""If you have breathing or heart problems, stay inside, use air purifiers if available, and avoid strenuous activity."", ""outdoor_workers"": ""Limit outdoor work, wear protective masks, and take frequent breaks in clean air areas.""}}",0.839,success,

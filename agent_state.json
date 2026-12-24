@@ -1,29 +1,29 @@
 {
-  "run_id": "20261224-090447-1eaf",
-  "run_trigger": "daily",
+  "run_id": "20261224-163334-39d8",
+  "run_trigger": "alert_check",
   "last_reported_alerts": [
     "Hazardous AQI"
   ],
   "last_daily_date": "2026-12-24",
-  "updated_at": "2026-12-24 09:06:48",
+  "updated_at": "2026-12-24 16:34:41",
   "forecast": {
-    "temperature": 16.99,
-    "humidity": 67.16,
+    "temperature": 13.32,
+    "humidity": 80.23,
     "precipitation": 0.0,
-    "uv_index": 0.85,
-    "aqi": 430.0,
-    "wind_speed": 2.06,
-    "rain_probability": 10.85,
-    "wind_direction": 316.48
+    "uv_index": 0.0,
+    "aqi": 403.0,
+    "wind_speed": 0.0,
+    "rain_probability": 14.26,
+    "wind_direction": 7.64
   },
-  "forecast_time": "2026-12-24T09:00:00+00:00",
-  "target_time": "2026-12-25T09:00:00+00:00",
+  "forecast_time": "2026-12-24T16:00:00+00:00",
+  "target_time": "2026-12-25T16:00:00+00:00",
   "forecast_models": {
     "temperature": {
-      "model_name": "naive_baseline",
-      "model_version": 0,
-      "model_type": "naive_baseline",
-      "note": "fallback: SARIMAX needs 72 real hours in the last 336 hours, found 71"
+      "model_name": "temperature_model",
+      "model_version": 3,
+      "model_type": "sarimax",
+      "note": null
     },
     "humidity": {
       "model_name": "humidity_model",
@@ -32,16 +32,16 @@
       "note": null
     },
     "precipitation": {
-      "model_name": "naive_baseline",
-      "model_version": 0,
-      "model_type": "naive_baseline",
-      "note": "fallback: SARIMAX needs 72 real hours in the last 336 hours, found 70"
+      "model_name": "rain_model",
+      "model_version": 2,
+      "model_type": "sarimax",
+      "note": null
     },
     "uv_index": {
-      "model_name": "naive_baseline",
-      "model_version": 0,
-      "model_type": "naive_baseline",
-      "note": "fallback: SARIMAX needs 72 real hours in the last 336 hours, found 70"
+      "model_name": "uv_model",
+      "model_version": 2,
+      "model_type": "sarimax",
+      "note": null
     },
     "AQI": {
       "model_name": "naive_baseline",
@@ -69,13 +69,10 @@
     }
   },
   "fallback_metrics": [
-    "temperature",
-    "precipitation",
-    "uv_index",
     "AQI",
     "wind_speed"
   ],
-  "features_age_hours": 0.1,
+  "features_age_hours": 0.6,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
@@ -88,19 +85,19 @@
     {
       "alert": "Hazardous AQI",
       "metric": "aqi",
-      "value": 430.0,
+      "value": 403.0,
       "severity": "severe"
     }
   ],
   "warnings": {
     "Hazardous AQI": {
-      "general_public": "Air quality is forecast to be hazardous (AQI 430). Stay indoors, keep windows closed and avoid all outdoor activity.",
-      "sensitive_groups": "Air quality is forecast to be hazardous (AQI 430). Stay indoors in a room with clean air, keep medicines at hand and call a doctor if breathing becomes difficult.",
-      "outdoor_workers": "Air quality is forecast to be hazardous (AQI 430). Stop non-essential outdoor work. If work is unavoidable, wear a properly fitted N95 mask and take frequent breaks indoors."
+      "general_public": "Stay indoors and keep windows closed to reduce exposure to polluted air.",
+      "sensitive_groups": "If you have breathing or heart problems, stay inside, use air purifiers if available, and avoid strenuous activity.",
+      "outdoor_workers": "Limit outdoor work, wear protective masks, and take frequent breaks in clean air areas."
     }
   },
-  "warning_source": "template",
-  "alerts_checked_at": "2026-12-24 09:05:12",
+  "warning_source": "llm",
+  "alerts_checked_at": "2026-12-24 16:33:55",
   "alert_status": "ok",
   "weather_report": "LAHORE WEATHER REPORT\nIssued: 24 Dec 2026, 02:05 PM PKT\nForecast for: 25 Dec 2026, 02:00 PM PKT (about 24 hours ahead)\n\nWeather overview  \nThe forecast for Lahore about a day from now shows a cool temperature of 17.0\u202f\u00b0C with humidity at 67\u202f%. A gentle breeze will be coming from the north\u2011west at 7.4\u202fkm/h, providing a mild, calm feel to the air. The UV index will be very low at 1, indicating minimal sun\u2011related risk.\n\nAir quality conditions  \nAir quality is expected to be hazardous, with an AQI of 430 on the US scale. This level of pollution is dangerous for health, especially for sensitive groups such as children, the elderly, and those with respiratory conditions. Residents should be aware that the air will be heavily laden with pollutants and take precautions accordingly.\n\nRain expectations  \nThe chance of rain is low, at 11\u202f%, and any precipitation would be negligible, with rainfall measured at 0.0\u202fmm per hour. Given the minimal probability, rain is not likely to influence outdoor plans, but the slight chance remains.\n\nPublic safety recommendations  \nBecause the AQI is hazardous, stay indoors, keep windows and doors closed, and avoid all outdoor activity. Even with the low rain probability and gentle north\u2011west wind, the primary concern is the poor air quality. Follow these precautions to protect health until conditions improve.\n\nNote: the forecast of temperature, precipitation, uv_index, AQI, wind_speed is based on the latest observed values (backup method).",
   "report_source": "llm",
