@@ -169,3 +169,20 @@ Public safety recommendations
 Given the unhealthy AQI of 161, the primary safety advice is to stay indoors and keep windows closed whenever feasible. People with asthma, heart disease, or other breathing problems should take extra precautions and avoid strenuous outdoor activities. Even for the general public, limiting time spent outside and using air‑purifying measures can reduce exposure to pollutants.
 
 Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Unhealthy AQI
+2026-12-24 09:05:13+00:00,2026-12-24 09:00:00+00:00,2026-12-25 09:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 24 Dec 2026, 02:05 PM PKT
+Forecast for: 25 Dec 2026, 02:00 PM PKT (about 24 hours ahead)
+
+Weather overview  
+The forecast for Lahore about a day from now shows a cool temperature of 17.0 °C with humidity at 67 %. A gentle breeze will be coming from the north‑west at 7.4 km/h, providing a mild, calm feel to the air. The UV index will be very low at 1, indicating minimal sun‑related risk.
+
+Air quality conditions  
+Air quality is expected to be hazardous, with an AQI of 430 on the US scale. This level of pollution is dangerous for health, especially for sensitive groups such as children, the elderly, and those with respiratory conditions. Residents should be aware that the air will be heavily laden with pollutants and take precautions accordingly.
+
+Rain expectations  
+The chance of rain is low, at 11 %, and any precipitation would be negligible, with rainfall measured at 0.0 mm per hour. Given the minimal probability, rain is not likely to influence outdoor plans, but the slight chance remains.
+
+Public safety recommendations  
+Because the AQI is hazardous, stay indoors, keep windows and doors closed, and avoid all outdoor activity. Even with the low rain probability and gentle north‑west wind, the primary concern is the poor air quality. Follow these precautions to protect health until conditions improve.
+
+Note: the forecast of temperature, precipitation, uv_index, AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Hazardous AQI

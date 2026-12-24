@@ -753,3 +753,112 @@ The chance of rain will be very low, with a 3 % probability and no measurable 
 
 Public safety recommendations
 Given the unhealthy AQI of 161, the primary safety advice is to stay indoors and keep windows closed whenever feasible. People with asthma, heart disease, or other breathing problems should take extra precautions and avoid strenuous outdoor activities. Even for the general public, limiting time spent outside and using air‑purifying measures can reduce exposure to pollutants.",3.286,success,
+call-20261224090507-7073a2,2026-12-24 09:05:08+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 16.99 °C
+- humidity: 67.16 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.85 UV index
+- aqi: 430.0 AQI
+- wind_speed: 2.06 m/s
+- rain_probability: 10.85 %
+- wind_direction: 316.48 degrees
+
+Triggered alerts: Hazardous AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Hazardous AQI"": {
+    ""general_public"": ""Air quality is hazardous today; stay indoors as much as possible and keep windows closed."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, the elderly, children, and pregnant women should remain indoors, use air‑purifiers if available, and avoid any strenuous activity."",
+    ""outdoor_workers"": ""If you must work outside, wear a certified N95 mask, take frequent breaks in clean indoor areas, and limit exposure to the polluted air.""
+  }
+}",0.807,failed,ValueError: no valid warning in the LLM answer
+call-20261224090510-e6dff7,2026-12-24 09:05:10+00:00,alert_agent,groq,llama-3.3-70b-versatile,2,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 16.99 °C
+- humidity: 67.16 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.85 UV index
+- aqi: 430.0 AQI
+- wind_speed: 2.06 m/s
+- rain_probability: 10.85 %
+- wind_direction: 316.48 degrees
+
+Triggered alerts: Hazardous AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}",,0.045,failed,"NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+call-20261224090512-6bb3ba,2026-12-24 09:05:12+00:00,alert_agent,groq,llama-3.1-8b-instant,3,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 16.99 °C
+- humidity: 67.16 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.85 UV index
+- aqi: 430.0 AQI
+- wind_speed: 2.06 m/s
+- rain_probability: 10.85 %
+- wind_direction: 316.48 degrees
+
+Triggered alerts: Hazardous AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}",,0.049,failed,"NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+call-20261224090512-4a1dde,2026-12-24 09:05:13+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 17.0 °C
+Air Quality Index (US AQI): 430
+Humidity: 67 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 11 %
+UV Index: 1
+Wind speed: 7.4 km/h
+Wind direction: from the north-west (316 degrees)
+
+Safety warnings already issued:
+- Hazardous AQI: Air quality is forecast to be hazardous (AQI 430). Stay indoors, keep windows closed and avoid all outdoor activity.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview  
+The forecast for Lahore about a day from now shows a cool temperature of 17.0 °C with humidity at 67 %. A gentle breeze will be coming from the north‑west at 7.4 km/h, providing a mild, calm feel to the air. The UV index will be very low at 1, indicating minimal sun‑related risk.
+
+Air quality conditions  
+Air quality is expected to be hazardous, with an AQI of 430 on the US scale. This level of pollution is dangerous for health, especially for sensitive groups such as children, the elderly, and those with respiratory conditions. Residents should be aware that the air will be heavily laden with pollutants and take precautions accordingly.
+
+Rain expectations  
+The chance of rain is low, at 11 %, and any precipitation would be negligible, with rainfall measured at 0.0 mm per hour. Given the minimal probability, rain is not likely to influence outdoor plans, but the slight chance remains.
+
+Public safety recommendations  
+Because the AQI is hazardous, stay indoors, keep windows and doors closed, and avoid all outdoor activity. Even with the low rain probability and gentle north‑west wind, the primary concern is the poor air quality. Follow these precautions to protect health until conditions improve.",1.019,success,
