@@ -24,7 +24,7 @@ Every external service has a fallback, so a failing API does not stop the system
 |---|---|
 | GitHub repository | this repository |
 | Forecasting system | `BACKEND/` and `.github/workflows/` |
-| Dashboard (public URL) | **`https://weatheragent-btq6sauu9yhgfl9e8kslqj.streamlit.app/`** ← replace with your deployed URL |
+| Dashboard (public URL) | **`https://weatheragent-btq6sauu9yhgfl9e8kslqj.streamlit.app/`** 
 | Report | [Report](#-report) at the end of this README |
 
 ## 📑 Contents
