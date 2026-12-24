@@ -464,8 +464,7 @@ Last training runs:
 
 ## 7. Limitations and next steps
 
-* **LLM failure rate is high (about 95 %) in the live snapshot.** The error type is only logged as `error`, so the cause is not yet classified. Read the `error` column of `llm_failure_log` (likely a wrong key or model name) and fix it; the templates keep the system working meanwhile.
-* **The drift agent failed in 10 of 11 runs.** The `drift_status` and `drift_error` fields in the agent state show why.
+
 * Temperature and UV index currently do not beat the naive baseline (negative gain). More history should help.
 * Rain and wind need more than 90 days of history to beat the baseline clearly.
 * Alert precision and recall need a few more days of live forecasts to be meaningful.
