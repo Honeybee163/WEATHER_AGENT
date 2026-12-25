@@ -1,24 +1,24 @@
 {
-  "run_id": "20261225-174635-8cc5",
+  "run_id": "20261225-225556-1e2a",
   "run_trigger": "alert_check",
   "last_reported_alerts": [
     "Unhealthy AQI",
     "High Humidity"
   ],
   "last_daily_date": "2026-12-25",
-  "updated_at": "2026-12-25 17:47:55",
+  "updated_at": "2026-12-25 22:57:03",
   "forecast": {
-    "temperature": 13.4,
-    "humidity": 93.01,
-    "precipitation": 0.0,
+    "temperature": 10.55,
+    "humidity": 96.07,
+    "precipitation": 0.05,
     "uv_index": 0.0,
-    "aqi": 195.0,
-    "wind_speed": 0.0,
-    "rain_probability": 9.99,
-    "wind_direction": 337.63
+    "aqi": 288.0,
+    "wind_speed": 1.03,
+    "rain_probability": 11.78,
+    "wind_direction": 335.89
   },
-  "forecast_time": "2026-12-25T17:00:00+00:00",
-  "target_time": "2026-12-26T17:00:00+00:00",
+  "forecast_time": "2026-12-25T22:00:00+00:00",
+  "target_time": "2026-12-26T22:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -73,7 +73,7 @@
     "AQI",
     "wind_speed"
   ],
-  "features_age_hours": 0.8,
+  "features_age_hours": 0.9,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
@@ -87,30 +87,30 @@
     {
       "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 195.0,
+      "value": 288.0,
       "severity": "warning"
     },
     {
       "alert": "High Humidity",
       "metric": "humidity",
-      "value": 93.01,
+      "value": 96.07,
       "severity": "watch"
     }
   ],
   "warnings": {
     "Unhealthy AQI": {
-      "general_public": "Air quality is poor with an AQI of 195.0; limit outdoor activities and keep windows closed.",
-      "sensitive_groups": "People with asthma, heart conditions, children, elderly, and pregnant women should stay indoors and use air\u2011purifying masks if they must go out.",
-      "outdoor_workers": "If you work outside, take frequent breaks in clean indoor areas and wear a certified respirator."
+      "general_public": "Stay indoors and keep windows closed to reduce exposure to the poor air quality.",
+      "sensitive_groups": "Avoid outdoor activities and keep any prescribed inhalers or medication nearby.",
+      "outdoor_workers": "Limit time spent outside and wear a certified protective mask if work must continue."
     },
     "High Humidity": {
-      "general_public": "Humidity is high at 93.01\u202f%; stay hydrated and avoid staying in damp places for long periods.",
-      "sensitive_groups": "Those with respiratory or heart issues should keep indoor air dry with a dehumidifier if possible.",
-      "outdoor_workers": "Take regular rest breaks in shaded, ventilated spots and wear breathable clothing."
+      "general_public": "Use a dehumidifier if possible and drink plenty of fluids to stay comfortable.",
+      "sensitive_groups": "Take regular breaks in a cool, dry place to avoid feeling overly damp.",
+      "outdoor_workers": "Wear breathable clothing and rest frequently in shade to stay safe."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-25 17:46:56",
+  "alerts_checked_at": "2026-12-25 22:56:21",
   "alert_status": "ok",
   "weather_report": "LAHORE WEATHER REPORT\nIssued: 25 Dec 2026, 10:47 PM PKT\nForecast for: 26 Dec 2026, 10:00 PM PKT (about 24 hours ahead)\n\nWeather overview\nTemperatures in Lahore are expected to be around 13\u00b0C, which is cool. Humidity is forecast at 93%, which is very humid. Winds are expected to be light from the north-north-west, at about 0 km/h. The UV index is forecast at 0, which is low.\n\nAir quality conditions\nThe Air Quality Index is forecast at 195, which is rated Unhealthy. Everyone may begin to feel health effects, so outdoor exercise should be limited.\n\nRain expectations\nNo rain is expected at that time. The chance of rain is about 10%.\n\nPublic safety recommendations\n- Unhealthy AQI: Air quality is poor with an AQI of 195.0; limit outdoor activities and keep windows closed. Sensitive groups: People with asthma, heart conditions, children, elderly, and pregnant women should stay indoors and use air\u2011purifying masks if they must go out. Outdoor workers: If you work outside, take frequent breaks in clean indoor areas and wear a certified respirator.\n- High Humidity: Humidity is high at 93.01\u202f%; stay hydrated and avoid staying in damp places for long periods. Sensitive groups: Those with respiratory or heart issues should keep indoor air dry with a dehumidifier if possible. Outdoor workers: Take regular rest breaks in shaded, ventilated spots and wear breathable clothing.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
   "report_source": "template",

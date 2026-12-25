@@ -1131,3 +1131,36 @@ Rain expectations
 Public safety recommendations
 
 Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.",,0.063,failed,"NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+call-20261225225619-40df45,2026-12-25 22:56:21+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 10.55 °C
+- humidity: 96.07 %
+- precipitation: 0.05 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 288.0 AQI
+- wind_speed: 1.03 m/s
+- rain_probability: 11.78 %
+- wind_direction: 335.89 degrees
+
+Triggered alerts: Unhealthy AQI, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Stay indoors and keep windows closed to reduce exposure to the poor air quality."",
+    ""sensitive_groups"": ""Avoid outdoor activities and keep any prescribed inhalers or medication nearby."",
+    ""outdoor_workers"": ""Limit time spent outside and wear a certified protective mask if work must continue.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""Use a dehumidifier if possible and drink plenty of fluids to stay comfortable."",
+    ""sensitive_groups"": ""Take regular breaks in a cool, dry place to avoid feeling overly damp."",
+    ""outdoor_workers"": ""Wear breathable clothing and rest frequently in shade to stay safe.""
+  }
+}",1.498,success,
