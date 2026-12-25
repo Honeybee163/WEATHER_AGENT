@@ -1014,3 +1014,120 @@ The chance of rain is low, with a 4 % probability and no measurable rainfall e
 
 Public safety recommendations
 Public safety recommendations remain focused on the unhealthy air quality. Continue to stay indoors whenever possible, keep doors and windows shut, and use air‑purifying measures if available. Those with asthma or heart conditions should monitor symptoms closely. No additional rain‑related precautions are needed at this time. Maintain regular ventilation once indoor air quality improves.",2.138,success,
+call-20261225174655-aa80e1,2026-12-25 17:46:56+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 13.4 °C
+- humidity: 93.01 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 195.0 AQI
+- wind_speed: 0.0 m/s
+- rain_probability: 9.99 %
+- wind_direction: 337.63 degrees
+
+Triggered alerts: Unhealthy AQI, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Air quality is poor with an AQI of 195.0; limit outdoor activities and keep windows closed."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, children, elderly, and pregnant women should stay indoors and use air‑purifying masks if they must go out."",
+    ""outdoor_workers"": ""If you work outside, take frequent breaks in clean indoor areas and wear a certified respirator.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""Humidity is high at 93.01 %; stay hydrated and avoid staying in damp places for long periods."",
+    ""sensitive_groups"": ""Those with respiratory or heart issues should keep indoor air dry with a dehumidifier if possible."",
+    ""outdoor_workers"": ""Take regular rest breaks in shaded, ventilated spots and wear breathable clothing.""
+  }
+}",1.036,success,
+call-20261225174656-fc0250,2026-12-25 17:46:58+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 13.4 °C
+Air Quality Index (US AQI): 195
+Humidity: 93 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 10 %
+UV Index: 0
+Wind speed: 0.0 km/h
+Wind direction: from the north-north-west (338 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is poor with an AQI of 195.0; limit outdoor activities and keep windows closed.
+- High Humidity: Humidity is high at 93.01 %; stay hydrated and avoid staying in damp places for long periods.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.",,2.523,failed,ValueError: LLM returned an empty answer
+call-20261225174700-db3ce9,2026-12-25 17:47:00+00:00,weather_report_agent,groq,llama-3.3-70b-versatile,2,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 13.4 °C
+Air Quality Index (US AQI): 195
+Humidity: 93 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 10 %
+UV Index: 0
+Wind speed: 0.0 km/h
+Wind direction: from the north-north-west (338 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is poor with an AQI of 195.0; limit outdoor activities and keep windows closed.
+- High Humidity: Humidity is high at 93.01 %; stay hydrated and avoid staying in damp places for long periods.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.",,0.077,failed,"NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+call-20261225174702-09e37c,2026-12-25 17:47:02+00:00,weather_report_agent,groq,llama-3.1-8b-instant,3,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 13.4 °C
+Air Quality Index (US AQI): 195
+Humidity: 93 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 10 %
+UV Index: 0
+Wind speed: 0.0 km/h
+Wind direction: from the north-north-west (338 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is poor with an AQI of 195.0; limit outdoor activities and keep windows closed.
+- High Humidity: Humidity is high at 93.01 %; stay hydrated and avoid staying in damp places for long periods.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.",,0.063,failed,"NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"

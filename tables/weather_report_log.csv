@@ -220,3 +220,21 @@ Public safety recommendations
 Public safety recommendations remain focused on the unhealthy air quality. Continue to stay indoors whenever possible, keep doors and windows shut, and use air‑purifying measures if available. Those with asthma or heart conditions should monitor symptoms closely. No additional rain‑related precautions are needed at this time. Maintain regular ventilation once indoor air quality improves.
 
 Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Unhealthy AQI
+2026-12-25 17:47:02+00:00,2026-12-25 17:00:00+00:00,2026-12-26 17:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 25 Dec 2026, 10:47 PM PKT
+Forecast for: 26 Dec 2026, 10:00 PM PKT (about 24 hours ahead)
+
+Weather overview
+Temperatures in Lahore are expected to be around 13°C, which is cool. Humidity is forecast at 93%, which is very humid. Winds are expected to be light from the north-north-west, at about 0 km/h. The UV index is forecast at 0, which is low.
+
+Air quality conditions
+The Air Quality Index is forecast at 195, which is rated Unhealthy. Everyone may begin to feel health effects, so outdoor exercise should be limited.
+
+Rain expectations
+No rain is expected at that time. The chance of rain is about 10%.
+
+Public safety recommendations
+- Unhealthy AQI: Air quality is poor with an AQI of 195.0; limit outdoor activities and keep windows closed. Sensitive groups: People with asthma, heart conditions, children, elderly, and pregnant women should stay indoors and use air‑purifying masks if they must go out. Outdoor workers: If you work outside, take frequent breaks in clean indoor areas and wear a certified respirator.
+- High Humidity: Humidity is high at 93.01 %; stay hydrated and avoid staying in damp places for long periods. Sensitive groups: Those with respiratory or heart issues should keep indoor air dry with a dehumidifier if possible. Outdoor workers: Take regular rest breaks in shaded, ventilated spots and wear breathable clothing.
+
+Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",template,template,"Unhealthy AQI, High Humidity"
