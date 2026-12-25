@@ -1,40 +1,58 @@
 ### Agent performance
-_Generated 2026-12-24 09:07 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-25 01:10 UTC from the Hopsworks Feature Store_
 
 _Logs are counted since 2026-12-12 07:55 UTC (log_reset.txt); older entries are kept in Hopsworks but not counted._
 
 #### LLM calls and failures
 **Last 24 hours**
 
-_no LLM call in this window_
+| agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
+|:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
+| alert_agent          |       4 |        3 |            0.57 |            1.3  |               75 |
+| weather_report_agent |       2 |        0 |            0.96 |            1.01 |                0 |
 
 **Last 7 days**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |       4 |        0 |            1.63 |            1.97 |                0 |
-| weather_report_agent |       2 |        0 |            2.4  |            3.2  |                0 |
+| alert_agent          |       5 |        3 |            0.66 |            1.31 |               60 |
+| weather_report_agent |       3 |        0 |            1.74 |            3.06 |                0 |
 
 **All time**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |      11 |        0 |            1.97 |            3.54 |              0   |
-| weather_report_agent |      11 |        3 |            2.77 |            4.49 |             27.3 |
+| alert_agent          |      15 |        3 |            1.6  |            3.01 |             20   |
+| weather_report_agent |      13 |        3 |            2.49 |            4.43 |             23.1 |
+
+Failures by type and what happened next:
+
+| agent       | error_type   | fallback                           |   count |
+|:------------|:-------------|:-----------------------------------|--------:|
+| alert_agent | error        | retry with llama-3.1-8b-instant    |       1 |
+| alert_agent | error        | rule templates                     |       1 |
+| alert_agent | validation   | retry with llama-3.3-70b-versatile |       1 |
+
+Calls that ended in the template fallback: 1 (every one produced a valid alert or report).
 
 #### Agent runs
 **Last 24 hours**
 
-_no run in this window_
+| agent    | status   |   runs |
+|:---------|:---------|-------:|
+| alert    | ok       |      3 |
+| drift    | ok       |      1 |
+| forecast | ok       |      3 |
+| report   | ok       |      2 |
 
 **All time**
 
 | agent    | status   |   runs |
 |:---------|:---------|-------:|
-| alert    | ok       |     16 |
-| drift    | ok       |      7 |
-| forecast | ok       |     16 |
-| report   | ok       |     11 |
+| alert    | ok       |     19 |
+| drift    | ok       |      8 |
+| forecast | ok       |     19 |
+| report   | ok       |     13 |
 
 
 #### Alert quality
@@ -60,7 +78,7 @@ _Precision = share of issued alerts that really happened 24 hours later, recall 
 
 _39 drift rows in total, the newest 8 are shown._
 
-Checks made: 96, drifted: 39
+Checks made: 112, drifted: 39
 
 Retraining requests by status:
 
@@ -75,16 +93,16 @@ Retraining requests by status:
 | store.forecast_ledger | Hopsworks insert        | pending file (retried at the next run) |       1 |
 
 #### Models (latest training)
-| metric           | model         |    MAE |   RMSE |     R2 |   MAE_vs_naive_% | beats_naive   |
-|:-----------------|:--------------|-------:|-------:|-------:|-----------------:|:--------------|
-| temperature      | sarimax       |  0.661 |  0.86  |  0.957 |           -5.318 | False         |
-| humidity         | random_forest |  4.002 |  5.024 |  0.883 |            7.013 | True          |
-| precipitation    | sarimax       |  0.002 |  0.019 | -0.509 |            0     | True          |
-| uv_index         | sarimax       |  0.091 |  0.204 |  0.972 |           -9.95  | False         |
-| AQI              | lstm          | 24.431 | 30.926 |  0.248 |           18.719 | True          |
-| wind_speed       | lstm          |  0.453 |  0.588 |  0.002 |           31.451 | True          |
-| rain_probability | random_forest |  5.373 |  8.751 | -0.7   |            8.01  | True          |
-| wind_direction   | random_forest | 54.038 | 70.801 |  0.064 |            6.539 | True          |
+| metric           | model         |    MAE |   RMSE |      R2 |   MAE_vs_naive_% | beats_naive   |
+|:-----------------|:--------------|-------:|-------:|--------:|-----------------:|:--------------|
+| temperature      | sarimax       |  0.671 |  0.848 |   0.956 |          -15.68  | False         |
+| humidity         | sarimax       |  3.922 |  4.951 |   0.899 |            5.145 | True          |
+| precipitation    | sarimax       |  0     |  0.007 |   0     |          nan     | False         |
+| uv_index         | sarimax       |  0.067 |  0.154 |   0.98  |          -16.397 | False         |
+| AQI              | lstm          | 32.153 | 40.771 |   0.469 |            6.181 | True          |
+| wind_speed       | lstm          |  0.486 |  0.625 |  -0.388 |           17.192 | True          |
+| rain_probability | random_forest |  4.316 |  5.111 | nan     |          nan     | False         |
+| wind_direction   | random_forest | 66.035 | 82.317 |  -0.055 |          -10.222 | False         |
 
 Last training runs:
 
