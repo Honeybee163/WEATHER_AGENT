@@ -1,5 +1,5 @@
 ### Agent performance
-_Generated 2026-12-25 01:10 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-25 10:37 UTC from the Hopsworks Feature Store_
 
 _Logs are counted since 2026-12-12 07:55 UTC (log_reset.txt); older entries are kept in Hopsworks but not counted._
 
@@ -8,15 +8,15 @@ _Logs are counted since 2026-12-12 07:55 UTC (log_reset.txt); older entries are 
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |       4 |        3 |            0.57 |            1.3  |               75 |
-| weather_report_agent |       2 |        0 |            0.96 |            1.01 |                0 |
+| alert_agent          |       1 |        0 |            1.38 |            1.38 |                0 |
+| weather_report_agent |       1 |        0 |            0.91 |            0.91 |                0 |
 
 **Last 7 days**
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |       5 |        3 |            0.66 |            1.31 |               60 |
-| weather_report_agent |       3 |        0 |            1.74 |            3.06 |                0 |
+| alert_agent          |       4 |        3 |            0.57 |            1.3  |               75 |
+| weather_report_agent |       2 |        0 |            0.96 |            1.01 |                0 |
 
 **All time**
 
@@ -40,10 +40,9 @@ Calls that ended in the template fallback: 1 (every one produced a valid alert o
 
 | agent    | status   |   runs |
 |:---------|:---------|-------:|
-| alert    | ok       |      3 |
-| drift    | ok       |      1 |
-| forecast | ok       |      3 |
-| report   | ok       |      2 |
+| alert    | ok       |      2 |
+| forecast | ok       |      2 |
+| report   | ok       |      1 |
 
 **All time**
 
@@ -93,16 +92,16 @@ Retraining requests by status:
 | store.forecast_ledger | Hopsworks insert        | pending file (retried at the next run) |       1 |
 
 #### Models (latest training)
-| metric           | model         |    MAE |   RMSE |      R2 |   MAE_vs_naive_% | beats_naive   |
-|:-----------------|:--------------|-------:|-------:|--------:|-----------------:|:--------------|
-| temperature      | sarimax       |  0.671 |  0.848 |   0.956 |          -15.68  | False         |
-| humidity         | sarimax       |  3.922 |  4.951 |   0.899 |            5.145 | True          |
-| precipitation    | sarimax       |  0     |  0.007 |   0     |          nan     | False         |
-| uv_index         | sarimax       |  0.067 |  0.154 |   0.98  |          -16.397 | False         |
-| AQI              | lstm          | 32.153 | 40.771 |   0.469 |            6.181 | True          |
-| wind_speed       | lstm          |  0.486 |  0.625 |  -0.388 |           17.192 | True          |
-| rain_probability | random_forest |  4.316 |  5.111 | nan     |          nan     | False         |
-| wind_direction   | random_forest | 66.035 | 82.317 |  -0.055 |          -10.222 | False         |
+| metric           | model         |    MAE |   RMSE |     R2 |   MAE_vs_naive_% | beats_naive   |
+|:-----------------|:--------------|-------:|-------:|-------:|-----------------:|:--------------|
+| temperature      | sarimax       |  0.671 |  0.849 |  0.956 |          -15.784 | False         |
+| humidity         | sarimax       |  3.898 |  4.924 |  0.9   |            5.173 | True          |
+| precipitation    | sarimax       |  0     |  0.007 |  0     |          nan     | False         |
+| uv_index         | sarimax       |  0.067 |  0.154 |  0.98  |          -17.558 | False         |
+| AQI              | lstm          | 32.473 | 40.994 |  0.471 |            6.065 | True          |
+| wind_speed       | lstm          |  0.501 |  0.642 | -0.47  |           14.709 | True          |
+| rain_probability | random_forest |  4.296 |  6.564 | -1.09  |          -44.413 | False         |
+| wind_direction   | random_forest | 65.477 | 82.063 | -0.046 |           -8.775 | False         |
 
 Last training runs:
 

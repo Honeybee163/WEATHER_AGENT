@@ -1,9 +1,9 @@
 metric,model,rows,MAE,RMSE,R2,MAE_vs_naive_%,beats_naive,model_file
-temperature,sarimax,460,0.6710941685752936,0.8484903288734835,0.9564384165492127,-15.6798761690156,False,models/best_models/temperature_sarimax.pkl
-humidity,sarimax,460,3.922043701031301,4.951443713054125,0.8994752352640376,5.145105022376536,True,models/best_models/humidity_sarimax.pkl
-precipitation,sarimax,460,0.00039864693224406065,0.0067593876030884814,0.0,,False,models/best_models/precipitation_sarimax.pkl
-uv_index,sarimax,460,0.06692819696137742,0.15364122282162498,0.9800907608300287,-16.39686428065636,False,models/best_models/uv_index_sarimax.pkl
-AQI,lstm,460,32.15329620034302,40.77112979776487,0.46934663259813514,6.181311435726037,True,models/best_models/AQI_lstm.keras
-wind_speed,lstm,460,0.4863325982080413,0.6245853975191483,-0.388310561154662,17.192406286756366,True,models/best_models/wind_speed_lstm.keras
-rain_probability,random_forest,484,4.316020500479976,5.111447656062757,,,False,models/best_models/rain_probability_random_forest.joblib
-wind_direction,random_forest,484,66.03543695059315,82.31749928737516,-0.0545245074377047,-10.22226949024756,False,models/best_models/wind_direction_random_forest.joblib
+temperature,sarimax,460,0.6714229392845084,0.8490899837754232,0.9563883567033581,-15.784274440814935,False,models/best_models/temperature_sarimax.pkl
+humidity,sarimax,460,3.8981991940219185,4.923935590817102,0.9004151287944143,5.173367041243652,True,models/best_models/humidity_sarimax.pkl
+precipitation,sarimax,460,0.00039864702719973234,0.006759389213150467,0.0,,False,models/best_models/precipitation_sarimax.pkl
+uv_index,sarimax,460,0.06734002910185921,0.15416226519465928,0.979990978037016,-17.557546060171664,False,models/best_models/uv_index_sarimax.pkl
+AQI,lstm,460,32.47299190439894,40.994074268979446,0.4706564484742619,6.064795145116902,True,models/best_models/AQI_lstm.keras
+wind_speed,lstm,460,0.5009939569430029,0.6422248870825963,-0.47044665128854257,14.70865277802321,True,models/best_models/wind_speed_lstm.keras
+rain_probability,random_forest,484,4.295754656039538,6.564207453374701,-1.0898166663912283,-44.412563974243405,False,models/best_models/rain_probability_random_forest.joblib
+wind_direction,random_forest,484,65.4765424571095,82.06259866939398,-0.046284501797587,-8.775473842386898,False,models/best_models/wind_direction_random_forest.joblib
