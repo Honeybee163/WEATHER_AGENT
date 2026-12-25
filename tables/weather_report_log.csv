@@ -203,3 +203,20 @@ Public safety recommendations
 Because the AQI is unhealthy, stay indoors and keep windows closed to limit exposure to polluted air. The humidity is high, so use a fan or a dehumidifier to reduce dampness inside homes. Although wind is calm, be aware that any outdoor activity may feel damp due to the moisture in the air.
 
 Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,"Unhealthy AQI, High Humidity"
+2026-12-25 10:32:03+00:00,2026-12-25 10:00:00+00:00,2026-12-26 10:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 25 Dec 2026, 03:32 PM PKT
+Forecast for: 26 Dec 2026, 03:00 PM PKT (about 24 hours ahead)
+
+Weather overview
+Tomorrow’s weather in Lahore will be mild, with the temperature hovering around 17.6 °C. The humidity will sit at 68 %, making the air feel slightly damp. Winds will blow from the west‑north‑west at about 12.0 km/h, providing a gentle breeze. The UV index will be zero, indicating no significant sun‑related risk. Overall, the day will feel comfortable for outdoor activities.
+
+Air quality conditions
+The air quality index is forecast at 167, which falls into the unhealthy range. Residents should be aware that this level of pollution can affect breathing and exacerbate respiratory conditions. The advisory already issued recommends staying indoors as much as possible and keeping windows closed to limit exposure. Sensitive groups, such as children and the elderly, should take extra care.
+
+Rain expectations
+The chance of rain is low, with a 4 % probability and no measurable rainfall expected (0.0 mm per hour). Given the minimal chance, the sky is likely to remain clear, and any drizzle would be brief. The light breeze from the west‑north‑west will help disperse any lingering moisture.
+
+Public safety recommendations
+Public safety recommendations remain focused on the unhealthy air quality. Continue to stay indoors whenever possible, keep doors and windows shut, and use air‑purifying measures if available. Those with asthma or heart conditions should monitor symptoms closely. No additional rain‑related precautions are needed at this time. Maintain regular ventilation once indoor air quality improves.
+
+Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,Unhealthy AQI

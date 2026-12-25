@@ -54,3 +54,7 @@ run_key,run_id,trigger,agent,status,started_at,duration_seconds,message
 20261224-220329-a137-forecast,20261224-220329-a137,alert_check,forecast,ok,2026-12-24 17:03:29.542217+00:00,19.6,"forecast for 2026-12-25T22:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok); naive fallback for AQI, wind_speed"
 20261224-220329-a137-alert,20261224-220329-a137,alert_check,alert,ok,2026-12-24 17:03:49.152144+00:00,1.4,"2 alert(s): Unhealthy AQI, High Humidity (texts: llm)"
 20261224-220329-a137-report,20261224-220329-a137,alert_check,report,ok,2026-12-24 17:03:50.558066+00:00,0.92,report written by llm
+20261225-103140-46c2-forecast,20261225-103140-46c2,daily,forecast,ok,2026-12-25 05:31:40.771047+00:00,20.06,"forecast for 2026-12-26T10:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok); naive fallback for AQI, wind_speed"
+20261225-103140-46c2-alert,20261225-103140-46c2,daily,alert,ok,2026-12-25 05:32:00.832546+00:00,0.9,1 alert(s): Unhealthy AQI (texts: llm)
+20261225-103140-46c2-report,20261225-103140-46c2,daily,report,ok,2026-12-25 05:32:01.732985+00:00,2.15,report written by llm
+20261225-103140-46c2-drift,20261225-103140-46c2,daily,drift,ok,2026-12-25 05:32:03.882854+00:00,28.25,drift detected
