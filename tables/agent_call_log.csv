@@ -1345,3 +1345,41 @@ Rainfall is modest, with a probability of rain at 3 % and an intensity of 0.8�
 
 Public safety recommendations
 Public safety advice follows the three issued warnings. Because the AQI is unhealthy, stay indoors and keep windows shut. With the slight rain risk, carry a light raincoat or umbrella. And with humidity at 90 %, drink water regularly to stay hydrated. Following these simple steps can help protect health and comfort throughout the day.",2.261,success,
+call-20261226205502-998c57,2026-12-26 20:55:03+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 13.32 °C
+- humidity: 90.43 %
+- precipitation: 1.05 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 171.93 AQI
+- wind_speed: 0.86 m/s
+- rain_probability: 3.84 %
+- wind_direction: 12.13 degrees
+
+Triggered alerts: Unhealthy AQI, Rain Expected, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Stay indoors if possible and keep windows closed to reduce exposure to polluted air."",
+    ""sensitive_groups"": ""If you have breathing or heart conditions, limit outdoor activities and use any prescribed inhalers."",
+    ""outdoor_workers"": ""Take regular breaks in clean indoor areas and wear a protective mask while working outside.""
+  },
+  ""Rain Expected"": {
+    ""general_public"": ""Carry an umbrella or raincoat when you go out and watch for slippery roads."",
+    ""sensitive_groups"": ""Avoid walking in heavy rain if you have joint pain, and keep medication dry."",
+    ""outdoor_workers"": ""Secure tools and equipment, and use waterproof gear to stay dry while working.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""Drink enough water and avoid staying in damp places for long periods."",
+    ""sensitive_groups"": ""People with asthma should keep inhalers handy and stay in well‑ventilated rooms."",
+    ""outdoor_workers"": ""Take frequent rests in shaded or air‑conditioned areas and stay hydrated.""
+  }
+}",1.374,success,
