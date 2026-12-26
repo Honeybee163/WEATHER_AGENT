@@ -63,3 +63,11 @@ Data drift - PM2.5: PSI 1.06, mean 203.1 (training) -> 204.7 (live)
 Data drift - PM10: PSI 1.07, mean 88.9 (training) -> 96.1 (live)
 Retraining: request retrain-20261225103230-4da207 created, training workflow started on GitHub Actions
 
+DRIFT ALERT - AgentWeather (2026-12-26T03:01:42+00:00)
+Data drift - temperature: PSI 3.49, mean 19.8 (training) -> 14.4 (live)
+Data drift - humidity: PSI 1.74, mean 66.8 (training) -> 79.7 (live)
+Data drift - AQI: PSI 2.26, mean 203.6 (training) -> 211.1 (live)
+Data drift - PM2.5: PSI 2.25, mean 203.6 (training) -> 210.5 (live)
+Data drift - PM10: PSI 2.77, mean 89.1 (training) -> 101.4 (live)
+Retraining: request retrain-20261226030147-e7d72a created, training workflow started on GitHub Actions
+
