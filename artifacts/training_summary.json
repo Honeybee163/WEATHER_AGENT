@@ -1,13 +1,13 @@
 {
-  "run_id": "train-20261226005642-aa7776",
-  "trigger": "daily",
-  "request_id": null,
+  "run_id": "train-20261226030300-a0074a",
+  "trigger": "drift",
+  "request_id": "retrain-20261226030147-e7d72a",
   "status": "ok",
   "rows": 3256,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
-  "finished_at": "2026-12-26T00:59:21.410126+00:00",
-  "duration_seconds": 157.2,
+  "finished_at": "2026-12-26T03:04:49.701002+00:00",
+  "duration_seconds": 105.9,
   "decisions": [
     {
       "metric": "temperature",
@@ -26,11 +26,11 @@
       "model_name": "humidity_model",
       "model_type": "sarimax",
       "candidate_MAE": 3.8810912453,
-      "champion_version": 5,
-      "champion_MAE": 3.922043701,
-      "decision": "registered",
-      "new_version": 6.0,
-      "reason": "validation MAE improved 1.04%",
+      "champion_version": 6,
+      "champion_MAE": 3.8810912453,
+      "decision": "kept champion",
+      "new_version": null,
+      "reason": "improvement 0.00% is below 1.0%",
       "stored_in": "hopsworks"
     },
     {
