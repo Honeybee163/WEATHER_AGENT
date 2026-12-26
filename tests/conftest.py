@@ -11,6 +11,8 @@ os.environ["DISABLE_HOPSWORKS"] = "1"
 import tempfile
 os.environ["AGENT_LOG_PATH"] = os.path.join(tempfile.mkdtemp(), "agents.log")
 os.environ["LLM_DISABLED"] = ""
+# The tests never call the Open-Meteo API (gap filling has its own test)
+os.environ["GAP_FILL_DISABLED"] = "1"
 # Set (empty) before the code is imported, so that load_dotenv() does not
 # put the keys of a local .env file into the tests
 for name in ("GROQ_API_KEY", "HOPSWORKS_API_KEY", "GITHUB_TOKEN",

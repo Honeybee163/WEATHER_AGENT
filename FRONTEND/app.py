@@ -141,14 +141,53 @@ def compass(deg):
     return COMPASS[int((deg % 360) / 22.5 + 0.5) % 16]
 
 
+def state_time(data):
+    # Time of the last agent run in this data (UTC), or None
+    try:
+        return pd.Timestamp(data.get("state", {}).get("updated_at"))
+    except Exception:
+        return None
+
+
+def newer_mirror(live):
+    # The Hopsworks offline store can lag behind (its materialisation job
+    # runs on a schedule, and a quota can stop it), while the data-mirror
+    # branch is written by every hourly run. When the mirror has the newer
+    # agent run, the mirror is the better source.
+    if not da.mirror_enabled():
+        return None
+
+    try:
+        mirror = da.load_mirror()
+    except Exception:
+        return None
+
+    live_time, mirror_time = state_time(live), state_time(mirror)
+
+    if mirror_time is None:
+        return None
+
+    if live_time is None or mirror_time - live_time > pd.Timedelta(minutes=30):
+        mirror["mirror_reason"] = (
+            "The Hopsworks data is older than the mirror "
+            f"(last agent run in Hopsworks: {live_time}, in the mirror: {mirror_time}). "
+            "Showing the newer data of the GitHub mirror."
+        )
+        return mirror
+
+    return None
+
+
 @st.cache_data(ttl=600, show_spinner=False)
 def load():
-    # Fallback chain: Hopsworks -> GitHub mirror (real data) -> demo data
+    # Fallback chain: Hopsworks -> GitHub mirror (real data) -> demo data.
+    # The mirror also wins when it is newer than Hopsworks.
     errors = []
 
     if da.live_enabled():
         try:
-            return da.load_live()
+            live = da.load_live()
+            return newer_mirror(live) or live
         except Exception as error:
             errors.append(f"Hopsworks: {error}")
 
@@ -233,6 +272,8 @@ st.markdown(
 if data["mode"] == "demo":
     st.warning("DEMO DATA: Hopsworks and the data mirror are not available, so this is synthetic data."
                + (f" ({data['error']})" if data.get("error") else ""))
+elif data["mode"] == "mirror" and data.get("mirror_reason"):
+    st.info(data["mirror_reason"])
 elif data["mode"] == "mirror":
     st.info("Hopsworks Feature Store is not reachable"
             + (f" ({data['error'][:120]})" if data.get("error") else " (no keys set)")

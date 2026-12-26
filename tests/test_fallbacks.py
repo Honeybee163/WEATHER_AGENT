@@ -323,3 +323,73 @@ def test_engineered_schema_covers_the_feature_frame():
     assert len(data) == len(frame)
     assert data["target_temperature"].tail(24).isna().all()   # forecasting only
     assert "pm25" in data.columns and "aqi" in data.columns
+
+
+# ---------------------------------------------------------- gap filling
+def test_gap_filling_adds_only_missing_hours(monkeypatch):
+    from src.ingestion import main as ingestion
+
+    now = pd.Timestamp.now("UTC").floor("h")
+
+    # live runs only at 3 of the last 12 hours (GitHub runs are late or skipped)
+    full = prepare_features(build_feature_frame(
+        make_observations(days=2, end=now.tz_localize(None)), with_targets=False))
+    full["timestamp"] = pd.to_datetime(full["timestamp"], utc=True)
+    live = full.iloc[[-2, -7, -12]]
+    live_hours = list(live["timestamp"])
+    fallback.save_to_mirror(live)
+
+    def fake_recent():
+        frame = make_observations(days=3, end=now.tz_localize(None), irregular_tail_days=0)
+        frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True)
+        return frame[["timestamp", "temperature", "humidity", "precipitation",
+                      "rain_probability", "uv_index", "wind_speed",
+                      "wind_direction", "AQI", "PM2.5", "PM10", "O3", "NO2",
+                      "SO2", "CO"]]
+
+    monkeypatch.delenv("GAP_FILL_DISABLED", raising=False)
+    monkeypatch.setattr(ingestion, "fetch_recent_gap", fake_recent)
+
+    before = fallback.read_mirror()
+    added = ingestion.fill_gaps()
+    after = fallback.read_mirror()
+
+    assert added > 0 and len(after) == len(before) + added
+    hours = after["timestamp"].dt.floor("h")
+    window = hours[hours >= now - pd.Timedelta(hours=ingestion.GAP_FILL_HOURS)]
+    assert window.is_unique                          # no hour twice
+    assert fallback.unsynced_since() is not None     # Hopsworks gets them too
+    # live records are untouched
+    for h in live_hours:
+        assert (after["timestamp"] == h).sum() == 1
+
+    # a second call finds nothing missing
+    assert ingestion.fill_gaps() == 0
+
+
+def test_gap_filling_failure_never_stops_the_run(monkeypatch):
+    from src.ingestion import main as ingestion
+    monkeypatch.delenv("GAP_FILL_DISABLED", raising=False)
+    monkeypatch.setattr(ingestion, "fetch_recent_gap", lambda: None)
+    assert ingestion.fill_gaps() == 0
+    monkeypatch.setattr(ingestion, "fetch_recent_gap",
+                        lambda: (_ for _ in ()).throw(ConnectionError("down")))
+    assert ingestion.fill_gaps() == 0
+
+
+def test_lstm_window_bridges_short_gaps_only():
+    import numpy as np
+    from agents import forecast_agent as fa
+
+    index = pd.date_range("2026-12-20", periods=60, freq="1h")
+    hourly = pd.DataFrame({"temperature": np.arange(60, dtype=float),
+                           "hour_sin": 0.0, "hour_cos": 1.0}, index=index)
+    hourly.iloc[-20:-18, 0] = np.nan                  # 2 hour hole: bridged
+    window = hourly.iloc[-fa.LSTM_INPUT_HOURS:].interpolate(
+        limit=fa.LSTM_MAX_GAP_HOURS, limit_area="inside")
+    assert not window.isna().any().any()
+
+    hourly.iloc[-30:-20, 0] = np.nan                  # 10 hour hole: not bridged
+    window = hourly.iloc[-fa.LSTM_INPUT_HOURS:].interpolate(
+        limit=fa.LSTM_MAX_GAP_HOURS, limit_area="inside")
+    assert window.isna().any().any()

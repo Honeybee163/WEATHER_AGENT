@@ -214,15 +214,31 @@ def predict_random_forest(model_file, latest):
     return float(pipeline.predict(X)[0])
 
 
+# Longest hole in the LSTM input window that is bridged by interpolation
+LSTM_MAX_GAP_HOURS = 3
+
+
 def predict_lstm(model_file, scaler_file, hourly):
 
     from tensorflow import keras
 
-    window = hourly.iloc[-LSTM_INPUT_HOURS:]
+    window = hourly.iloc[-LSTM_INPUT_HOURS:].copy()
 
-    if len(window) < LSTM_INPUT_HOURS or window.isna().any().any():
+    if len(window) < LSTM_INPUT_HOURS:
         raise ValueError(
-            f"LSTM needs {LSTM_INPUT_HOURS} continuous hourly rows"
+            f"LSTM needs {LSTM_INPUT_HOURS} hourly rows, found {len(window)}"
+        )
+
+    # Short holes (up to 3 hours, between two real values) are bridged;
+    # anything longer means the data is not trustworthy for the LSTM
+    window = window.interpolate(
+        method="linear", limit=LSTM_MAX_GAP_HOURS, limit_area="inside"
+    )
+
+    if window.isna().any().any():
+        raise ValueError(
+            f"LSTM needs {LSTM_INPUT_HOURS} hourly rows without gaps "
+            f"longer than {LSTM_MAX_GAP_HOURS} hours"
         )
 
     scaler = joblib.load(scaler_file)

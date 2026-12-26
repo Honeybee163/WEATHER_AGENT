@@ -12,12 +12,15 @@ written to the fallback log, and the next successful run sends the newest
 mirror rows again.
 """
 
+import os
 import sys
 import traceback
 import numpy as np
 import pandas as pd
 
+from data_cleaning.cleaning import clean_dataframe
 from data_processing.merge_data import merge_datasets
+from data_sources.historical_data import TIMEZONE, fetch_recent_gap
 from feature_engineering.f_engineering import build_feature_frame
 from feature_store.hopsworks_feature_store import (
     connect_to_hopsworks,
@@ -32,6 +35,82 @@ from monitoring import store
 # Engineered features of this many newest hours are refreshed every hour
 # (their 24-hour targets appear one day after the observation)
 ENGINEERED_REFRESH_ROWS = 24 * 8
+
+
+# GitHub starts scheduled runs late and sometimes skips them, so the hourly
+# grid has holes (runs 4-8 hours apart). The LSTM needs 48 continuous hours
+# and the rolling features need neighbours. Hours that no run has recorded
+# are filled from the Open-Meteo recent-hours API (same variables, model
+# analysis instead of a station). Live records are never overwritten.
+GAP_FILL_HOURS = 72
+
+
+def fill_gaps():
+
+    # Number of hours added to the mirror. Never raises: the run goes on
+    # without the extra hours.
+    if os.getenv("GAP_FILL_DISABLED") == "1":
+        return 0
+
+    try:
+        recent = fetch_recent_gap()
+
+        if recent is None or recent.empty:
+            return 0
+
+        recent = recent.copy()
+
+        recent["timestamp"] = pd.to_datetime(
+            recent["timestamp"], utc=True
+        ).dt.tz_convert(TIMEZONE)
+
+        # The same imputation as for live data and the backfill
+        cleaned = clean_dataframe(recent)
+
+        local = pd.to_datetime(cleaned["timestamp"])
+
+        cleaned["hour"] = local.dt.hour
+        cleaned["month"] = local.dt.month
+
+        cleaned["temperature_rolling_3h"] = (
+            cleaned.set_index("timestamp")["temperature"]
+            .rolling("3h", min_periods=3).mean().to_numpy()
+        )
+
+        mirror = fallback.read_mirror()
+
+        have = (
+            set(mirror["timestamp"].dt.floor("h")) if not mirror.empty else set()
+        )
+
+        hours = pd.to_datetime(cleaned["timestamp"], utc=True)
+
+        newest = pd.Timestamp.now(tz="UTC").floor("h")
+
+        missing = cleaned[
+            (hours >= newest - pd.Timedelta(hours=GAP_FILL_HOURS))
+            & ~hours.isin(have)
+        ]
+
+        if missing.empty:
+            return 0
+
+        features = prepare_features(missing)
+
+        fallback.save_to_mirror(features)
+
+        # Hopsworks gets these older hours too (resync starts here)
+        fallback.mark_unsynced(features["timestamp"].min())
+
+        print(f"Gap filling: {len(features)} missing hours added from Open-Meteo")
+
+        return len(features)
+
+    except Exception as error:
+
+        print(f"WARNING: gap filling skipped - {type(error).__name__}: {error}")
+
+        return 0
 
 
 def fetch_record():
@@ -105,6 +184,8 @@ def run_ingestion():
     rows = fallback.save_to_mirror(features)
 
     print(f"Observation saved to the local mirror ({rows} rows)")
+
+    fill_gaps()
 
     # 2. Hopsworks Feature Store
     try:
