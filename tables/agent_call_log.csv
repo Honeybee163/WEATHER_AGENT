@@ -1235,3 +1235,36 @@ Rainfall is forecast at 0.0 mm per hour and the chance of rain stands at 12 
 
 Public safety recommendations
 Given the unhealthy AQI, keep windows closed and limit outdoor activities until conditions improve. The extreme humidity of 99 % calls for the use of dehumidifiers where possible and for staying cool indoors. Even with a low temperature, stay hydrated and avoid strenuous exertion. Following these steps will help protect health and comfort in the coming period.",1.793,success,
+call-20261226095907-ca7d49,2026-12-26 09:59:08+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 15.97 °C
+- humidity: 88.99 %
+- precipitation: 0.23 mm per hour
+- uv_index: 0.99 UV index
+- aqi: 172.08 AQI
+- wind_speed: 0.87 m/s
+- rain_probability: 11.84 %
+- wind_direction: 28.11 degrees
+
+Triggered alerts: Unhealthy AQI, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Air quality is unhealthy with AQI around 172.08; limit outdoor activities and keep windows closed."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, children, elderly, or pregnancy should stay indoors and use air‑cleaning devices if possible."",
+    ""outdoor_workers"": ""Outdoor workers should take regular breaks in shaded areas, wear protective masks, and stay hydrated.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""Humidity is high at about 88.99%; stay cool, use fans or air‑conditioning, and drink water."",
+    ""sensitive_groups"": ""Those sensitive to moisture should avoid strenuous indoor tasks and keep living spaces well‑ventilated."",
+    ""outdoor_workers"": ""Workers should wear breathable clothing, take frequent rest periods, and protect against heat stress.""
+  }
+}",1.799,success,

@@ -1,24 +1,24 @@
 {
-  "run_id": "20261226-030106-9714",
-  "run_trigger": "daily",
+  "run_id": "20261226-095847-2852",
+  "run_trigger": "alert_check",
   "last_reported_alerts": [
     "Unhealthy AQI",
     "High Humidity"
   ],
   "last_daily_date": "2026-12-26",
-  "updated_at": "2026-12-26 03:03:06",
+  "updated_at": "2026-12-26 09:59:42",
   "forecast": {
-    "temperature": 9.95,
-    "humidity": 99.45,
-    "precipitation": 0.0,
-    "uv_index": 0.14,
-    "aqi": 230.0,
-    "wind_speed": 1.54,
-    "rain_probability": 11.63,
-    "wind_direction": 304.2
+    "temperature": 15.97,
+    "humidity": 88.99,
+    "precipitation": 0.23,
+    "uv_index": 0.99,
+    "aqi": 172.08,
+    "wind_speed": 0.87,
+    "rain_probability": 11.84,
+    "wind_direction": 28.11
   },
-  "forecast_time": "2026-12-26T03:00:00+00:00",
-  "target_time": "2026-12-27T03:00:00+00:00",
+  "forecast_time": "2026-12-26T09:00:00+00:00",
+  "target_time": "2026-12-27T09:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -45,16 +45,16 @@
       "note": null
     },
     "AQI": {
-      "model_name": "naive_baseline",
-      "model_version": 0,
-      "model_type": "naive_baseline",
-      "note": "fallback: LSTM needs 48 continuous hourly rows"
+      "model_name": "aqi_model",
+      "model_version": 3,
+      "model_type": "lstm",
+      "note": null
     },
     "wind_speed": {
-      "model_name": "naive_baseline",
-      "model_version": 0,
-      "model_type": "naive_baseline",
-      "note": "fallback: LSTM needs 48 continuous hourly rows"
+      "model_name": "wind_model",
+      "model_version": 5,
+      "model_type": "lstm",
+      "note": null
     },
     "rain_probability": {
       "model_name": "rain_probability_model",
@@ -69,11 +69,8 @@
       "note": null
     }
   },
-  "fallback_metrics": [
-    "AQI",
-    "wind_speed"
-  ],
-  "features_age_hours": 0.0,
+  "fallback_metrics": [],
+  "features_age_hours": 1.0,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
@@ -87,30 +84,30 @@
     {
       "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 230.0,
+      "value": 172.08,
       "severity": "warning"
     },
     {
       "alert": "High Humidity",
       "metric": "humidity",
-      "value": 99.45,
+      "value": 88.99,
       "severity": "watch"
     }
   ],
   "warnings": {
     "Unhealthy AQI": {
-      "general_public": "Air quality is poor; keep windows closed and limit outdoor activities.",
-      "sensitive_groups": "Stay indoors, use air\u2011purifying masks, and avoid strenuous exercise.",
-      "outdoor_workers": "Take regular breaks in clean indoor areas and wear protective masks."
+      "general_public": "Air quality is unhealthy with AQI around 172.08; limit outdoor activities and keep windows closed.",
+      "sensitive_groups": "People with asthma, heart conditions, children, elderly, or pregnancy should stay indoors and use air\u2011cleaning devices if possible.",
+      "outdoor_workers": "Outdoor workers should take regular breaks in shaded areas, wear protective masks, and stay hydrated."
     },
     "High Humidity": {
-      "general_public": "Humidity is very high; use dehumidifiers if possible and stay cool.",
-      "sensitive_groups": "Stay in well\u2011ventilated rooms, drink water, and avoid heavy physical effort.",
-      "outdoor_workers": "Wear breathable clothing, take frequent shade breaks, and stay hydrated."
+      "general_public": "Humidity is high at about 88.99%; stay cool, use fans or air\u2011conditioning, and drink water.",
+      "sensitive_groups": "Those sensitive to moisture should avoid strenuous indoor tasks and keep living spaces well\u2011ventilated.",
+      "outdoor_workers": "Workers should wear breathable clothing, take frequent rest periods, and protect against heat stress."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-26 03:01:23",
+  "alerts_checked_at": "2026-12-26 09:59:08",
   "alert_status": "ok",
   "weather_report": "LAHORE WEATHER REPORT\nIssued: 26 Dec 2026, 08:01 AM PKT\nForecast for: 27 Dec 2026, 08:00 AM PKT (about 24 hours ahead)\n\nWeather overview\nThe forecast for Lahore about a day ahead shows a temperature of 9.9\u202f\u00b0C with a very high humidity of 99\u202f%. Winds will be light at 5.5\u202fkm/h and will come from the north\u2011west (304\u202fdegrees). The UV index will be zero, indicating no significant solar radiation risk, so sunburn is not a concern under these conditions.\n\nAir quality conditions\nAir quality is expected to be poor with an AQI of 230, placing conditions in the unhealthy range. This level of pollution can cause respiratory irritation and reduced visibility. Residents should be prepared for the impact of the poor air quality on breathing comfort.\n\nRain expectations\nRainfall is forecast at 0.0\u202fmm per hour and the chance of rain stands at 12\u202f%. With such a low probability, precipitation is unlikely, though the light breeze from the north\u2011west may carry any moisture that does develop. Overall, the sky is expected to remain mostly dry.\n\nPublic safety recommendations\nGiven the unhealthy AQI, keep windows closed and limit outdoor activities until conditions improve. The extreme humidity of 99\u202f% calls for the use of dehumidifiers where possible and for staying cool indoors. Even with a low temperature, stay hydrated and avoid strenuous exertion. Following these steps will help protect health and comfort in the coming period.\n\nNote: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",
   "report_source": "llm",
