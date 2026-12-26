@@ -1268,3 +1268,80 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""Workers should wear breathable clothing, take frequent rest periods, and protect against heat stress.""
   }
 }",1.799,success,
+call-20261226162648-a3ca81,2026-12-26 16:26:49+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 13.32 °C
+- humidity: 89.88 %
+- precipitation: 0.78 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 164.68 AQI
+- wind_speed: 0.94 m/s
+- rain_probability: 3.46 %
+- wind_direction: 347.2 degrees
+
+Triggered alerts: Unhealthy AQI, Rain Expected, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Consider staying indoors and keep windows closed."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, children, elderly, and pregnant women should limit outdoor activities and use a clean‑air mask."",
+    ""outdoor_workers"": ""If you must work outside, wear a protective mask and take frequent breaks in shaded areas.""
+  },
+  ""Rain Expected"": {
+    ""general_public"": ""Carry a light raincoat or umbrella when you go out."",
+    ""sensitive_groups"": ""Stay in dry places and avoid walking in heavy rain."",
+    ""outdoor_workers"": ""Secure tools and wear waterproof gear while working.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""Drink water regularly to stay hydrated."",
+    ""sensitive_groups"": ""Watch for signs of breathing difficulty and rest in cool areas."",
+    ""outdoor_workers"": ""Take regular breaks in shaded or air‑conditioned spots and stay hydrated.""
+  }
+}",1.258,success,
+call-20261226162649-9c493b,2026-12-26 16:26:52+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 13.3 °C
+Air Quality Index (US AQI): 165
+Humidity: 90 %
+Rainfall: 0.8 mm per hour
+Probability of rain: 3 %
+UV Index: 0
+Wind speed: 3.4 km/h
+Wind direction: from the north-north-west (347 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Consider staying indoors and keep windows closed.
+- Rain Expected: Carry a light raincoat or umbrella when you go out.
+- High Humidity: Drink water regularly to stay hydrated.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview
+The forecast for Lahore about a day from now shows a cool temperature of 13.3 °C with a very high humidity of 90 %. A gentle breeze from the north‑north‑west at 3.4 km/h will keep the air moving, while the UV index remains at zero, indicating no significant sun exposure risk. Such conditions are typical for the season, offering a crisp but damp feel.
+
+Air quality conditions
+Air quality is expected to be poor, with a US AQI of 165. This level falls into the Unhealthy category, meaning pollutants are high enough to affect sensitive groups and the general public. Residents should consider staying indoors and keep windows closed to limit exposure. Sensitive groups such as children, the elderly and people with respiratory problems should be especially cautious.
+
+Rain expectations
+Rainfall is modest, with a probability of rain at 3 % and an intensity of 0.8 mm per hour if it occurs. The chance is low, but a light raincoat or umbrella is advisable for anyone stepping outside, especially given the damp conditions. Any brief showers are not expected to disrupt traffic or outdoor activities significantly.
+
+Public safety recommendations
+Public safety advice follows the three issued warnings. Because the AQI is unhealthy, stay indoors and keep windows shut. With the slight rain risk, carry a light raincoat or umbrella. And with humidity at 90 %, drink water regularly to stay hydrated. Following these simple steps can help protect health and comfort throughout the day.",2.261,success,

@@ -255,3 +255,18 @@ Public safety recommendations
 Given the unhealthy AQI, keep windows closed and limit outdoor activities until conditions improve. The extreme humidity of 99 % calls for the use of dehumidifiers where possible and for staying cool indoors. Even with a low temperature, stay hydrated and avoid strenuous exertion. Following these steps will help protect health and comfort in the coming period.
 
 Note: the forecast of AQI, wind_speed is based on the latest observed values (backup method).",llm,openai/gpt-oss-120b,"Unhealthy AQI, High Humidity"
+2026-12-26 16:26:52+00:00,2026-12-26 16:00:00+00:00,2026-12-27 16:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 26 Dec 2026, 09:26 PM PKT
+Forecast for: 27 Dec 2026, 09:00 PM PKT (about 24 hours ahead)
+
+Weather overview
+The forecast for Lahore about a day from now shows a cool temperature of 13.3 °C with a very high humidity of 90 %. A gentle breeze from the north‑north‑west at 3.4 km/h will keep the air moving, while the UV index remains at zero, indicating no significant sun exposure risk. Such conditions are typical for the season, offering a crisp but damp feel.
+
+Air quality conditions
+Air quality is expected to be poor, with a US AQI of 165. This level falls into the Unhealthy category, meaning pollutants are high enough to affect sensitive groups and the general public. Residents should consider staying indoors and keep windows closed to limit exposure. Sensitive groups such as children, the elderly and people with respiratory problems should be especially cautious.
+
+Rain expectations
+Rainfall is modest, with a probability of rain at 3 % and an intensity of 0.8 mm per hour if it occurs. The chance is low, but a light raincoat or umbrella is advisable for anyone stepping outside, especially given the damp conditions. Any brief showers are not expected to disrupt traffic or outdoor activities significantly.
+
+Public safety recommendations
+Public safety advice follows the three issued warnings. Because the AQI is unhealthy, stay indoors and keep windows shut. With the slight rain risk, carry a light raincoat or umbrella. And with humidity at 90 %, drink water regularly to stay hydrated. Following these simple steps can help protect health and comfort throughout the day.",llm,openai/gpt-oss-120b,"Unhealthy AQI, Rain Expected, High Humidity"
