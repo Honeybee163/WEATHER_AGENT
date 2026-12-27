@@ -363,7 +363,7 @@ Rewritten by the training workflow (`python -m reports.build_report`) from the F
 
 <!-- AGENT_PERFORMANCE:START -->
 ### Agent performance
-_Generated 2026-12-27 00:26 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-27 07:22 UTC from the Hopsworks Feature Store_
 
 _Logs are counted since 2026-12-12 07:55 UTC (log_reset.txt); older entries are kept in Hopsworks but not counted._
 
@@ -454,14 +454,14 @@ Retraining requests by status:
 #### Models (latest training)
 | metric           | model         |    MAE |   RMSE |     R2 |   MAE_vs_naive_% | beats_naive   |
 |:-----------------|:--------------|-------:|-------:|-------:|-----------------:|:--------------|
-| temperature      | sarimax       |  0.711 |  0.924 |  0.943 |          -12.559 | False         |
-| humidity         | sarimax       |  4.162 |  5.48  |  0.884 |           -3.764 | False         |
-| precipitation    | sarimax       |  0.003 |  0.032 | -0.016 |            2.866 | True          |
-| uv_index         | sarimax       |  0.073 |  0.172 |  0.973 |          -19.923 | False         |
-| AQI              | lstm          | 35.331 | 44.251 |  0.453 |            8.441 | True          |
-| wind_speed       | sarimax       |  0.5   |  0.612 | -0.364 |           10.974 | True          |
-| rain_probability | random_forest |  5.772 | 13.922 |  0.025 |           10.764 | True          |
-| wind_direction   | random_forest | 63.533 | 79.977 |  0.015 |           -4.014 | False         |
+| temperature      | sarimax       |  0.708 |  0.918 |  0.944 |          -13.254 | False         |
+| humidity         | sarimax       |  4.273 |  5.679 |  0.877 |           -5.583 | False         |
+| precipitation    | sarimax       |  0.006 |  0.058 |  0.125 |           -6.792 | False         |
+| uv_index         | sarimax       |  0.075 |  0.175 |  0.972 |          -20.837 | False         |
+| AQI              | lstm          | 35.336 | 44.19  |  0.453 |            9.058 | True          |
+| wind_speed       | sarimax       |  0.501 |  0.612 | -0.364 |           11.025 | True          |
+| rain_probability | random_forest |  5.823 | 13.928 |  0.024 |           17.351 | True          |
+| wind_direction   | random_forest | 64.095 | 80.769 | -0.006 |           -4.851 | False         |
 
 Last training runs:
 
