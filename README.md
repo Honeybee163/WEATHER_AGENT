@@ -363,7 +363,7 @@ Rewritten by the training workflow (`python -m reports.build_report`) from the F
 
 <!-- AGENT_PERFORMANCE:START -->
 ### Agent performance
-_Generated 2026-12-26 03:05 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-27 00:26 UTC from the Hopsworks Feature Store_
 
 _Logs are counted since 2026-12-12 07:55 UTC (log_reset.txt); older entries are kept in Hopsworks but not counted._
 
@@ -414,28 +414,30 @@ _no run in this window_
 #### Alert quality
 | alert                         |   alerts_issued |   correct |   missed |   precision_% |   recall_% |
 |:------------------------------|----------------:|----------:|---------:|--------------:|-----------:|
-| High Humidity                 |               4 |         3 |        1 |            75 |         75 |
+| Hazardous AQI                 |               2 |         0 |        0 |             0 |        nan |
+| High Humidity                 |               4 |         3 |        2 |            75 |         60 |
 | Poor Air For Sensitive Groups |               1 |         1 |        1 |           100 |         50 |
-| Rain Likely                   |               0 |         0 |        1 |           nan |          0 |
-| Unhealthy AQI                 |              18 |        18 |        0 |           100 |        100 |
+| Rain Expected                 |               0 |         0 |        2 |           nan |          0 |
+| Rain Likely                   |               0 |         0 |        3 |           nan |          0 |
+| Unhealthy AQI                 |              18 |        18 |        2 |           100 |         90 |
 
 _Precision = share of issued alerts that really happened 24 hours later, recall = share of real hazards that were announced._
 
 #### Drift detection
 | event_time                | metric      | drift_type   |   score |   threshold | action_taken                                                           |
 |:--------------------------|:------------|:-------------|--------:|------------:|:-----------------------------------------------------------------------|
-| 2026-12-18 05:27:44+00:00 | temperature | data         |    6.49 |        0.25 | logged only; retraining: cooldown: the last training was 5 h ago (limi |
-| 2026-12-18 05:27:44+00:00 | humidity    | data         |    2.42 |        0.25 | logged only; retraining: cooldown: the last training was 5 h ago (limi |
-| 2026-12-18 05:27:44+00:00 | AQI         | data         |    2.6  |        0.25 | logged only; retraining: cooldown: the last training was 5 h ago (limi |
-| 2026-12-25 10:32:25+00:00 | PM2.5       | data         |    1.06 |        0.25 | team alert sent; retraining: request retrain-20261225103230-4da207 cre |
-| 2026-12-25 10:32:25+00:00 | temperature | data         |    3.59 |        0.25 | team alert sent; retraining: request retrain-20261225103230-4da207 cre |
 | 2026-12-25 10:32:25+00:00 | humidity    | data         |    1.7  |        0.25 | team alert sent; retraining: request retrain-20261225103230-4da207 cre |
 | 2026-12-25 10:32:25+00:00 | AQI         | data         |    1.07 |        0.25 | team alert sent; retraining: request retrain-20261225103230-4da207 cre |
-| 2026-12-25 10:32:25+00:00 | PM10        | data         |    1.07 |        0.25 | team alert sent; retraining: request retrain-20261225103230-4da207 cre |
+| 2026-12-25 10:32:25+00:00 | PM2.5       | data         |    1.06 |        0.25 | team alert sent; retraining: request retrain-20261225103230-4da207 cre |
+| 2026-12-26 03:01:42+00:00 | AQI         | data         |    2.26 |        0.25 | team alert sent; retraining: request retrain-20261226030147-e7d72a cre |
+| 2026-12-26 03:01:42+00:00 | PM2.5       | data         |    2.25 |        0.25 | team alert sent; retraining: request retrain-20261226030147-e7d72a cre |
+| 2026-12-26 03:01:42+00:00 | temperature | data         |    3.49 |        0.25 | team alert sent; retraining: request retrain-20261226030147-e7d72a cre |
+| 2026-12-26 03:01:42+00:00 | humidity    | data         |    1.74 |        0.25 | team alert sent; retraining: request retrain-20261226030147-e7d72a cre |
+| 2026-12-26 03:01:42+00:00 | PM10        | data         |    2.77 |        0.25 | team alert sent; retraining: request retrain-20261226030147-e7d72a cre |
 
-_44 drift rows in total, the newest 8 are shown._
+_49 drift rows in total, the newest 8 are shown._
 
-Checks made: 128, drifted: 44
+Checks made: 144, drifted: 49
 
 Retraining requests by status:
 
@@ -452,14 +454,14 @@ Retraining requests by status:
 #### Models (latest training)
 | metric           | model         |    MAE |   RMSE |     R2 |   MAE_vs_naive_% | beats_naive   |
 |:-----------------|:--------------|-------:|-------:|-------:|-----------------:|:--------------|
-| temperature      | sarimax       |  0.671 |  0.849 |  0.956 |          -16.061 | False         |
-| humidity         | sarimax       |  3.881 |  4.901 |  0.901 |            4.936 | True          |
-| precipitation    | sarimax       |  0     |  0.007 |  0     |          nan     | False         |
-| uv_index         | sarimax       |  0.068 |  0.155 |  0.98  |          -17.849 | False         |
-| AQI              | lstm          | 32.125 | 40.718 |  0.485 |            7.141 | True          |
-| wind_speed       | sarimax       |  0.509 |  0.621 | -0.377 |           12.699 | True          |
-| rain_probability | random_forest |  4.284 |  6.56  | -1.087 |          -44.324 | False         |
-| wind_direction   | random_forest | 65.086 | 81.962 | -0.037 |           -7.558 | False         |
+| temperature      | sarimax       |  0.711 |  0.924 |  0.943 |          -12.559 | False         |
+| humidity         | sarimax       |  4.162 |  5.48  |  0.884 |           -3.764 | False         |
+| precipitation    | sarimax       |  0.003 |  0.032 | -0.016 |            2.866 | True          |
+| uv_index         | sarimax       |  0.073 |  0.172 |  0.973 |          -19.923 | False         |
+| AQI              | lstm          | 35.331 | 44.251 |  0.453 |            8.441 | True          |
+| wind_speed       | sarimax       |  0.5   |  0.612 | -0.364 |           10.974 | True          |
+| rain_probability | random_forest |  5.772 | 13.922 |  0.025 |           10.764 | True          |
+| wind_direction   | random_forest | 63.533 | 79.977 |  0.015 |           -4.014 | False         |
 
 Last training runs:
 

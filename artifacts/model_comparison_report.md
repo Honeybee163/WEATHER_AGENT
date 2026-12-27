@@ -6,91 +6,91 @@ All models are compared on the same validation hours, 24 hours ahead. The test s
 
 | metric | model | rows | MAE | RMSE | R2 | MAE_vs_naive_% | beats_naive |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| temperature | sarimax | 460 | 0.671 | 0.849 | 0.956 | -16.061 | False |
-| humidity | sarimax | 460 | 3.881 | 4.901 | 0.901 | 4.936 | True |
-| precipitation | sarimax | 460 | 0.0 | 0.007 | 0.0 | nan | False |
-| uv_index | sarimax | 460 | 0.068 | 0.155 | 0.98 | -17.849 | False |
-| AQI | lstm | 460 | 32.125 | 40.718 | 0.485 | 7.141 | True |
-| wind_speed | sarimax | 460 | 0.509 | 0.621 | -0.377 | 12.699 | True |
-| rain_probability | random_forest | 484 | 4.284 | 6.56 | -1.087 | -44.324 | False |
-| wind_direction | random_forest | 484 | 65.086 | 81.962 | -0.037 | -7.558 | False |
+| temperature | sarimax | 469 | 0.711 | 0.924 | 0.943 | -12.559 | False |
+| humidity | sarimax | 469 | 4.162 | 5.48 | 0.884 | -3.764 | False |
+| precipitation | sarimax | 469 | 0.003 | 0.032 | -0.016 | 2.866 | True |
+| uv_index | sarimax | 469 | 0.073 | 0.172 | 0.973 | -19.923 | False |
+| AQI | lstm | 469 | 35.331 | 44.251 | 0.453 | 8.441 | True |
+| wind_speed | sarimax | 469 | 0.5 | 0.612 | -0.364 | 10.974 | True |
+| rain_probability | random_forest | 493 | 5.772 | 13.922 | 0.025 | 10.764 | True |
+| wind_direction | random_forest | 493 | 63.533 | 79.977 | 0.015 | -4.014 | False |
 
 ## temperature
 
 | model | rows | MAE | RMSE | R2 | MAE_vs_naive_% |
 | --- | --- | --- | --- | --- | --- |
-| naive_baseline | 460 | 0.578 | 0.782 | 0.963 | 0.0 |
-| random_forest | 460 | 2.131 | 2.767 | 0.537 | -268.463 |
-| sarimax | 460 | 0.671 | 0.849 | 0.956 | -16.061 |
-| lstm | 460 | 2.456 | 2.828 | 0.516 | -324.668 |
+| naive_baseline | 469 | 0.632 | 0.868 | 0.95 | 0.0 |
+| random_forest | 469 | 2.32 | 2.941 | 0.427 | -267.095 |
+| sarimax | 469 | 0.711 | 0.924 | 0.943 | -12.559 |
+| lstm | 469 | 2.829 | 3.301 | 0.278 | -347.752 |
 
 ## humidity
 
 | model | rows | MAE | RMSE | R2 | MAE_vs_naive_% |
 | --- | --- | --- | --- | --- | --- |
-| naive_baseline | 460 | 4.083 | 5.237 | 0.887 | 0.0 |
-| random_forest | 460 | 4.269 | 5.441 | 0.878 | -4.558 |
-| sarimax | 460 | 3.881 | 4.901 | 0.901 | 4.936 |
-| lstm | 460 | 7.369 | 9.146 | 0.657 | -80.486 |
+| naive_baseline | 469 | 4.011 | 5.363 | 0.889 | 0.0 |
+| random_forest | 469 | 4.93 | 6.526 | 0.836 | -22.925 |
+| sarimax | 469 | 4.162 | 5.48 | 0.884 | -3.764 |
+| lstm | 469 | 7.803 | 9.883 | 0.624 | -94.562 |
 
 ## precipitation
 
 | model | rows | MAE | RMSE | R2 | MAE_vs_naive_% |
 | --- | --- | --- | --- | --- | --- |
-| naive_baseline | 460 | 0.0 | 0.0 | 1.0 | nan |
-| random_forest | 460 | 0.043 | 0.089 | 0.0 | nan |
-| sarimax | 460 | 0.0 | 0.007 | 0.0 | nan |
-| lstm | 460 | 0.006 | 0.018 | 0.0 | nan |
+| naive_baseline | 469 | 0.003 | 0.033 | -0.03 | 0.0 |
+| random_forest | 469 | 0.043 | 0.089 | -6.738 | -1155.703 |
+| sarimax | 469 | 0.003 | 0.032 | -0.016 | 2.866 |
+| lstm | 469 | 0.006 | 0.033 | -0.054 | -63.717 |
 
 ## uv_index
 
 | model | rows | MAE | RMSE | R2 | MAE_vs_naive_% |
 | --- | --- | --- | --- | --- | --- |
-| naive_baseline | 460 | 0.057 | 0.138 | 0.984 | 0.0 |
-| random_forest | 460 | 0.104 | 0.249 | 0.948 | -80.896 |
-| sarimax | 460 | 0.068 | 0.155 | 0.98 | -17.849 |
-| lstm | 460 | 0.221 | 0.366 | 0.887 | -285.811 |
+| naive_baseline | 469 | 0.061 | 0.151 | 0.979 | 0.0 |
+| random_forest | 469 | 0.123 | 0.361 | 0.88 | -102.498 |
+| sarimax | 469 | 0.073 | 0.172 | 0.973 | -19.923 |
+| lstm | 469 | 0.196 | 0.371 | 0.874 | -223.399 |
 
 ## AQI
 
 | model | rows | MAE | RMSE | R2 | MAE_vs_naive_% |
 | --- | --- | --- | --- | --- | --- |
-| naive_baseline | 460 | 34.596 | 44.983 | 0.371 | 0.0 |
-| random_forest | 460 | 42.265 | 52.618 | 0.139 | -22.169 |
-| sarimax | 460 | 36.451 | 47.378 | 0.302 | -5.363 |
-| lstm | 460 | 32.125 | 40.718 | 0.485 | 7.141 |
+| naive_baseline | 469 | 38.588 | 49.152 | 0.326 | 0.0 |
+| random_forest | 469 | 46.551 | 57.015 | 0.093 | -20.634 |
+| sarimax | 469 | 40.79 | 52.133 | 0.241 | -5.705 |
+| lstm | 469 | 35.331 | 44.251 | 0.453 | 8.441 |
 
 ## wind_speed
 
 | model | rows | MAE | RMSE | R2 | MAE_vs_naive_% |
 | --- | --- | --- | --- | --- | --- |
-| naive_baseline | 460 | 0.583 | 0.725 | -0.877 | 0.0 |
-| random_forest | 460 | 0.617 | 0.74 | -0.955 | -5.797 |
-| sarimax | 460 | 0.509 | 0.621 | -0.377 | 12.699 |
-| lstm | 460 | 0.528 | 0.678 | -0.642 | 9.528 |
+| naive_baseline | 469 | 0.562 | 0.696 | -0.764 | 0.0 |
+| random_forest | 469 | 0.64 | 0.766 | -1.136 | -13.794 |
+| sarimax | 469 | 0.5 | 0.612 | -0.364 | 10.974 |
+| lstm | 469 | 0.51 | 0.628 | -0.437 | 9.295 |
 
 ## rain_probability
 
 | model | rows | MAE | RMSE | R2 | MAE_vs_naive_% |
 | --- | --- | --- | --- | --- | --- |
-| random_forest | 484 | 4.284 | 6.56 | -1.087 | -44.324 |
-| naive_baseline | 484 | 0.207 | 4.545 | -0.002 | 0.0 |
+| random_forest | 493 | 5.772 | 13.922 | 0.025 | 10.764 |
+| naive_baseline | 493 | 2.434 | 15.602 | -0.225 | 0.0 |
 
 ## wind_direction
 
 | model | rows | MAE | RMSE | R2 | MAE_vs_naive_% |
 | --- | --- | --- | --- | --- | --- |
-| random_forest | 484 | 65.086 | 81.962 | -0.037 | -7.558 |
-| naive_baseline | 484 | 60.512 | 78.185 | 0.056 | 0.0 |
+| random_forest | 493 | 63.533 | 79.977 | 0.015 | -4.014 |
+| naive_baseline | 493 | 61.081 | 78.994 | 0.039 | 0.0 |
 
 ## Top 3 SHAP features (Random Forest)
 
 - temperature: temperature, temperature_rolling_3h, wind_dir_cos
 - humidity: humidity, hour, hour_cos
-- precipitation: precipitation, humidity_rolling_3h, temperature_rolling_3h
-- uv_index: uv_index, hour_cos, humidity
+- precipitation: precipitation, humidity, humidity_rolling_3h
+- uv_index: uv_index, hour_cos, SO2
 - AQI: AQI, day_of_week, SO2
-- wind_speed: PM10, temperature_rolling_3h, wind_speed
+- wind_speed: PM10, temperature_rolling_3h, PM2.5
 
 ## Notes
 
