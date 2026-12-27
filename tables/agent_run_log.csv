@@ -76,3 +76,7 @@ run_key,run_id,trigger,agent,status,started_at,duration_seconds,message
 20261226-205439-d74a-alert,20261226-205439-d74a,alert_check,alert,ok,2026-12-26 15:55:02.379059+00:00,1.39,"3 alert(s): Unhealthy AQI, Rain Expected, High Humidity (texts: llm)"
 20261227-004859-987c-forecast,20261227-004859-987c,alert_check,forecast,ok,2026-12-26 19:48:59.934131+00:00,23.22,"forecast for 2026-12-28T00:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok)"
 20261227-004859-987c-alert,20261227-004859-987c,alert_check,alert,ok,2026-12-26 19:49:23.159728+00:00,1.1,"2 alert(s): Unhealthy AQI, High Humidity (texts: llm)"
+20261227-071604-0ccb-forecast,20261227-071604-0ccb,daily,forecast,ok,2026-12-27 02:16:04.185916+00:00,23.31,"forecast for 2026-12-28T07:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok)"
+20261227-071604-0ccb-alert,20261227-071604-0ccb,daily,alert,ok,2026-12-27 02:16:27.502111+00:00,1.02,1 alert(s): Unhealthy AQI (texts: llm)
+20261227-071604-0ccb-report,20261227-071604-0ccb,daily,report,ok,2026-12-27 02:16:28.525930+00:00,8.93,report written by template
+20261227-071604-0ccb-drift,20261227-071604-0ccb,daily,drift,ok,2026-12-27 02:16:37.457868+00:00,33.18,drift detected
