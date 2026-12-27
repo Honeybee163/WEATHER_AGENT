@@ -1383,3 +1383,36 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""Take frequent rests in shaded or air‑conditioned areas and stay hydrated.""
   }
 }",1.374,success,
+call-20261227004923-f695de,2026-12-27 00:49:24+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 11.58 °C
+- humidity: 87.5 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 185.87 AQI
+- wind_speed: 0.95 m/s
+- rain_probability: 5.25 %
+- wind_direction: 330.6 degrees
+
+Triggered alerts: Unhealthy AQI, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Limit time spent outdoors and keep windows closed to reduce exposure to polluted air."",
+    ""sensitive_groups"": ""Stay indoors as much as possible and use an air purifier or a clean mask if you need to go out."",
+    ""outdoor_workers"": ""Wear a proper protective mask and take regular breaks in a clean indoor area.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""Stay hydrated and avoid heavy physical activity to stay comfortable."",
+    ""sensitive_groups"": ""Keep cool, rest often, and watch for any breathing difficulties."",
+    ""outdoor_workers"": ""Wear breathable clothing, work in shaded spots when you can, and take frequent rest breaks.""
+  }
+}",1.09,success,
