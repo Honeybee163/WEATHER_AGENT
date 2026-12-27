@@ -85,3 +85,5 @@ run_key,run_id,trigger,agent,status,started_at,duration_seconds,message
 20261227-143844-1e63-report,20261227-143844-1e63,alert_check,report,ok,2026-12-27 09:39:06.519162+00:00,0.67,report written by llm
 20261227-194808-a3e9-forecast,20261227-194808-a3e9,alert_check,forecast,ok,2026-12-27 14:48:08.096088+00:00,17.92,"forecast for 2026-12-28T19:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok)"
 20261227-194808-a3e9-alert,20261227-194808-a3e9,alert_check,alert,ok,2026-12-27 14:48:26.017661+00:00,0.81,"2 alert(s): Unhealthy AQI, High Humidity (texts: llm)"
+20261227-235338-bb33-forecast,20261227-235338-bb33,alert_check,forecast,ok,2026-12-27 18:53:38.175864+00:00,24.72,"forecast for 2026-12-28T23:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok)"
+20261227-235338-bb33-alert,20261227-235338-bb33,alert_check,alert,ok,2026-12-27 18:54:02.904871+00:00,0.77,"2 alert(s): Unhealthy AQI, High Humidity (texts: llm)"

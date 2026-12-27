@@ -1632,3 +1632,36 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""Wear breathable clothing and take frequent short rests to stay cool and avoid heat stress.""
   }
 }",0.608,success,
+call-20261227235403-6b4dae,2026-12-27 23:54:03+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 9.09 °C
+- humidity: 96.12 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 210.51 AQI
+- wind_speed: 0.98 m/s
+- rain_probability: 10.12 %
+- wind_direction: 302.07 degrees
+
+Triggered alerts: Unhealthy AQI, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Stay indoors as much as possible and keep windows closed to reduce exposure to polluted air."",
+    ""sensitive_groups"": ""If you have breathing or heart conditions, use any prescribed inhalers and avoid strenuous activity outdoors."",
+    ""outdoor_workers"": ""Take frequent breaks in shaded or indoor areas and wear a protective mask while working outside.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""Keep your home well ventilated and use a dehumidifier if available to stay comfortable."",
+    ""sensitive_groups"": ""Drink plenty of fluids and avoid staying in damp environments for long periods."",
+    ""outdoor_workers"": ""Wear breathable clothing and take regular rest periods to prevent overheating and fatigue.""
+  }
+}",0.541,success,
