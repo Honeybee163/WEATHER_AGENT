@@ -1416,3 +1416,115 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""Wear breathable clothing, work in shaded spots when you can, and take frequent rest breaks.""
   }
 }",1.09,success,
+call-20261227071627-4b01dc,2026-12-27 07:16:28+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 16.14 °C
+- humidity: 71.32 %
+- precipitation: 0.05 mm per hour
+- uv_index: 1.71 UV index
+- aqi: 212.12 AQI
+- wind_speed: 0.96 m/s
+- rain_probability: 2.2 %
+- wind_direction: 238.29 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Air quality is unhealthy; keep windows closed and stay indoors if possible."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, children, elderly, or pregnancy should avoid outdoor activities and use a clean‑air mask."",
+    ""outdoor_workers"": ""If you must work outside, take frequent breaks in shaded areas and wear a protective mask.""
+  }
+}",1.009,success,
+call-20261227071628-0207c0,2026-12-27 07:16:31+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 16.1 °C
+Air Quality Index (US AQI): 212
+Humidity: 71 %
+Rainfall: 0.1 mm per hour
+Probability of rain: 2 %
+UV Index: 2
+Wind speed: 3.5 km/h
+Wind direction: from the west-south-west (238 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is unhealthy; keep windows closed and stay indoors if possible.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview
+The forecast for Lahore about a day ahead shows a cool temperature of 16.1 °C with a gentle breeze from the west‑south‑west at 3.5 km/h. Humidity will be relatively high at 71 %, giving the air a damp feel. The UV index will remain low at 2, indicating minimal sun‑related risk and little need for sunscreen.  
+
+Air quality conditions",2.584,failed,"ValueError: report is missing sections: ['Rain expectations', 'Public safety recommendations']"
+call-20261227071633-eb8960,2026-12-27 07:16:35+00:00,weather_report_agent,groq,openai/gpt-oss-20b,2,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 16.1 °C
+Air Quality Index (US AQI): 212
+Humidity: 71 %
+Rainfall: 0.1 mm per hour
+Probability of rain: 2 %
+UV Index: 2
+Wind speed: 3.5 km/h
+Wind direction: from the west-south-west (238 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is unhealthy; keep windows closed and stay indoors if possible.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.",,2.235,failed,ValueError: LLM returned an empty answer
+call-20261227071637-88db9f,2026-12-27 07:16:37+00:00,weather_report_agent,groq,qwen/qwen3.6-27b,3,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 16.1 °C
+Air Quality Index (US AQI): 212
+Humidity: 71 %
+Rainfall: 0.1 mm per hour
+Probability of rain: 2 %
+UV Index: 2
+Wind speed: 3.5 km/h
+Wind direction: from the west-south-west (238 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is unhealthy; keep windows closed and stay indoors if possible.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.",,0.084,failed,"NotFoundError: Error code: 404 - {'error': {'message': 'The model `qwen/qwen3.6-27b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
