@@ -40,7 +40,7 @@ FALLBACK_MODELS = [
     name.strip()
     for name in (
         os.getenv("GROQ_FALLBACK_MODELS")
-        or "openai/gpt-oss-20b,qwen/qwen3.6-27b"
+        or "openai/gpt-oss-20b,meta-llama/llama-4-scout-17b-16e-instruct,qwen/qwen3-32b"
     ).split(",")
     if name.strip()
 ]
@@ -126,6 +126,83 @@ def format_prompt(messages):
     )
 
 
+# Reasoning models (gpt-oss, qwen3) spend part of max_completion_tokens on
+# thinking. With a small budget the thinking uses it all and the answer is
+# empty (finish_reason "length") or cut off in the middle of a report.
+REASONING_MIN_TOKENS = int(os.getenv("LLM_REASONING_MIN_TOKENS") or "4000")
+
+REASONING_EFFORT = (os.getenv("GROQ_REASONING_EFFORT") or "low").strip()
+
+_AVAILABLE = None
+_SKIP_LOGGED = False
+
+
+def is_reasoning_model(model):
+
+    return "gpt-oss" in model or "qwen3" in model
+
+
+def request_settings(model, max_tokens):
+
+    # (max_completion_tokens, extra_body) for one model
+    if not is_reasoning_model(model):
+        return max_tokens, None
+
+    extra = {"reasoning_effort": REASONING_EFFORT} if "gpt-oss" in model else None
+
+    return max(max_tokens, REASONING_MIN_TOKENS), extra
+
+
+def available_models(client):
+
+    # Model ids that this key can use (Groq lists them). An empty set means
+    # "unknown": the chain is then used as it is.
+    global _AVAILABLE
+
+    if _AVAILABLE is None:
+
+        try:
+            _AVAILABLE = {item.id for item in client.models.list().data}
+
+        except Exception:
+            _AVAILABLE = set()
+
+    return _AVAILABLE
+
+
+def usable_chain():
+
+    # Models of the chain that exist for this key. A retired or not
+    # accessible model would only produce a 404 and waste an attempt.
+    try:
+        known = available_models(make_client())
+
+    except Exception:
+        return MODEL_CHAIN
+
+    chain = [model for model in MODEL_CHAIN if not known or model in known]
+
+    skipped = [model for model in MODEL_CHAIN if model not in chain]
+
+    if skipped and chain:
+
+        global _SKIP_LOGGED
+
+        if not _SKIP_LOGGED:
+
+            _SKIP_LOGGED = True
+
+            store.log_fallback(
+                "llm.models", "configured model chain",
+                "skipped: " + ", ".join(skipped),
+                "model not available for this API key"
+            )
+
+        return chain
+
+    return MODEL_CHAIN
+
+
 def call_llm(
     agent: str,
     messages: list,
@@ -143,10 +220,14 @@ def call_llm(
     # with an invented number). That counts as a failed call.
     last = LLMResult(ok=False)
 
+    chain = usable_chain()
+
+    max_attempts = min(max_attempts, len(chain)) if max_attempts else len(chain)
+
     for attempt in range(1, max_attempts + 1):
 
         # Attempt 1 = main model, then the backup models in order
-        model = MODEL_CHAIN[min(attempt, len(MODEL_CHAIN)) - 1]
+        model = chain[min(attempt, len(chain)) - 1]
 
         call_id = store.new_id("call-")
 
@@ -157,17 +238,28 @@ def call_llm(
         try:
             client = make_client()
 
+            budget, extra = request_settings(model, max_tokens)
+
+            options = {"extra_body": extra} if extra else {}
+
             response = client.chat.completions.create(
                 model=model,
                 temperature=temperature,
-                max_completion_tokens=max_tokens,
-                messages=messages
+                max_completion_tokens=budget,
+                messages=messages,
+                **options
             )
 
             text = response.choices[0].message.content
 
             if not text or not text.strip():
-                raise ValueError("LLM returned an empty answer")
+
+                reason = getattr(response.choices[0], "finish_reason", None)
+
+                raise ValueError(
+                    "LLM returned an empty answer"
+                    + (f" (finish_reason={reason})" if reason else "")
+                )
 
             value = validator(text) if validator else text
 
@@ -206,7 +298,7 @@ def call_llm(
 
         last_try = attempt == max_attempts or error_type in NO_RETRY
 
-        next_model = MODEL_CHAIN[min(attempt + 1, len(MODEL_CHAIN)) - 1]
+        next_model = chain[min(attempt + 1, len(chain)) - 1]
 
         store.append("llm_failure_log", {
             "failure_id": store.new_id("fail-"),

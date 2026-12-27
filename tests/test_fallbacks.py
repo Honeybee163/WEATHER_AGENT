@@ -393,3 +393,53 @@ def test_lstm_window_bridges_short_gaps_only():
     window = hourly.iloc[-fa.LSTM_INPUT_HOURS:].interpolate(
         limit=fa.LSTM_MAX_GAP_HOURS, limit_area="inside")
     assert window.isna().any().any()
+
+
+# ------------------------------------------------- LLM model handling
+class ListingClient:
+    # Groq-like client: lists its models and records every request
+    def __init__(self, available, answers):
+        self.available, self.answers, self.requests = available, list(answers), []
+        self.chat = self
+        self.completions = self
+        self.models = self
+
+    def list(self):
+        data = [type("M", (), {"id": name}) for name in self.available]
+        return type("L", (), {"data": data})
+
+    def create(self, **kwargs):
+        self.requests.append(kwargs)
+        item = self.answers.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        message = type("M", (), {"content": item})
+        choice = type("C", (), {"message": message, "finish_reason": "length"})
+        return type("R", (), {"choices": [choice]})
+
+
+def test_unavailable_models_are_skipped_and_reasoning_models_get_a_budget(monkeypatch):
+    monkeypatch.setattr(llm_client, "_AVAILABLE", None)
+    monkeypatch.setattr(llm_client, "_SKIP_LOGGED", False)
+    chain = ["openai/gpt-oss-120b", "retired/model", "llama-x"]
+    monkeypatch.setattr(llm_client, "MODEL_CHAIN", chain)
+
+    client = ListingClient({"openai/gpt-oss-120b", "llama-x"}, ["", "second model answers"])
+    monkeypatch.setattr(llm_client, "make_client", lambda: client)
+    monkeypatch.setattr(llm_client.time, "sleep", lambda s: None)
+
+    result = llm_client.call_llm("test_agent", [{"role": "user", "content": "hi"}],
+                                 max_tokens=500)
+
+    assert result.ok and result.text == "second model answers"
+    assert [r["model"] for r in client.requests] == ["openai/gpt-oss-120b", "llama-x"]
+
+    first = client.requests[0]
+    assert first["max_completion_tokens"] >= 4000                  # room for thinking
+    assert first["extra_body"] == {"reasoning_effort": "low"}
+    assert "extra_body" not in client.requests[1]                  # normal model
+    assert client.requests[1]["max_completion_tokens"] == 500
+
+    failure = store.read("llm_failure_log").iloc[0]
+    assert "empty answer" in failure["error"] and "finish_reason=length" in failure["error"]
+    assert (store.read("fallback_log")["component"] == "llm.models").sum() == 1
