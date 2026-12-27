@@ -1599,3 +1599,36 @@ There is an 8 % chance of rain, and rainfall intensity is forecast at 0.0 mm
 
 Public safety recommendations  
 Because of the unhealthy air quality, stay indoors as much as possible and keep windows closed to reduce exposure to polluted air. The high humidity calls for regular fluid intake and avoiding prolonged time in damp environments. Even though rain is unlikely, keep an eye on any updates in case conditions change.",0.66,success,
+call-20261227194826-ed00b1,2026-12-27 19:48:26+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 10.56 °C
+- humidity: 91.22 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 219.37 AQI
+- wind_speed: 1.0 m/s
+- rain_probability: 6.09 %
+- wind_direction: 305.28 degrees
+
+Triggered alerts: Unhealthy AQI, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Stay indoors as much as possible and keep windows closed to reduce exposure to polluted air."",
+    ""sensitive_groups"": ""If you have breathing or heart conditions, use any prescribed inhalers and avoid outdoor activities."",
+    ""outdoor_workers"": ""Take regular breaks in shaded or indoor areas and wear a mask that filters fine particles.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""Use a fan or dehumidifier to keep indoor air comfortable and prevent mold growth."",
+    ""sensitive_groups"": ""Drink enough water and avoid staying in damp places to reduce the risk of respiratory discomfort."",
+    ""outdoor_workers"": ""Wear breathable clothing and take frequent short rests to stay cool and avoid heat stress.""
+  }
+}",0.608,success,

@@ -1,24 +1,24 @@
 {
-  "run_id": "20261227-143844-1e63",
+  "run_id": "20261227-194808-a3e9",
   "run_trigger": "alert_check",
   "last_reported_alerts": [
     "Unhealthy AQI",
     "High Humidity"
   ],
   "last_daily_date": "2026-12-27",
-  "updated_at": "2026-12-27 14:40:07",
+  "updated_at": "2026-12-27 19:49:17",
   "forecast": {
-    "temperature": 13.57,
-    "humidity": 88.34,
+    "temperature": 10.56,
+    "humidity": 91.22,
     "precipitation": 0.0,
     "uv_index": 0.0,
-    "aqi": 218.91,
-    "wind_speed": 1.17,
-    "rain_probability": 8.25,
-    "wind_direction": 355.74
+    "aqi": 219.37,
+    "wind_speed": 1.0,
+    "rain_probability": 6.09,
+    "wind_direction": 305.28
   },
-  "forecast_time": "2026-12-27T14:00:00+00:00",
-  "target_time": "2026-12-28T14:00:00+00:00",
+  "forecast_time": "2026-12-27T19:00:00+00:00",
+  "target_time": "2026-12-28T19:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -70,7 +70,7 @@
     }
   },
   "fallback_metrics": [],
-  "features_age_hours": 0.6,
+  "features_age_hours": 0.8,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
@@ -84,30 +84,30 @@
     {
       "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 218.91,
+      "value": 219.37,
       "severity": "warning"
     },
     {
       "alert": "High Humidity",
       "metric": "humidity",
-      "value": 88.34,
+      "value": 91.22,
       "severity": "watch"
     }
   ],
   "warnings": {
     "Unhealthy AQI": {
       "general_public": "Stay indoors as much as possible and keep windows closed to reduce exposure to polluted air.",
-      "sensitive_groups": "Limit outdoor activities and use any prescribed inhalers or medication if needed.",
-      "outdoor_workers": "Take frequent breaks in shaded or indoor areas and wear protective masks while working."
+      "sensitive_groups": "If you have breathing or heart conditions, use any prescribed inhalers and avoid outdoor activities.",
+      "outdoor_workers": "Take regular breaks in shaded or indoor areas and wear a mask that filters fine particles."
     },
     "High Humidity": {
-      "general_public": "Stay hydrated and avoid staying in damp environments for long periods.",
-      "sensitive_groups": "Keep cool and rest often to prevent breathing discomfort.",
-      "outdoor_workers": "Wear breathable clothing and take regular rest breaks to stay comfortable."
+      "general_public": "Use a fan or dehumidifier to keep indoor air comfortable and prevent mold growth.",
+      "sensitive_groups": "Drink enough water and avoid staying in damp places to reduce the risk of respiratory discomfort.",
+      "outdoor_workers": "Wear breathable clothing and take frequent short rests to stay cool and avoid heat stress."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-27 14:39:06",
+  "alerts_checked_at": "2026-12-27 19:48:26",
   "alert_status": "ok",
   "weather_report": "LAHORE WEATHER REPORT\nIssued: 27 Dec 2026, 07:39 PM PKT\nForecast for: 28 Dec 2026, 07:00 PM PKT (about 24 hours ahead)\n\nWeather overview  \nThe forecast for Lahore about a day from now shows a cool temperature of 13.6\u202f\u00b0C with a gentle breeze from the north at 4.2\u202fkm/h. Humidity will be high at 88\u202f%, making the air feel damp. The UV index will be zero, indicating no sun\u2011related risk.\n\nAir quality conditions  \nThe air quality index is expected to reach 219 on the US AQI scale, placing it in the \u201cunhealthy\u201d category. This level of pollution suggests that outdoor activities should be limited and that indoor spaces should be kept sealed to minimize inhalation of harmful particles.\n\nRain expectations  \nThere is an 8\u202f% chance of rain, and rainfall intensity is forecast at 0.0\u202fmm per hour. With such a low probability and no measurable precipitation, rain is unlikely to affect conditions.\n\nPublic safety recommendations  \nBecause of the unhealthy air quality, stay indoors as much as possible and keep windows closed to reduce exposure to polluted air. The high humidity calls for regular fluid intake and avoiding prolonged time in damp environments. Even though rain is unlikely, keep an eye on any updates in case conditions change.",
   "report_source": "llm",
