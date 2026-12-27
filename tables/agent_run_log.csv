@@ -80,3 +80,6 @@ run_key,run_id,trigger,agent,status,started_at,duration_seconds,message
 20261227-071604-0ccb-alert,20261227-071604-0ccb,daily,alert,ok,2026-12-27 02:16:27.502111+00:00,1.02,1 alert(s): Unhealthy AQI (texts: llm)
 20261227-071604-0ccb-report,20261227-071604-0ccb,daily,report,ok,2026-12-27 02:16:28.525930+00:00,8.93,report written by template
 20261227-071604-0ccb-drift,20261227-071604-0ccb,daily,drift,ok,2026-12-27 02:16:37.457868+00:00,33.18,drift detected
+20261227-143844-1e63-forecast,20261227-143844-1e63,alert_check,forecast,ok,2026-12-27 09:38:44.744218+00:00,21.23,"forecast for 2026-12-28T14:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok)"
+20261227-143844-1e63-alert,20261227-143844-1e63,alert_check,alert,ok,2026-12-27 09:39:05.977610+00:00,0.54,"2 alert(s): Unhealthy AQI, High Humidity (texts: llm)"
+20261227-143844-1e63-report,20261227-143844-1e63,alert_check,report,ok,2026-12-27 09:39:06.519162+00:00,0.67,report written by llm
