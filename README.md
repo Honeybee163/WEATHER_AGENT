@@ -363,7 +363,7 @@ Rewritten by the training workflow (`python -m reports.build_report`) from the F
 
 <!-- AGENT_PERFORMANCE:START -->
 ### Agent performance
-_Generated 2026-12-28 00:41 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-28 06:38 UTC from the Hopsworks Feature Store_
 
 _Logs are counted since 2026-12-12 07:55 UTC (log_reset.txt); older entries are kept in Hopsworks but not counted._
 
@@ -458,7 +458,7 @@ Retraining requests by status:
 | temperature      | sarimax       |  0.695 |  0.902 |  0.945 |          -10.06  | False         |
 | humidity         | sarimax       |  4.237 |  5.659 |  0.876 |           -5.804 | False         |
 | precipitation    | sarimax       |  0.01  |  0.075 |  0.106 |            0.975 | True          |
-| uv_index         | sarimax       |  0.075 |  0.183 |  0.967 |          -20.417 | False         |
+| uv_index         | sarimax       |  0.075 |  0.183 |  0.967 |          -20.416 | False         |
 | AQI              | lstm          | 35.085 | 43.733 |  0.444 |           10.836 | True          |
 | wind_speed       | lstm          |  0.497 |  0.613 | -0.323 |           11.449 | True          |
 | rain_probability | random_forest |  5.937 | 13.99  |  0.007 |           22.03  | True          |

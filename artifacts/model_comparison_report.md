@@ -9,7 +9,7 @@ All models are compared on the same validation hours, 24 hours ahead. The test s
 | temperature | sarimax | 473 | 0.695 | 0.902 | 0.945 | -10.06 | False |
 | humidity | sarimax | 473 | 4.237 | 5.659 | 0.876 | -5.804 | False |
 | precipitation | sarimax | 473 | 0.01 | 0.075 | 0.106 | 0.975 | True |
-| uv_index | sarimax | 473 | 0.075 | 0.183 | 0.967 | -20.417 | False |
+| uv_index | sarimax | 473 | 0.075 | 0.183 | 0.967 | -20.416 | False |
 | AQI | lstm | 473 | 35.085 | 43.733 | 0.444 | 10.836 | True |
 | wind_speed | lstm | 473 | 0.497 | 0.613 | -0.323 | 11.449 | True |
 | rain_probability | random_forest | 497 | 5.937 | 13.99 | 0.007 | 22.03 | True |
@@ -48,7 +48,7 @@ All models are compared on the same validation hours, 24 hours ahead. The test s
 | --- | --- | --- | --- | --- | --- |
 | naive_baseline | 473 | 0.062 | 0.169 | 0.972 | 0.0 |
 | random_forest | 473 | 0.135 | 0.396 | 0.847 | -118.009 |
-| sarimax | 473 | 0.075 | 0.183 | 0.967 | -20.417 |
+| sarimax | 473 | 0.075 | 0.183 | 0.967 | -20.416 |
 | lstm | 473 | 0.18 | 0.359 | 0.874 | -190.496 |
 
 ## AQI
