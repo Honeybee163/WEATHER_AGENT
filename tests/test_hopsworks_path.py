@@ -217,3 +217,38 @@ def test_logs_go_to_the_feature_store_and_are_read_back(hopsworks):
     store.reset_buffer()          # also forgets the login: patched again below
     frame = store.read("alert_log")
     assert list(frame["alert_id"]) == ["x1"]
+
+
+def test_sync_mirror_sends_everything_to_hopsworks(hopsworks):
+    from src.ingestion import sync_mirror
+
+    obs = make_observations(days=6, end=pd.Timestamp.now("UTC").tz_localize(None))
+    fallback.save_to_mirror(prepare_features(build_feature_frame(obs, with_targets=False)))
+
+    store.append("alert_log", {
+        "alert_id": "a1", "alert_time": store.now_utc(), "alert": "Heat",
+        "metric": "temperature", "forecast_value": 41.0, "severity": "warning",
+        "source": "template"})
+    store.replace_buffered("agent_state", {
+        "state_key": "latest", "updated_at": store.now_utc(), "state_json": "{}"})
+    store.reset_buffer()          # forget the buffer: only the local copies remain
+
+    results = sync_mirror.run_sync()
+
+    assert not any(str(v).startswith("FAILED") for v in results.values()), results
+    groups = hopsworks.fs.groups
+    assert len(groups[("weather_features", 2)].frame) == len(fallback.read_mirror())
+    assert ("weather_engineered_features", 1) in groups
+    assert list(groups[("alert_log", 1)].frame["alert_id"]) == ["a1"]
+    assert len(groups[("agent_state", 1)].frame) == 1
+
+
+def test_sync_mirror_reports_the_exact_error(hopsworks):
+    from src.ingestion import sync_mirror
+    store.append("alert_log", {
+        "alert_id": "a2", "alert_time": store.now_utc(), "alert": "Heat",
+        "metric": "temperature", "forecast_value": 41.0, "severity": "warning",
+        "source": "template"})
+    hopsworks.fs.fail_inserts = True
+    results = sync_mirror.run_sync()
+    assert results["alert_log"].startswith("FAILED: ConnectionError: insert failed")

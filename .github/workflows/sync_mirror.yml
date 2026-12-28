@@ -1,0 +1,68 @@
+name: Sync mirror to Hopsworks (manual)
+
+# Use it when the dashboard says "The Hopsworks data is older than the mirror".
+# 1. It prints the newest Hopsworks errors that the hourly runs wrote to the
+#    mirror (fallback_log): this is the reason why Hopsworks is behind.
+# 2. It sends all observations, features and log tables of the mirror to
+#    Hopsworks and prints the exact error of every table that fails.
+
+on:
+  workflow_dispatch:
+    inputs:
+      wait:
+        description: "wait for every Hopsworks job to finish (true/false)"
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: BACKEND
+      MIRROR_DIR: ../mirror
+      CITY_NAME: ${{ secrets.CITY_NAME }}
+      HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+      HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+      HOPSWORKS_HOSTNAME_VERIFICATION: "False"
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Mirror - pull
+        run: bash scripts/mirror_sync.sh pull
+
+      - name: Why is Hopsworks behind? (newest errors of the hourly runs)
+        run: |
+          python - <<'PY'
+          import os, pandas as pd
+          path = os.path.join("mirror", "tables", "fallback_log.csv")
+          if not os.path.exists(path):
+              print("No fallback_log in the mirror: the hourly runs wrote no Hopsworks error.")
+          else:
+              frame = pd.read_csv(path)
+              frame = frame[frame["component"].astype(str).str.startswith(("store.", "ingestion", "backfill", "training"))]
+              print(f"{len(frame)} Hopsworks problems logged. Newest 8:")
+              for _, row in frame.tail(8).iterrows():
+                  print(f"- {row['event_time']} | {row['component']} | {str(row['reason'])[:400]}")
+          pending = os.path.join("mirror", "tables", "_pending")
+          if os.path.isdir(pending):
+              print("Rows waiting to be sent:", sorted(os.listdir(pending)))
+          PY
+
+      - name: Send the mirror to Hopsworks
+        working-directory: BACKEND
+        run: |
+          WAIT=""
+          if [ "${{ github.event.inputs.wait }}" = "true" ]; then WAIT="--wait"; fi
+          python -m src.ingestion.sync_mirror $WAIT
