@@ -1665,3 +1665,68 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""Wear breathable clothing and take regular rest periods to prevent overheating and fatigue.""
   }
 }",0.541,success,
+call-20261228063229-e6c941,2026-12-28 06:32:30+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 12.34 °C
+- humidity: 84.4 %
+- precipitation: 0.0 mm per hour
+- uv_index: 1.8 UV index
+- aqi: 207.83 AQI
+- wind_speed: 1.07 m/s
+- rain_probability: 7.74 %
+- wind_direction: 319.76 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Air quality is poor today with an AQI of 207.83; consider limiting outdoor activities."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, the elderly, children, and pregnant women should stay indoors and keep windows closed."",
+    ""outdoor_workers"": ""If you work outside, wear a certified mask and take frequent breaks in shaded or indoor areas.""
+  }
+}",0.409,success,
+call-20261228063230-9d1a32,2026-12-28 06:32:30+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 12.3 °C
+Air Quality Index (US AQI): 208
+Humidity: 84 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 8 %
+UV Index: 2
+Wind speed: 3.9 km/h
+Wind direction: from the north-west (320 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is poor today with an AQI of 207.83; consider limiting outdoor activities.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview  
+The forecast for Lahore about a day from now shows a cool temperature of 12.3 °C with a gentle breeze from the north‑west at 3.9 km/h. Humidity will be high at 84 %, and the UV index will remain low at 2, indicating minimal sun‑related risk.
+
+Air quality conditions  
+The air quality index is expected to be 208, placing it in the “unhealthy” category. Residents should be aware that the air quality is poor and that exposure to outdoor pollutants may be uncomfortable or harmful, especially for sensitive groups.
+
+Rain expectations  
+The chance of rain is low, with only an 8 % probability and no measurable rainfall anticipated (0.0 mm per hour). The light north‑west wind should keep conditions dry, so precipitation is not a concern for most of the day.
+
+Public safety recommendations  
+Given the unhealthy AQI, limit outdoor activities wherever possible and keep windows closed if you have respiratory sensitivities. Stay hydrated despite the cool temperature, and consider wearing a light mask if you need to be outside for any length of time.",0.617,success,
