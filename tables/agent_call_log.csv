@@ -1758,3 +1758,74 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""Take frequent breaks in shaded or indoor areas and wear protective masks while working.""
   }
 }",0.509,success,
+call-20261229015544-553099,2026-12-29 01:55:45+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 6.77 °C
+- humidity: 92.66 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 190.82 AQI
+- wind_speed: 1.05 m/s
+- rain_probability: 2.67 %
+- wind_direction: 347.22 degrees
+
+Triggered alerts: Unhealthy AQI, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Air quality is poor with an AQI of 190.82; limit outdoor activities and keep windows closed."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air purifiers if possible."",
+    ""outdoor_workers"": ""If you must work outside, wear a certified mask and take frequent breaks in shaded, well‑ventilated areas.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""Humidity is high at 92.66%; stay hydrated and avoid staying in damp environments for long periods."",
+    ""sensitive_groups"": ""Those with respiratory issues should keep indoor air dry with dehumidifiers and avoid strenuous indoor exercise."",
+    ""outdoor_workers"": ""Take regular water breaks and wear breathable clothing to prevent overheating while working outdoors.""
+  }
+}",0.605,success,
+call-20261229015545-fab9c5,2026-12-29 01:55:45+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 6.8 °C
+Air Quality Index (US AQI): 191
+Humidity: 93 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 3 %
+UV Index: 0
+Wind speed: 3.8 km/h
+Wind direction: from the north-north-west (347 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is poor with an AQI of 190.82; limit outdoor activities and keep windows closed.
+- High Humidity: Humidity is high at 92.66%; stay hydrated and avoid staying in damp environments for long periods.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview  
+The forecast for Lahore about 24 hours from now shows a cool temperature of 6.8 °C with a gentle breeze from the north‑north‑west at 3.8 km/h. Humidity will be high at 93 %, and the UV index will be zero, indicating no sun‑related risk.
+
+Air quality conditions  
+Air quality is expected to be unhealthy, with a US AQI of 191. This level of pollution is hazardous for sensitive groups and the general public. Residents should limit outdoor activities and keep windows closed to reduce exposure to the poor air.
+
+Rain expectations  
+The chance of rain is very low, at only 3 %, and rainfall intensity is forecast at 0.0 mm per hour. With such a minimal probability, precipitation is not a concern for the coming period.
+
+Public safety recommendations  
+Given the unhealthy AQI and high humidity, it is advisable to stay indoors as much as possible, keep windows shut, and use air filtration if available. Stay hydrated despite the cool temperature, and avoid prolonged exposure to damp environments. Those with respiratory conditions should take extra precautions and consider using masks when venturing outside.",0.616,success,

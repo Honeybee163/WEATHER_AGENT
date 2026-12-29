@@ -315,3 +315,18 @@ The chance of rain is low, with only an 8 % probability and no measurable rain
 
 Public safety recommendations  
 Given the unhealthy AQI, limit outdoor activities wherever possible and keep windows closed if you have respiratory sensitivities. Stay hydrated despite the cool temperature, and consider wearing a light mask if you need to be outside for any length of time.",llm,openai/gpt-oss-120b,Unhealthy AQI
+2026-12-29 01:55:45+00:00,2026-12-29 01:00:00+00:00,2026-12-30 01:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 29 Dec 2026, 06:55 AM PKT
+Forecast for: 30 Dec 2026, 06:00 AM PKT (about 24 hours ahead)
+
+Weather overview  
+The forecast for Lahore about 24 hours from now shows a cool temperature of 6.8 °C with a gentle breeze from the north‑north‑west at 3.8 km/h. Humidity will be high at 93 %, and the UV index will be zero, indicating no sun‑related risk.
+
+Air quality conditions  
+Air quality is expected to be unhealthy, with a US AQI of 191. This level of pollution is hazardous for sensitive groups and the general public. Residents should limit outdoor activities and keep windows closed to reduce exposure to the poor air.
+
+Rain expectations  
+The chance of rain is very low, at only 3 %, and rainfall intensity is forecast at 0.0 mm per hour. With such a minimal probability, precipitation is not a concern for the coming period.
+
+Public safety recommendations  
+Given the unhealthy AQI and high humidity, it is advisable to stay indoors as much as possible, keep windows shut, and use air filtration if available. Stay hydrated despite the cool temperature, and avoid prolonged exposure to damp environments. Those with respiratory conditions should take extra precautions and consider using masks when venturing outside.",llm,openai/gpt-oss-120b,"Unhealthy AQI, High Humidity"

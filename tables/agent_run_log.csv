@@ -93,3 +93,6 @@ run_key,run_id,trigger,agent,status,started_at,duration_seconds,message
 20261228-063209-9db4-drift,20261228-063209-9db4,daily,drift,ok,2026-12-28 01:32:30.749176+00:00,28.63,drift detected
 20261228-174958-73f5-forecast,20261228-174958-73f5,alert_check,forecast,ok,2026-12-28 12:49:58.360328+00:00,22.36,"forecast for 2026-12-29T17:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok)"
 20261228-174958-73f5-alert,20261228-174958-73f5,alert_check,alert,ok,2026-12-28 12:50:20.720746+00:00,0.69,1 alert(s): Unhealthy AQI (texts: llm)
+20261229-015523-a582-forecast,20261229-015523-a582,alert_check,forecast,ok,2026-12-28 20:55:23.492778+00:00,20.86,"forecast for 2026-12-30T01:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok)"
+20261229-015523-a582-alert,20261229-015523-a582,alert_check,alert,ok,2026-12-28 20:55:44.355628+00:00,0.71,"2 alert(s): Unhealthy AQI, High Humidity (texts: llm)"
+20261229-015523-a582-report,20261229-015523-a582,alert_check,report,ok,2026-12-28 20:55:45.069713+00:00,0.63,report written by llm

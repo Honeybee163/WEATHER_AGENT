@@ -1,23 +1,24 @@
 {
-  "run_id": "20261228-174958-73f5",
+  "run_id": "20261229-015523-a582",
   "run_trigger": "alert_check",
   "last_reported_alerts": [
-    "Unhealthy AQI"
+    "Unhealthy AQI",
+    "High Humidity"
   ],
   "last_daily_date": "2026-12-28",
-  "updated_at": "2026-12-28 17:51:01",
+  "updated_at": "2026-12-29 01:56:53",
   "forecast": {
-    "temperature": 9.88,
-    "humidity": 84.37,
+    "temperature": 6.77,
+    "humidity": 92.66,
     "precipitation": 0.0,
     "uv_index": 0.0,
-    "aqi": 193.57,
-    "wind_speed": 1.24,
-    "rain_probability": 8.17,
-    "wind_direction": 333.51
+    "aqi": 190.82,
+    "wind_speed": 1.05,
+    "rain_probability": 2.67,
+    "wind_direction": 347.22
   },
-  "forecast_time": "2026-12-28T17:00:00+00:00",
-  "target_time": "2026-12-29T17:00:00+00:00",
+  "forecast_time": "2026-12-29T01:00:00+00:00",
+  "target_time": "2026-12-30T01:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -69,36 +70,48 @@
     }
   },
   "fallback_metrics": [],
-  "features_age_hours": 0.8,
+  "features_age_hours": 0.9,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
   "forecast_status": "ok",
   "forecast_error": null,
   "alerts": [
-    "Unhealthy AQI"
+    "Unhealthy AQI",
+    "High Humidity"
   ],
   "alert_details": [
     {
       "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 193.57,
+      "value": 190.82,
       "severity": "warning"
+    },
+    {
+      "alert": "High Humidity",
+      "metric": "humidity",
+      "value": 92.66,
+      "severity": "watch"
     }
   ],
   "warnings": {
     "Unhealthy AQI": {
-      "general_public": "Air quality is poor today; limit outdoor activities if possible.",
-      "sensitive_groups": "People with respiratory or heart conditions should stay indoors and keep windows closed.",
-      "outdoor_workers": "Take frequent breaks in shaded or indoor areas and wear protective masks while working."
+      "general_public": "Air quality is poor with an AQI of 190.82; limit outdoor activities and keep windows closed.",
+      "sensitive_groups": "People with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air purifiers if possible.",
+      "outdoor_workers": "If you must work outside, wear a certified mask and take frequent breaks in shaded, well\u2011ventilated areas."
+    },
+    "High Humidity": {
+      "general_public": "Humidity is high at 92.66%; stay hydrated and avoid staying in damp environments for long periods.",
+      "sensitive_groups": "Those with respiratory issues should keep indoor air dry with dehumidifiers and avoid strenuous indoor exercise.",
+      "outdoor_workers": "Take regular water breaks and wear breathable clothing to prevent overheating while working outdoors."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-28 17:50:21",
+  "alerts_checked_at": "2026-12-29 01:55:45",
   "alert_status": "ok",
-  "weather_report": "LAHORE WEATHER REPORT\nIssued: 28 Dec 2026, 11:32 AM PKT\nForecast for: 29 Dec 2026, 11:00 AM PKT (about 24 hours ahead)\n\nWeather overview  \nThe forecast for Lahore about a day from now shows a cool temperature of 12.3\u202f\u00b0C with a gentle breeze from the north\u2011west at 3.9\u202fkm/h. Humidity will be high at 84\u202f%, and the UV index will remain low at 2, indicating minimal sun\u2011related risk.\n\nAir quality conditions  \nThe air quality index is expected to be 208, placing it in the \u201cunhealthy\u201d category. Residents should be aware that the air quality is poor and that exposure to outdoor pollutants may be uncomfortable or harmful, especially for sensitive groups.\n\nRain expectations  \nThe chance of rain is low, with only an 8\u202f% probability and no measurable rainfall anticipated (0.0\u202fmm per hour). The light north\u2011west wind should keep conditions dry, so precipitation is not a concern for most of the day.\n\nPublic safety recommendations  \nGiven the unhealthy AQI, limit outdoor activities wherever possible and keep windows closed if you have respiratory sensitivities. Stay hydrated despite the cool temperature, and consider wearing a light mask if you need to be outside for any length of time.",
+  "weather_report": "LAHORE WEATHER REPORT\nIssued: 29 Dec 2026, 06:55 AM PKT\nForecast for: 30 Dec 2026, 06:00 AM PKT (about 24 hours ahead)\n\nWeather overview  \nThe forecast for Lahore about 24 hours from now shows a cool temperature of 6.8\u202f\u00b0C with a gentle breeze from the north\u2011north\u2011west at 3.8\u202fkm/h. Humidity will be high at 93\u202f%, and the UV index will be zero, indicating no sun\u2011related risk.\n\nAir quality conditions  \nAir quality is expected to be unhealthy, with a US AQI of 191. This level of pollution is hazardous for sensitive groups and the general public. Residents should limit outdoor activities and keep windows closed to reduce exposure to the poor air.\n\nRain expectations  \nThe chance of rain is very low, at only 3\u202f%, and rainfall intensity is forecast at 0.0\u202fmm per hour. With such a minimal probability, precipitation is not a concern for the coming period.\n\nPublic safety recommendations  \nGiven the unhealthy AQI and high humidity, it is advisable to stay indoors as much as possible, keep windows shut, and use air filtration if available. Stay hydrated despite the cool temperature, and avoid prolonged exposure to damp environments. Those with respiratory conditions should take extra precautions and consider using masks when venturing outside.",
   "report_source": "llm",
-  "report_generated_at": "2026-12-28 11:32:30",
+  "report_generated_at": "2026-12-29 06:55:45",
   "report_saved": {
     "local": true,
     "feature_store": "weather_report_log (store.flush)"
