@@ -50,7 +50,10 @@ FEATURE_COLUMNS = {
 # they are used for forecasting only.
 
 ENGINEERED_GROUP_NAME = "weather_engineered_features"
-ENGINEERED_GROUP_VERSION = 1
+# Version 2: a stream group (written through Kafka). Version 1 wrote directly
+# to HDFS and failed with "RPC listener disconnected" (a group cannot change
+# its write mode, so a new version is needed).
+ENGINEERED_GROUP_VERSION = 2
 
 ENGINEERED_COLUMNS = [
     "timestamp", "temperature", "humidity", "precipitation",
@@ -106,6 +109,7 @@ def get_engineered_group(feature_store):
         description="Engineered features and 24-hour targets of the models",
         primary_key=[TIME_COLUMN],
         event_time=TIME_COLUMN,
+        stream=True,
     )
 
 

@@ -124,7 +124,7 @@ def test_ingestion_writes_observations_and_engineered_features(hopsworks, monkey
 
     groups = hopsworks.fs.groups
     assert ("weather_features", 2) in groups and len(groups[("weather_features", 2)].frame) >= 1
-    engineered = groups[("weather_engineered_features", 1)].frame
+    engineered = groups[("weather_engineered_features", 2)].frame
     assert len(engineered) > 24 and "target_temperature" in engineered.columns
     assert engineered["target_temperature"].tail(24).isna().all()
     assert fallback.unsynced_since() is None
@@ -238,7 +238,7 @@ def test_sync_mirror_sends_everything_to_hopsworks(hopsworks):
     assert not any(str(v).startswith("FAILED") for v in results.values()), results
     groups = hopsworks.fs.groups
     assert len(groups[("weather_features", 2)].frame) == len(fallback.read_mirror())
-    assert ("weather_engineered_features", 1) in groups
+    assert ("weather_engineered_features", 2) in groups
     assert list(groups[("alert_log", 1)].frame["alert_id"]) == ["a1"]
     assert len(groups[("agent_state", 1)].frame) == 1
 
