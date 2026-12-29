@@ -10,3 +10,5 @@ fb-20261228175020-71af96,2026-12-28 17:50:20+00:00,llm.models,configured model c
 fb-20261229015544-634aa7,2026-12-29 01:55:44+00:00,llm.models,configured model chain,"skipped: meta-llama/llama-4-scout-17b-16e-instruct, qwen/qwen3-32b",model not available for this API key
 fb-20261229093617-1df1dd,2026-12-29 09:36:17+00:00,ingestion,Hopsworks Feature Store,local mirror,"JobExecutionException: The Hopsworks Job failed, use the Hopsworks UI to access the job logs"
 fb-20261229093659-3f0b5a,2026-12-29 09:36:59+00:00,llm.models,configured model chain,"skipped: meta-llama/llama-4-scout-17b-16e-instruct, qwen/qwen3-32b",model not available for this API key
+fb-20261229180119-fabf2c,2026-12-29 18:01:19+00:00,ingestion,Hopsworks Feature Store,local mirror,"JobExecutionException: The Hopsworks Job failed, use the Hopsworks UI to access the job logs"
+fb-20261229180152-fd309a,2026-12-29 18:01:52+00:00,llm.models,configured model chain,"skipped: meta-llama/llama-4-scout-17b-16e-instruct, qwen/qwen3-32b",model not available for this API key
