@@ -1916,3 +1916,74 @@ Write each alert for three groups:
 - outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
 
 For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{""Unhealthy AQI"": {""general_public"": ""Air quality is poor today with an AQI of 177.1; limit outdoor activities and keep windows closed."", ""sensitive_groups"": ""People with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air purifiers if possible."", ""outdoor_workers"": ""If you must work outside, wear a certified mask and take frequent breaks in shaded, indoor areas.""}}",0.509,success,
+call-20261229233936-06ca41,2026-12-29 23:39:36+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 6.89 °C
+- humidity: 85.15 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 160.43 AQI
+- wind_speed: 0.82 m/s
+- rain_probability: 5.34 %
+- wind_direction: 7.07 degrees
+
+Triggered alerts: Unhealthy AQI, High Humidity
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""The air quality is poor, so keep windows closed and limit outdoor activities."",
+    ""sensitive_groups"": ""Stay indoors, use air‑purifying fans if possible, and avoid strenuous exercise."",
+    ""outdoor_workers"": ""Take regular breaks in shaded or indoor areas and wear protective masks.""
+  },
+  ""High Humidity"": {
+    ""general_public"": ""High humidity can make the air feel damp; stay hydrated and avoid staying outside for long periods."",
+    ""sensitive_groups"": ""Drink plenty of fluids and rest in cool indoor spaces to reduce discomfort."",
+    ""outdoor_workers"": ""Wear breathable clothing, take frequent water breaks, and seek shade whenever possible.""
+  }
+}",0.615,success,
+call-20261229233936-ba4e49,2026-12-29 23:39:37+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 6.9 °C
+Air Quality Index (US AQI): 160
+Humidity: 85 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 5 %
+UV Index: 0
+Wind speed: 3.0 km/h
+Wind direction: from the north (7 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: The air quality is poor, so keep windows closed and limit outdoor activities.
+- High Humidity: High humidity can make the air feel damp; stay hydrated and avoid staying outside for long periods.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview  
+The temperature in Lahore will be 6.9 °C with a gentle breeze from the north at about 3.0 km/h. Humidity will be high at 85 %, making the air feel damp. The UV index will be zero, indicating no risk from ultraviolet radiation at this time.
+
+Air quality conditions  
+The Air Quality Index is forecast at 160, placing it in the unhealthy range. Residents should keep windows closed and limit outdoor activities to reduce exposure to pollutants.
+
+Rain expectations  
+There is a 5 % chance of rain and rainfall intensity is expected to be 0.0 mm per hour. The light northern wind will not significantly influence precipitation. Overall, rain is unlikely.
+
+Public safety recommendations  
+Because of the unhealthy AQI, keep windows shut and avoid prolonged outdoor exposure. The high humidity can make conditions feel damp, so stay hydrated and limit time spent outside. If you must be outdoors, consider wearing a mask and seek shelter if you feel any discomfort.",0.555,success,
