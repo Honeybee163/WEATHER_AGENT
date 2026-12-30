@@ -1987,3 +1987,68 @@ There is a 5 % chance of rain and rainfall intensity is expected to be 0.0 m
 
 Public safety recommendations  
 Because of the unhealthy AQI, keep windows shut and avoid prolonged outdoor exposure. The high humidity can make conditions feel damp, so stay hydrated and limit time spent outside. If you must be outdoors, consider wearing a mask and seek shelter if you feel any discomfort.",0.555,success,
+call-20261230062649-10d0d5,2026-12-30 06:26:49+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 12.55 °C
+- humidity: 58.4 %
+- precipitation: 0.0 mm per hour
+- uv_index: 2.24 UV index
+- aqi: 154.39 AQI
+- wind_speed: 0.91 m/s
+- rain_probability: 6.67 %
+- wind_direction: 273.26 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Air quality is poor with an AQI of 154.39; limit outdoor activities and keep windows closed."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air purifiers if possible."",
+    ""outdoor_workers"": ""If you must work outside, wear a proper mask and take frequent breaks in clean indoor areas.""
+  }
+}",0.413,success,
+call-20261230062649-3567da,2026-12-30 06:26:50+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 12.6 °C
+Air Quality Index (US AQI): 154
+Humidity: 58 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 7 %
+UV Index: 2
+Wind speed: 3.3 km/h
+Wind direction: from the west (273 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is poor with an AQI of 154.39; limit outdoor activities and keep windows closed.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview  
+The forecast for Lahore about a day ahead shows a cool temperature of 12.6 °C with a gentle breeze from the west at 3.3 km/h. Humidity will sit at 58 %, and the UV index will be low at 2, indicating minimal sunburn risk.
+
+Air quality conditions  
+Air quality is expected to be poor, with a US AQI of 154. This level falls into the “Unhealthy” category, meaning the air is polluted enough to affect sensitive groups and the general public. Residents should limit outdoor activities and keep windows closed to reduce exposure to pollutants.
+
+Rain expectations  
+The chance of rain is low, at only 7 %, and rainfall intensity is forecast at 0.0 mm per hour. With such a slim probability, precipitation is unlikely to impact daily plans, though a brief drizzle cannot be completely ruled out.
+
+Public safety recommendations  
+Given the unhealthy AQI, limit time spent outdoors, especially for children, the elderly, and those with respiratory conditions. Keep doors and windows shut to prevent indoor air contamination. If you must be outside, consider wearing a mask and avoid strenuous exercise. Stay informed of any updates to air quality alerts.",0.662,success,
