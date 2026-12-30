@@ -1,9 +1,9 @@
 metric,model,rows,MAE,RMSE,R2,MAE_vs_naive_%,beats_naive,model_file
-temperature,sarimax,477,0.6994450858881528,0.9192425812823649,0.9441728460442502,-8.337221057490854,False,models/best_models/temperature_sarimax.pkl
-humidity,sarimax,477,4.399692156187763,6.063331611698897,0.855463539237196,-3.6371930124228604,False,models/best_models/humidity_sarimax.pkl
-precipitation,sarimax,477,0.014718308841419756,0.08791951320517401,-0.25599010775667663,9.99188054670226,True,models/best_models/precipitation_sarimax.pkl
-uv_index,sarimax,477,0.08073673873721365,0.20835374083318964,0.9551528577793205,-14.959475754181826,False,models/best_models/uv_index_sarimax.pkl
-AQI,lstm,477,32.1430227025945,41.43812162762717,0.46177397923119334,17.515484026589327,True,models/best_models/AQI_lstm.keras
-wind_speed,lstm,477,0.45165254951922335,0.5578103123984046,-0.018934264947827684,20.29660890837233,True,models/best_models/wind_speed_lstm.keras
-rain_probability,random_forest,501,5.808988184918135,13.8856757418713,0.0143380345234731,22.299128304839407,True,models/best_models/rain_probability_random_forest.joblib
-wind_direction,random_forest,501,62.25784732977806,78.21356265933095,0.0029412448643248,-0.3577268732908872,False,models/best_models/wind_direction_random_forest.joblib
+temperature,sarimax,480,0.6987558294840482,0.9178227910740028,0.9434793228791334,-6.761776850121967,False,models/best_models/temperature_sarimax.pkl
+humidity,sarimax,480,4.78442569371032,6.630122659098132,0.8193210604842434,-7.515184128321793,False,models/best_models/humidity_sarimax.pkl
+precipitation,sarimax,480,0.01758714862539347,0.09365801652342752,-0.4341263824595132,-8.228606925498273,False,models/best_models/precipitation_sarimax.pkl
+uv_index,sarimax,480,0.08950192901422745,0.23196860370094555,0.9448762083927673,-21.530200641666674,False,models/best_models/uv_index_sarimax.pkl
+AQI,lstm,480,35.98503459743959,45.32152274153531,0.31270891234245235,5.628494745282171,True,models/best_models/AQI_lstm.keras
+wind_speed,sarimax,480,0.4961300071017928,0.622414834869224,-0.28254823453691547,10.49297022894815,True,models/best_models/wind_speed_sarimax.pkl
+rain_probability,random_forest,504,5.870973910542386,13.88617317921237,0.0084850237669924,22.064046324966768,True,models/best_models/rain_probability_random_forest.joblib
+wind_direction,random_forest,504,62.2423747927523,77.71229354173488,0.008334717551495,-0.7293995297407472,False,models/best_models/wind_direction_random_forest.joblib

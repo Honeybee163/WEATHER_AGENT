@@ -363,7 +363,7 @@ Rewritten by the training workflow (`python -m reports.build_report`) from the F
 
 <!-- AGENT_PERFORMANCE:START -->
 ### Agent performance
-_Generated 2026-12-29 09:43 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-30 01:51 UTC from the Hopsworks Feature Store_
 
 _Logs are counted since 2026-12-12 07:55 UTC (log_reset.txt); older entries are kept in Hopsworks but not counted._
 
@@ -426,18 +426,18 @@ _Precision = share of issued alerts that really happened 24 hours later, recall 
 #### Drift detection
 | event_time                | metric      | drift_type   |   score |   threshold | action_taken                                                           |
 |:--------------------------|:------------|:-------------|--------:|------------:|:-----------------------------------------------------------------------|
-| 2026-12-27 07:17:03+00:00 | PM10        | data         |    1.13 |        0.25 | team alert sent; retraining: request retrain-20261227071708-b1d049 cre |
 | 2026-12-28 06:32:52+00:00 | PM2.5       | data         |    1    |        0.25 | team alert sent; retraining: request retrain-20261228063257-cd7f10 cre |
-| 2026-12-28 06:32:52+00:00 | temperature | data         |    3.31 |        0.25 | team alert sent; retraining: request retrain-20261228063257-cd7f10 cre |
-| 2026-12-28 06:32:52+00:00 | humidity    | data         |    2.15 |        0.25 | team alert sent; retraining: request retrain-20261228063257-cd7f10 cre |
-| 2026-12-28 06:32:52+00:00 | uv_index    | data         |    0.73 |        0.25 | team alert sent; retraining: request retrain-20261228063257-cd7f10 cre |
-| 2026-12-28 06:32:52+00:00 | AQI         | data         |    1    |        0.25 | team alert sent; retraining: request retrain-20261228063257-cd7f10 cre |
-| 2026-12-28 06:32:52+00:00 | wind_speed  | data         |    0.26 |        0.25 | team alert sent; retraining: request retrain-20261228063257-cd7f10 cre |
 | 2026-12-28 06:32:52+00:00 | PM10        | data         |    1.3  |        0.25 | team alert sent; retraining: request retrain-20261228063257-cd7f10 cre |
+| 2026-12-29 09:37:23+00:00 | AQI         | data         |    0.44 |        0.25 | team alert sent; retraining: request retrain-20261229093729-7707bf cre |
+| 2026-12-29 09:37:23+00:00 | uv_index    | data         |    0.72 |        0.25 | team alert sent; retraining: request retrain-20261229093729-7707bf cre |
+| 2026-12-29 09:37:23+00:00 | PM2.5       | data         |    0.44 |        0.25 | team alert sent; retraining: request retrain-20261229093729-7707bf cre |
+| 2026-12-29 09:37:23+00:00 | temperature | data         |    2.91 |        0.25 | team alert sent; retraining: request retrain-20261229093729-7707bf cre |
+| 2026-12-29 09:37:23+00:00 | humidity    | data         |    1.26 |        0.25 | team alert sent; retraining: request retrain-20261229093729-7707bf cre |
+| 2026-12-29 09:37:23+00:00 | PM10        | data         |    1.04 |        0.25 | team alert sent; retraining: request retrain-20261229093729-7707bf cre |
 
-_63 drift rows in total, the newest 8 are shown._
+_69 drift rows in total, the newest 8 are shown._
 
-Checks made: 176, drifted: 63
+Checks made: 192, drifted: 69
 
 Retraining requests by status:
 
@@ -448,21 +448,21 @@ Retraining requests by status:
 #### Fallbacks used (Hopsworks / models / LLM)
 | component             | primary                 | fallback                                                           |   times |
 |:----------------------|:------------------------|:-------------------------------------------------------------------|--------:|
-| ingestion             | Hopsworks Feature Store | local mirror                                                       |       1 |
-| llm.models            | configured model chain  | skipped: meta-llama/llama-4-scout-17b-16e-instruct, qwen/qwen3-32b |       6 |
+| ingestion             | Hopsworks Feature Store | local mirror                                                       |       4 |
+| llm.models            | configured model chain  | skipped: meta-llama/llama-4-scout-17b-16e-instruct, qwen/qwen3-32b |       9 |
 | store.forecast_ledger | Hopsworks insert        | pending file (retried at the next run)                             |       1 |
 
 #### Models (latest training)
 | metric           | model         |    MAE |   RMSE |     R2 |   MAE_vs_naive_% | beats_naive   |
 |:-----------------|:--------------|-------:|-------:|-------:|-----------------:|:--------------|
-| temperature      | sarimax       |  0.699 |  0.919 |  0.944 |           -8.337 | False         |
-| humidity         | sarimax       |  4.4   |  6.063 |  0.855 |           -3.637 | False         |
-| precipitation    | sarimax       |  0.015 |  0.088 | -0.256 |            9.992 | True          |
-| uv_index         | sarimax       |  0.081 |  0.208 |  0.955 |          -14.959 | False         |
-| AQI              | lstm          | 32.143 | 41.438 |  0.462 |           17.515 | True          |
-| wind_speed       | lstm          |  0.452 |  0.558 | -0.019 |           20.297 | True          |
-| rain_probability | random_forest |  5.809 | 13.886 |  0.014 |           22.299 | True          |
-| wind_direction   | random_forest | 62.258 | 78.214 |  0.003 |           -0.358 | False         |
+| temperature      | sarimax       |  0.699 |  0.918 |  0.943 |           -6.762 | False         |
+| humidity         | sarimax       |  4.784 |  6.63  |  0.819 |           -7.515 | False         |
+| precipitation    | sarimax       |  0.018 |  0.094 | -0.434 |           -8.229 | False         |
+| uv_index         | sarimax       |  0.09  |  0.232 |  0.945 |          -21.53  | False         |
+| AQI              | lstm          | 35.985 | 45.322 |  0.313 |            5.628 | True          |
+| wind_speed       | sarimax       |  0.496 |  0.622 | -0.283 |           10.493 | True          |
+| rain_probability | random_forest |  5.871 | 13.886 |  0.008 |           22.064 | True          |
+| wind_direction   | random_forest | 62.242 | 77.712 |  0.008 |           -0.729 | False         |
 
 Last training runs:
 
