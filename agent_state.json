@@ -1,23 +1,23 @@
 {
-  "run_id": "20261230-062628-9114",
-  "run_trigger": "daily",
+  "run_id": "20261230-151042-8dc1",
+  "run_trigger": "alert_check",
   "last_reported_alerts": [
     "Unhealthy AQI"
   ],
   "last_daily_date": "2026-12-30",
-  "updated_at": "2026-12-30 06:28:42",
+  "updated_at": "2026-12-30 15:11:57",
   "forecast": {
-    "temperature": 12.55,
-    "humidity": 58.4,
+    "temperature": 10.28,
+    "humidity": 73.29,
     "precipitation": 0.0,
-    "uv_index": 2.24,
-    "aqi": 154.39,
-    "wind_speed": 0.91,
-    "rain_probability": 6.67,
-    "wind_direction": 273.26
+    "uv_index": 0.0,
+    "aqi": 158.64,
+    "wind_speed": 0.82,
+    "rain_probability": 3.19,
+    "wind_direction": 339.47
   },
-  "forecast_time": "2026-12-30T06:00:00+00:00",
-  "target_time": "2026-12-31T06:00:00+00:00",
+  "forecast_time": "2026-12-30T15:00:00+00:00",
+  "target_time": "2026-12-31T15:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -69,7 +69,7 @@
     }
   },
   "fallback_metrics": [],
-  "features_age_hours": 0.4,
+  "features_age_hours": 0.2,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
@@ -82,19 +82,19 @@
     {
       "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 154.39,
+      "value": 158.64,
       "severity": "warning"
     }
   ],
   "warnings": {
     "Unhealthy AQI": {
-      "general_public": "Air quality is poor with an AQI of 154.39; limit outdoor activities and keep windows closed.",
-      "sensitive_groups": "People with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air purifiers if possible.",
-      "outdoor_workers": "If you must work outside, wear a proper mask and take frequent breaks in clean indoor areas."
+      "general_public": "The air quality index is 158.64, so keep windows closed and limit outdoor activities if possible.",
+      "sensitive_groups": "With an AQI of 158.64, people with asthma, heart conditions, the elderly, children, and pregnant women should stay indoors and use air purifiers.",
+      "outdoor_workers": "An AQI of 158.64 means construction workers, delivery riders, farmers, and traffic police should wear protective masks and take frequent breaks in clean air."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-30 06:26:49",
+  "alerts_checked_at": "2026-12-30 15:11:05",
   "alert_status": "ok",
   "weather_report": "LAHORE WEATHER REPORT\nIssued: 30 Dec 2026, 11:26 AM PKT\nForecast for: 31 Dec 2026, 11:00 AM PKT (about 24 hours ahead)\n\nWeather overview  \nThe forecast for Lahore about a day ahead shows a cool temperature of 12.6\u202f\u00b0C with a gentle breeze from the west at 3.3\u202fkm/h. Humidity will sit at 58\u202f%, and the UV index will be low at 2, indicating minimal sunburn risk.\n\nAir quality conditions  \nAir quality is expected to be poor, with a US AQI of 154. This level falls into the \u201cUnhealthy\u201d category, meaning the air is polluted enough to affect sensitive groups and the general public. Residents should limit outdoor activities and keep windows closed to reduce exposure to pollutants.\n\nRain expectations  \nThe chance of rain is low, at only 7\u202f%, and rainfall intensity is forecast at 0.0\u202fmm per hour. With such a slim probability, precipitation is unlikely to impact daily plans, though a brief drizzle cannot be completely ruled out.\n\nPublic safety recommendations  \nGiven the unhealthy AQI, limit time spent outdoors, especially for children, the elderly, and those with respiratory conditions. Keep doors and windows shut to prevent indoor air contamination. If you must be outside, consider wearing a mask and avoid strenuous exercise. Stay informed of any updates to air quality alerts.",
   "report_source": "llm",

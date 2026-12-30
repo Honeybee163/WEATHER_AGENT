@@ -109,3 +109,5 @@ run_key,run_id,trigger,agent,status,started_at,duration_seconds,message
 20261230-062628-9114-alert,20261230-062628-9114,daily,alert,ok,2026-12-30 01:26:49.138362+00:00,0.62,1 alert(s): Unhealthy AQI (texts: llm)
 20261230-062628-9114-report,20261230-062628-9114,daily,report,ok,2026-12-30 01:26:49.760771+00:00,0.68,report written by llm
 20261230-062628-9114-drift,20261230-062628-9114,daily,drift,ok,2026-12-30 01:26:50.445010+00:00,25.62,drift detected
+20261230-151042-8dc1-forecast,20261230-151042-8dc1,alert_check,forecast,ok,2026-12-30 10:10:42.221499+00:00,22.72,"forecast for 2026-12-31T15:00:00+00:00 (data: hopsworks+mirror, Hopsworks: ok)"
+20261230-151042-8dc1-alert,20261230-151042-8dc1,alert_check,alert,ok,2026-12-30 10:11:04.940813+00:00,0.7,1 alert(s): Unhealthy AQI (texts: llm)

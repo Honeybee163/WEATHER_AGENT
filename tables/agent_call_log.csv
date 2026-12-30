@@ -2052,3 +2052,31 @@ The chance of rain is low, at only 7 %, and rainfall intensity is forecast at 
 
 Public safety recommendations  
 Given the unhealthy AQI, limit time spent outdoors, especially for children, the elderly, and those with respiratory conditions. Keep doors and windows shut to prevent indoor air contamination. If you must be outside, consider wearing a mask and avoid strenuous exercise. Stay informed of any updates to air quality alerts.",0.662,success,
+call-20261230151105-604e6e,2026-12-30 15:11:05+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 10.28 °C
+- humidity: 73.29 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 158.64 AQI
+- wind_speed: 0.82 m/s
+- rain_probability: 3.19 %
+- wind_direction: 339.47 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""The air quality index is 158.64, so keep windows closed and limit outdoor activities if possible."",
+    ""sensitive_groups"": ""With an AQI of 158.64, people with asthma, heart conditions, the elderly, children, and pregnant women should stay indoors and use air purifiers."",
+    ""outdoor_workers"": ""An AQI of 158.64 means construction workers, delivery riders, farmers, and traffic police should wear protective masks and take frequent breaks in clean air.""
+  }
+}",0.484,success,
