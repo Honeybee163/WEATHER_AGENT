@@ -1,24 +1,23 @@
 {
-  "run_id": "20261229-233913-ca84",
-  "run_trigger": "alert_check",
+  "run_id": "20261230-062628-9114",
+  "run_trigger": "daily",
   "last_reported_alerts": [
-    "Unhealthy AQI",
-    "High Humidity"
+    "Unhealthy AQI"
   ],
-  "last_daily_date": "2026-12-29",
-  "updated_at": "2026-12-29 23:41:04",
+  "last_daily_date": "2026-12-30",
+  "updated_at": "2026-12-30 06:28:42",
   "forecast": {
-    "temperature": 6.89,
-    "humidity": 85.15,
+    "temperature": 12.55,
+    "humidity": 58.4,
     "precipitation": 0.0,
-    "uv_index": 0.0,
-    "aqi": 160.43,
-    "wind_speed": 0.82,
-    "rain_probability": 5.34,
-    "wind_direction": 7.07
+    "uv_index": 2.24,
+    "aqi": 154.39,
+    "wind_speed": 0.91,
+    "rain_probability": 6.67,
+    "wind_direction": 273.26
   },
-  "forecast_time": "2026-12-29T23:00:00+00:00",
-  "target_time": "2026-12-30T23:00:00+00:00",
+  "forecast_time": "2026-12-30T06:00:00+00:00",
+  "target_time": "2026-12-31T06:00:00+00:00",
   "forecast_models": {
     "temperature": {
       "model_name": "temperature_model",
@@ -70,48 +69,36 @@
     }
   },
   "fallback_metrics": [],
-  "features_age_hours": 0.7,
+  "features_age_hours": 0.4,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
   "ledger_saved": true,
   "forecast_status": "ok",
   "forecast_error": null,
   "alerts": [
-    "Unhealthy AQI",
-    "High Humidity"
+    "Unhealthy AQI"
   ],
   "alert_details": [
     {
       "alert": "Unhealthy AQI",
       "metric": "aqi",
-      "value": 160.43,
+      "value": 154.39,
       "severity": "warning"
-    },
-    {
-      "alert": "High Humidity",
-      "metric": "humidity",
-      "value": 85.15,
-      "severity": "watch"
     }
   ],
   "warnings": {
     "Unhealthy AQI": {
-      "general_public": "The air quality is poor, so keep windows closed and limit outdoor activities.",
-      "sensitive_groups": "Stay indoors, use air\u2011purifying fans if possible, and avoid strenuous exercise.",
-      "outdoor_workers": "Take regular breaks in shaded or indoor areas and wear protective masks."
-    },
-    "High Humidity": {
-      "general_public": "High humidity can make the air feel damp; stay hydrated and avoid staying outside for long periods.",
-      "sensitive_groups": "Drink plenty of fluids and rest in cool indoor spaces to reduce discomfort.",
-      "outdoor_workers": "Wear breathable clothing, take frequent water breaks, and seek shade whenever possible."
+      "general_public": "Air quality is poor with an AQI of 154.39; limit outdoor activities and keep windows closed.",
+      "sensitive_groups": "People with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air purifiers if possible.",
+      "outdoor_workers": "If you must work outside, wear a proper mask and take frequent breaks in clean indoor areas."
     }
   },
   "warning_source": "llm",
-  "alerts_checked_at": "2026-12-29 23:39:36",
+  "alerts_checked_at": "2026-12-30 06:26:49",
   "alert_status": "ok",
-  "weather_report": "LAHORE WEATHER REPORT\nIssued: 30 Dec 2026, 04:39 AM PKT\nForecast for: 31 Dec 2026, 04:00 AM PKT (about 24 hours ahead)\n\nWeather overview  \nThe temperature in Lahore will be 6.9\u202f\u00b0C with a gentle breeze from the north at about 3.0\u202fkm/h. Humidity will be high at 85\u202f%, making the air feel damp. The UV index will be zero, indicating no risk from ultraviolet radiation at this time.\n\nAir quality conditions  \nThe Air Quality Index is forecast at 160, placing it in the unhealthy range. Residents should keep windows closed and limit outdoor activities to reduce exposure to pollutants.\n\nRain expectations  \nThere is a 5\u202f% chance of rain and rainfall intensity is expected to be 0.0\u202fmm per hour. The light northern wind will not significantly influence precipitation. Overall, rain is unlikely.\n\nPublic safety recommendations  \nBecause of the unhealthy AQI, keep windows shut and avoid prolonged outdoor exposure. The high humidity can make conditions feel damp, so stay hydrated and limit time spent outside. If you must be outdoors, consider wearing a mask and seek shelter if you feel any discomfort.",
+  "weather_report": "LAHORE WEATHER REPORT\nIssued: 30 Dec 2026, 11:26 AM PKT\nForecast for: 31 Dec 2026, 11:00 AM PKT (about 24 hours ahead)\n\nWeather overview  \nThe forecast for Lahore about a day ahead shows a cool temperature of 12.6\u202f\u00b0C with a gentle breeze from the west at 3.3\u202fkm/h. Humidity will sit at 58\u202f%, and the UV index will be low at 2, indicating minimal sunburn risk.\n\nAir quality conditions  \nAir quality is expected to be poor, with a US AQI of 154. This level falls into the \u201cUnhealthy\u201d category, meaning the air is polluted enough to affect sensitive groups and the general public. Residents should limit outdoor activities and keep windows closed to reduce exposure to pollutants.\n\nRain expectations  \nThe chance of rain is low, at only 7\u202f%, and rainfall intensity is forecast at 0.0\u202fmm per hour. With such a slim probability, precipitation is unlikely to impact daily plans, though a brief drizzle cannot be completely ruled out.\n\nPublic safety recommendations  \nGiven the unhealthy AQI, limit time spent outdoors, especially for children, the elderly, and those with respiratory conditions. Keep doors and windows shut to prevent indoor air contamination. If you must be outside, consider wearing a mask and avoid strenuous exercise. Stay informed of any updates to air quality alerts.",
   "report_source": "llm",
-  "report_generated_at": "2026-12-30 04:39:37",
+  "report_generated_at": "2026-12-30 11:26:50",
   "report_saved": {
     "local": true,
     "feature_store": "weather_report_log (store.flush)"
@@ -121,21 +108,21 @@
     "features": [
       {
         "feature": "temperature",
-        "train_mean": 18.69479940564636,
-        "live_mean": 13.372162162162162,
-        "psi": 2.9133120770180385,
-        "ks_statistic": 0.4734910244568491,
-        "ks_p_value": 4.2198587248309455e-30,
+        "train_mean": 18.452748885586924,
+        "live_mean": 12.82118918918919,
+        "psi": 2.873371897811361,
+        "ks_statistic": 0.4895787317778402,
+        "ks_p_value": 2.95585430153483e-32,
         "drifted": true,
         "note": null
       },
       {
         "feature": "humidity",
-        "train_mean": 69.83506686478455,
-        "live_mean": 84.6972972972973,
-        "psi": 1.2619187068395068,
-        "ks_statistic": 0.413188225372475,
-        "ks_p_value": 8.685063908783387e-23,
+        "train_mean": 70.0817236255572,
+        "live_mean": 82.6,
+        "psi": 0.882122091335384,
+        "ks_statistic": 0.33751254969679934,
+        "ks_p_value": 3.39071084790519e-15,
         "drifted": true,
         "note": null
       },
@@ -151,49 +138,49 @@
       },
       {
         "feature": "uv_index",
-        "train_mean": 0.6089153046062407,
-        "live_mean": 0.3510810810810811,
-        "psi": 0.7177360615694124,
-        "ks_statistic": 0.11643709087988434,
-        "ks_p_value": 0.03553220418602643,
-        "drifted": true,
+        "train_mean": 0.6025260029717682,
+        "live_mean": 0.3613513513513513,
+        "psi": 0.7277526419722925,
+        "ks_statistic": 0.11008393237219388,
+        "ks_p_value": 0.05429507472695595,
+        "drifted": false,
         "note": null
       },
       {
         "feature": "AQI",
-        "train_mean": 211.83209509658246,
-        "live_mean": 244.8054054054054,
-        "psi": 0.44046148405091484,
-        "ks_statistic": 0.186048753062126,
-        "ks_p_value": 7.128574280602706e-05,
+        "train_mean": 211.3625557206538,
+        "live_mean": 241.55675675675676,
+        "psi": 0.8345590854443146,
+        "ks_statistic": 0.18424159672302318,
+        "ks_p_value": 8.674457998760081e-05,
         "drifted": true,
         "note": null
       },
       {
         "feature": "wind_speed",
-        "train_mean": 1.0361069836552748,
-        "live_mean": 1.1965405405405407,
-        "psi": 0.12120261782114533,
-        "ks_statistic": 0.11609975502991848,
-        "ks_p_value": 0.03634400510783599,
-        "drifted": false,
+        "train_mean": 1.0422734026745915,
+        "live_mean": 1.3105405405405406,
+        "psi": 0.2747862495059902,
+        "ks_statistic": 0.17588851853339224,
+        "ks_p_value": 0.00021106918726665545,
+        "drifted": true,
         "note": null
       },
       {
         "feature": "PM2.5",
-        "train_mean": 211.84843982169392,
-        "live_mean": 244.32972972972973,
-        "psi": 0.4387748825573234,
-        "ks_statistic": 0.1845628689610859,
-        "ks_p_value": 8.389216448500666e-05,
+        "train_mean": 211.37890044576523,
+        "live_mean": 241.0810810810811,
+        "psi": 0.8349350965731177,
+        "ks_statistic": 0.18424159672302318,
+        "ks_p_value": 8.674457998760081e-05,
         "drifted": true,
         "note": null
       },
       {
         "feature": "PM10",
-        "train_mean": 92.98365527488856,
-        "live_mean": 118.21621621621621,
-        "psi": 1.0398408605918343,
+        "train_mean": 92.62109955423477,
+        "live_mean": 115.15135135135135,
+        "psi": 1.0155678391909873,
         "ks_statistic": 0.2739809646198948,
         "ks_p_value": 4.194395717889109e-10,
         "drifted": true,
@@ -203,8 +190,8 @@
     "drifted_features": [
       "temperature",
       "humidity",
-      "uv_index",
       "AQI",
+      "wind_speed",
       "PM2.5",
       "PM10"
     ],
@@ -291,11 +278,11 @@
   "drift_detected": true,
   "drift_actions": {
     "event": {
-      "event_time": "2026-12-29T09:37:23+00:00",
+      "event_time": "2026-12-30T06:27:09+00:00",
       "drift_type": "data",
-      "drifted_features": "temperature, humidity, uv_index, AQI, PM2.5, PM10",
+      "drifted_features": "temperature, humidity, AQI, wind_speed, PM2.5, PM10",
       "drifted_metrics": "",
-      "summary": "Data drift - temperature: PSI 2.91, mean 18.7 (training) -> 13.4 (live) | Data drift - humidity: PSI 1.26, mean 69.8 (training) -> 84.7 (live) | Data drift - uv_index: PSI 0.72, mean 0.6 (training) -> 0.4 (live) | Data drift - AQI: PSI 0.44, mean 211.8 (training) -> 244.8 (live) | Data drift - PM2.5: PSI 0.44, mean 211.8 (training) -> 244.3 (live) | Data drift - PM10: PSI 1.04, mean 93.0 (training) -> 118.2 (live)"
+      "summary": "Data drift - temperature: PSI 2.87, mean 18.5 (training) -> 12.8 (live) | Data drift - humidity: PSI 0.88, mean 70.1 (training) -> 82.6 (live) | Data drift - AQI: PSI 0.83, mean 211.4 (training) -> 241.6 (live) | Data drift - wind_speed: PSI 0.27, mean 1.0 (training) -> 1.3 (live) | Data drift - PM2.5: PSI 0.83, mean 211.4 (training) -> 241.1 (live) | Data drift - PM10: PSI 1.02, mean 92.6 (training) -> 115.2 (live)"
     },
     "event_saved": {
       "local": true,
@@ -303,14 +290,14 @@
     },
     "retraining": {
       "created": true,
-      "request_id": "retrain-20261229093729-7707bf",
+      "request_id": "retrain-20261230062714-23b958",
       "dispatch": {
         "ok": true,
         "note": "training workflow started on GitHub Actions"
       }
     },
     "team_alert": {
-      "message": "DRIFT ALERT - AgentWeather (2026-12-29T09:37:23+00:00)\nData drift - temperature: PSI 2.91, mean 18.7 (training) -> 13.4 (live)\nData drift - humidity: PSI 1.26, mean 69.8 (training) -> 84.7 (live)\nData drift - uv_index: PSI 0.72, mean 0.6 (training) -> 0.4 (live)\nData drift - AQI: PSI 0.44, mean 211.8 (training) -> 244.8 (live)\nData drift - PM2.5: PSI 0.44, mean 211.8 (training) -> 244.3 (live)\nData drift - PM10: PSI 1.04, mean 93.0 (training) -> 118.2 (live)\nRetraining: request retrain-20261229093729-7707bf created, training workflow started on GitHub Actions",
+      "message": "DRIFT ALERT - AgentWeather (2026-12-30T06:27:09+00:00)\nData drift - temperature: PSI 2.87, mean 18.5 (training) -> 12.8 (live)\nData drift - humidity: PSI 0.88, mean 70.1 (training) -> 82.6 (live)\nData drift - AQI: PSI 0.83, mean 211.4 (training) -> 241.6 (live)\nData drift - wind_speed: PSI 0.27, mean 1.0 (training) -> 1.3 (live)\nData drift - PM2.5: PSI 0.83, mean 211.4 (training) -> 241.1 (live)\nData drift - PM10: PSI 1.02, mean 92.6 (training) -> 115.2 (live)\nRetraining: request retrain-20261230062714-23b958 created, training workflow started on GitHub Actions",
       "webhook_sent": false,
       "issue_opened": true
     }
