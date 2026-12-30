@@ -5,5 +5,5 @@ precipitation,sarimax,480,0.01758714862539347,0.09365801652342752,-0.43412638245
 uv_index,sarimax,480,0.08950192901422745,0.23196860370094555,0.9448762083927673,-21.530200641666674,False,models/best_models/uv_index_sarimax.pkl
 AQI,lstm,480,35.98503459743959,45.32152274153531,0.31270891234245235,5.628494745282171,True,models/best_models/AQI_lstm.keras
 wind_speed,sarimax,480,0.4961300071017928,0.622414834869224,-0.28254823453691547,10.49297022894815,True,models/best_models/wind_speed_sarimax.pkl
-rain_probability,random_forest,504,5.870973910542386,13.88617317921237,0.0084850237669924,22.064046324966768,True,models/best_models/rain_probability_random_forest.joblib
-wind_direction,random_forest,504,62.2423747927523,77.71229354173488,0.008334717551495,-0.7293995297407472,False,models/best_models/wind_direction_random_forest.joblib
+rain_probability,random_forest,504,5.870973910542386,13.88617317921237,0.0084850237669923,22.064046324966768,True,models/best_models/rain_probability_random_forest.joblib
+wind_direction,random_forest,504,62.24237479275229,77.71229354173488,0.008334717551495,-0.7293995297407242,False,models/best_models/wind_direction_random_forest.joblib

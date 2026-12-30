@@ -1,13 +1,13 @@
 {
-  "run_id": "train-20261230014748-0bafe8",
-  "trigger": "daily",
-  "request_id": null,
+  "run_id": "train-20261230062842-63fbd2",
+  "trigger": "drift",
+  "request_id": "retrain-20261230062714-23b958",
   "status": "ok",
   "rows": 3384,
   "data_source": "hopsworks+mirror",
   "hopsworks_status": "ok",
-  "finished_at": "2026-12-30T01:50:56.324443+00:00",
-  "duration_seconds": 185.6,
+  "finished_at": "2026-12-30T06:32:07.465108+00:00",
+  "duration_seconds": 174.6,
   "decisions": [
     {
       "metric": "temperature",
