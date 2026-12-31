@@ -2201,3 +2201,31 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""If you must work outside, wear a certified mask and take frequent breaks in shaded, well‑ventilated areas.""
   }
 }",0.521,success,
+call-20261231184648-02d3d3,2026-12-31 18:46:48+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 10.1 °C
+- humidity: 74.6 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 179.56 AQI
+- wind_speed: 0.81 m/s
+- rain_probability: 6.33 %
+- wind_direction: 314.53 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Air quality is poor today with an AQI of 179.56; limit outdoor activities and keep windows closed."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air‑purifying masks if they must go outside."",
+    ""outdoor_workers"": ""If you work outside, take frequent breaks in shaded, indoor areas and wear a protective mask to reduce inhalation of pollutants.""
+  }
+}",0.606,success,
