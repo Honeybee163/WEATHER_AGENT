@@ -207,3 +207,19 @@ chk-20261230062709-6ddb75,2026-12-30 06:27:09+00:00,AQI,model,,,0,no recent fore
 chk-20261230062709-d29006,2026-12-30 06:27:09+00:00,wind_speed,model,,,0,no recent forecasts
 chk-20261230062709-49ba15,2026-12-30 06:27:09+00:00,rain_probability,model,,,0,only 3 forecasts have an actual value
 chk-20261230062709-f218ea,2026-12-30 06:27:09+00:00,wind_direction,model,,,0,only 3 forecasts have an actual value
+chk-20261231024455-dea496,2026-12-31 02:44:55+00:00,temperature,data,3.0738287285932473,0.25,1,
+chk-20261231024455-3ca3ea,2026-12-31 02:44:55+00:00,humidity,data,0.6912353567926729,0.25,1,
+chk-20261231024455-20b307,2026-12-31 02:44:55+00:00,precipitation,data,0.0,0.25,0,
+chk-20261231024455-5b8c1a,2026-12-31 02:44:55+00:00,uv_index,data,0.7148265102259407,0.25,0,
+chk-20261231024455-55b13d,2026-12-31 02:44:55+00:00,AQI,data,0.2275160185868228,0.25,0,
+chk-20261231024455-e253ad,2026-12-31 02:44:55+00:00,wind_speed,data,0.38175135490253825,0.25,1,
+chk-20261231024455-77a5a1,2026-12-31 02:44:55+00:00,PM2.5,data,0.22932375063173366,0.25,0,
+chk-20261231024455-574c14,2026-12-31 02:44:55+00:00,PM10,data,0.9281890982974488,0.25,1,
+chk-20261231024455-5d19d2,2026-12-31 02:44:55+00:00,temperature,model,,,0,only 2 forecasts have an actual value
+chk-20261231024455-3bef38,2026-12-31 02:44:55+00:00,humidity,model,,,0,no recent forecasts
+chk-20261231024455-ed19d7,2026-12-31 02:44:55+00:00,precipitation,model,,,0,only 2 forecasts have an actual value
+chk-20261231024455-879a23,2026-12-31 02:44:55+00:00,uv_index,model,,,0,only 2 forecasts have an actual value
+chk-20261231024455-36233c,2026-12-31 02:44:55+00:00,AQI,model,,,0,no recent forecasts
+chk-20261231024455-290eb6,2026-12-31 02:44:55+00:00,wind_speed,model,,,0,no recent forecasts
+chk-20261231024455-3b10ba,2026-12-31 02:44:55+00:00,rain_probability,model,,,0,only 3 forecasts have an actual value
+chk-20261231024455-69c1ab,2026-12-31 02:44:55+00:00,wind_direction,model,,,0,only 3 forecasts have an actual value

@@ -2108,3 +2108,68 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""Wear a certified mask and take frequent breaks in shaded, indoor areas to reduce exposure.""
   }
 }",0.53,success,
+call-20261231024430-b19ec3,2026-12-31 02:44:31+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 6.67 °C
+- humidity: 77.71 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.0 UV index
+- aqi: 165.51 AQI
+- wind_speed: 0.67 m/s
+- rain_probability: 10.11 %
+- wind_direction: 285.23 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""The air quality is unhealthy with an AQI of 165.51; consider limiting long outdoor activities."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, the elderly, children, and pregnant women should stay indoors and keep windows closed."",
+    ""outdoor_workers"": ""If you must work outside, wear a proper mask and take frequent breaks in clean air.""
+  }
+}",0.693,success,
+call-20261231024431-48332c,2026-12-31 02:44:32+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 6.7 °C
+Air Quality Index (US AQI): 166
+Humidity: 78 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 10 %
+UV Index: 0
+Wind speed: 2.4 km/h
+Wind direction: from the west-north-west (285 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: The air quality is unhealthy with an AQI of 165.51; consider limiting long outdoor activities.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview  
+The forecast for Lahore about a day from now shows a cool temperature of 6.7 °C with a gentle breeze from the west‑north‑west at 2.4 km/h. Humidity will be high at 78 %, and the UV index will be zero, indicating no significant sun exposure risk.
+
+Air quality conditions  
+The Air Quality Index is expected to be 166, placing the air quality in the unhealthy range. Residents should be aware that the AQI of 166 reflects poor air conditions and may affect sensitive groups such as children, the elderly, and those with respiratory issues.
+
+Rain expectations  
+There is a low probability of rain, only 10 %, and rainfall intensity is forecast at 0.0 mm per hour. With such a small chance of precipitation, most of the day should remain dry.
+
+Public safety recommendations  
+Given the unhealthy AQI, limit prolonged outdoor activities and consider staying indoors, especially for vulnerable individuals. Keep windows closed if possible to reduce indoor pollutant infiltration. Although rain is unlikely, carry a light covering just in case. Stay informed of any updates to air quality alerts and follow local health advisories.",0.754,success,
