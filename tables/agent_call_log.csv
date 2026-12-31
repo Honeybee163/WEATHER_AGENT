@@ -2173,3 +2173,31 @@ There is a low probability of rain, only 10 %, and rainfall intensity is forec
 
 Public safety recommendations  
 Given the unhealthy AQI, limit prolonged outdoor activities and consider staying indoors, especially for vulnerable individuals. Keep windows closed if possible to reduce indoor pollutant infiltration. Although rain is unlikely, carry a light covering just in case. Stay informed of any updates to air quality alerts and follow local health advisories.",0.754,success,
+call-20261231105647-1b9a68,2026-12-31 10:56:48+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 16.58 °C
+- humidity: 41.51 %
+- precipitation: 0.0 mm per hour
+- uv_index: 0.73 UV index
+- aqi: 171.68 AQI
+- wind_speed: 0.74 m/s
+- rain_probability: 9.29 %
+- wind_direction: 219.08 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""The air quality is poor with an AQI of 171.68; limit outdoor activities and keep windows closed."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air purifiers if possible."",
+    ""outdoor_workers"": ""If you must work outside, wear a certified mask and take frequent breaks in shaded, well‑ventilated areas.""
+  }
+}",0.521,success,
