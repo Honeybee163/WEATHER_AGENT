@@ -1,5 +1,5 @@
 ### Agent performance
-_Generated 2026-12-31 01:35 UTC from the Hopsworks Feature Store_
+_Generated 2026-12-31 02:50 UTC from the Hopsworks Feature Store_
 
 _Logs are counted since 2026-12-12 07:55 UTC (log_reset.txt); older entries are kept in Hopsworks but not counted._
 
@@ -94,7 +94,7 @@ Retraining requests by status:
 | temperature      | sarimax       |  0.706 |  0.924 |  0.941 |           -6.384 | False         |
 | humidity         | sarimax       |  4.824 |  6.653 |  0.809 |           -9.434 | False         |
 | precipitation    | sarimax       |  0.017 |  0.093 | -0.434 |           -8.229 | False         |
-| uv_index         | sarimax       |  0.095 |  0.239 |  0.94  |          -24.112 | False         |
+| uv_index         | sarimax       |  0.095 |  0.239 |  0.94  |          -24.111 | False         |
 | AQI              | lstm          | 34.503 | 43.83  |  0.36  |            5.167 | True          |
 | wind_speed       | sarimax       |  0.5   |  0.626 | -0.34  |            8.678 | True          |
 | rain_probability | random_forest |  5.687 | 14.381 |  0.026 |           21.464 | True          |
