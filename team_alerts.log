@@ -116,3 +116,9 @@ Data drift - wind_speed: PSI 0.38, mean 1.0 (training) -> 1.4 (live)
 Data drift - PM10: PSI 0.93, mean 91.8 (training) -> 107.7 (live)
 Retraining: request retrain-20261231024500-01353b created, training workflow started on GitHub Actions
 
+DRIFT ALERT - AgentWeather (2027-01-01T08:22:26+00:00)
+Data drift - temperature: PSI 3.35, mean 18.0 (training) -> 11.7 (live)
+Data drift - humidity: PSI 0.39, mean 70.0 (training) -> 78.8 (live)
+Data drift - wind_speed: PSI 0.36, mean 1.0 (training) -> 1.4 (live)
+Retraining: cooldown: the last training was 7 h ago (limit 72 h), no new training run
+

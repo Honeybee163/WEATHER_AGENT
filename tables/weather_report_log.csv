@@ -390,3 +390,18 @@ There is a low probability of rain, only 10 %, and rainfall intensity is forec
 
 Public safety recommendations  
 Given the unhealthy AQI, limit prolonged outdoor activities and consider staying indoors, especially for vulnerable individuals. Keep windows closed if possible to reduce indoor pollutant infiltration. Although rain is unlikely, carry a light covering just in case. Stay informed of any updates to air quality alerts and follow local health advisories.",llm,openai/gpt-oss-120b,Unhealthy AQI
+2027-01-01 08:22:06+00:00,2027-01-01 08:00:00+00:00,2027-01-02 08:00:00+00:00,"LAHORE WEATHER REPORT
+Issued: 01 Jan 2027, 01:22 PM PKT
+Forecast for: 02 Jan 2027, 01:00 PM PKT (about 24 hours ahead)
+
+Weather overview  
+The forecast for Lahore about a day from now shows a mild temperature of 17.6 °C with relatively low humidity at 49 %. A gentle breeze will be present, blowing from the west‑north‑west at 3.1 km/h. The UV index will be low at 2, indicating minimal risk from sun exposure.
+
+Air quality conditions  
+Air quality is expected to be poor, with a US AQI of 178. This level falls into the “Unhealthy” category, meaning the air contains pollutants at concentrations that can affect sensitive groups and the general public. Residents should be aware that the air quality index is precisely 178, reflecting a significant deterioration in air cleanliness.
+
+Rain expectations  
+The chance of rain is low, with a 10 % probability and no measurable rainfall anticipated (0.0 mm per hour). Given the minimal likelihood of precipitation and the light wind from the west‑north‑west, rain is not a major concern for the upcoming period.
+
+Public safety recommendations  
+Because the AQI is 178, outdoor activities should be limited if possible, especially for children, the elderly, and those with respiratory conditions. If you must be outside, consider wearing a mask and avoid strenuous exercise. Keep windows closed to reduce indoor pollutant infiltration, and stay informed of any updates to air‑quality alerts.",llm,openai/gpt-oss-120b,Unhealthy AQI
