@@ -1,5 +1,5 @@
 ### Agent performance
-_Generated 2027-01-02 01:53 UTC from the Hopsworks Feature Store_
+_Generated 2027-01-02 06:20 UTC from the Hopsworks Feature Store_
 
 _Logs are counted since 2026-12-12 07:55 UTC (log_reset.txt); older entries are kept in Hopsworks but not counted._
 
@@ -15,8 +15,8 @@ _Logs are counted since 2026-12-12 07:55 UTC (log_reset.txt); older entries are 
 
 | agent                |   calls |   failed |   avg_latency_s |   p95_latency_s |   failure_rate_% |
 |:---------------------|--------:|---------:|----------------:|----------------:|-----------------:|
-| alert_agent          |      23 |        0 |            0.72 |            1.36 |              0   |
-| weather_report_agent |      13 |        3 |            1.11 |            2.39 |             23.1 |
+| alert_agent          |      22 |        0 |            0.71 |            1.37 |                0 |
+| weather_report_agent |      12 |        3 |            1.05 |            2.41 |               25 |
 
 **All time**
 
@@ -54,10 +54,10 @@ Calls that ended in the template fallback: 3 (every one produced a valid alert o
 
 | agent    | status   |   runs |
 |:---------|:---------|-------:|
-| alert    | ok       |     46 |
-| drift    | ok       |     16 |
-| forecast | ok       |     46 |
-| report   | ok       |     26 |
+| alert    | ok       |     47 |
+| drift    | ok       |     17 |
+| forecast | ok       |     47 |
+| report   | ok       |     27 |
 
 
 #### Alert quality
@@ -68,7 +68,7 @@ Calls that ended in the template fallback: 3 (every one produced a valid alert o
 | Poor Air For Sensitive Groups |               3 |         1 |        1 |          33.3 |       50   |
 | Rain Expected                 |               2 |         0 |        2 |           0   |        0   |
 | Rain Likely                   |               0 |         0 |        3 |         nan   |        0   |
-| Unhealthy AQI                 |              49 |        49 |        4 |         100   |       92.5 |
+| Unhealthy AQI                 |              51 |        51 |        4 |         100   |       92.7 |
 
 _Precision = share of issued alerts that really happened 24 hours later, recall = share of real hazards that were announced._
 
@@ -102,21 +102,21 @@ Retraining requests by status:
 #### Models (latest training)
 | metric           | model         |    MAE |   RMSE |     R2 |   MAE_vs_naive_% | beats_naive   |
 |:-----------------|:--------------|-------:|-------:|-------:|-----------------:|:--------------|
-| temperature      | sarimax       |  0.752 |  0.991 |  0.932 |           -5.56  | False         |
-| humidity         | sarimax       |  5.222 |  7.315 |  0.773 |           -7.241 | False         |
-| precipitation    | lstm          |  0.028 |  0.142 | -0.031 |            0.459 | True          |
-| uv_index         | sarimax       |  0.111 |  0.303 |  0.898 |          -20.118 | False         |
-| AQI              | lstm          | 34.918 | 43.537 |  0.385 |            3.098 | True          |
-| wind_speed       | sarimax       |  0.497 |  0.625 | -0.305 |            5.743 | True          |
-| rain_probability | random_forest |  9.34  | 23.602 |  0.017 |           12.03  | True          |
-| wind_direction   | random_forest | 66.278 | 81.374 | -0.193 |           -4.992 | False         |
+| temperature      | sarimax       |  0.806 |  1.098 |  0.915 |           -4.909 | False         |
+| humidity         | sarimax       |  5.787 |  8.634 |  0.686 |           -5.969 | False         |
+| precipitation    | lstm          |  0.027 |  0.142 | -0.029 |            8.14  | True          |
+| uv_index         | sarimax       |  0.117 |  0.323 |  0.88  |          -19.407 | False         |
+| AQI              | lstm          | 36.504 | 44.768 |  0.381 |            0.14  | True          |
+| wind_speed       | sarimax       |  0.506 |  0.636 | -0.269 |            4.668 | True          |
+| rain_probability | random_forest |  9.796 | 24.283 |  0.015 |           13.853 | True          |
+| wind_direction   | random_forest | 64.619 | 79.376 | -0.16  |           -4.309 | False         |
 
 Last training runs:
 
 | started_at                       | trigger   |   rows |   duration_seconds | status   |
 |:---------------------------------|:----------|-------:|-------------------:|:---------|
-| 2026-12-30 01:47:48.840268+00:00 | daily     |   3384 |              185.6 | ok       |
 | 2026-12-30 06:28:42.735746+00:00 | drift     |   3384 |              174.6 | ok       |
 | 2026-12-31 01:31:26.249127+00:00 | daily     |   3406 |              188.9 | ok       |
 | 2026-12-31 02:46:30.374043+00:00 | drift     |   3406 |              160.7 | ok       |
 | 2027-01-01 01:48:41.316781+00:00 | daily     |   3433 |              145.9 | ok       |
+| 2027-01-02 01:50:27.558224+00:00 | daily     |   3451 |              131.1 | ok       |
