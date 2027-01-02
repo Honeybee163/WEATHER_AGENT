@@ -2372,3 +2372,68 @@ For each group write 1-2 sentences with one practical advice for that group. Rep
     ""outdoor_workers"": ""If you must work outside, wear a certified mask and take frequent breaks in clean indoor areas.""
   }
 }",0.396,success,
+call-20270102061546-cb35f4,2027-01-02 06:15:46+00:00,alert_agent,groq,openai/gpt-oss-120b,1,"[system]
+You write short public safety warnings for the people of Lahore. Use simple, calm and clear language. Use only the numbers you are given, and write no other numbers.
+
+[user]
+Forecast for about 24 hours from now:
+- temperature: 14.68 °C
+- humidity: 60.08 %
+- precipitation: 0.0 mm per hour
+- uv_index: 2.27 UV index
+- aqi: 207.02 AQI
+- wind_speed: 1.03 m/s
+- rain_probability: 10.73 %
+- wind_direction: 197.39 degrees
+
+Triggered alerts: Unhealthy AQI
+
+Write each alert for three groups:
+- general_public: General public
+- sensitive_groups: Sensitive groups (children, elderly, asthma, heart conditions, pregnancy)
+- outdoor_workers: Outdoor workers (construction, delivery riders, farmers, traffic police)
+
+For each group write 1-2 sentences with one practical advice for that group. Reply with JSON only, in this form: {""<exact alert name>"": {""general_public"": ""..."", ""sensitive_groups"": ""..."", ""outdoor_workers"": ""...""}}","{
+  ""Unhealthy AQI"": {
+    ""general_public"": ""Air quality is poor with an AQI of 207.02; limit outdoor activities and keep windows closed."",
+    ""sensitive_groups"": ""People with asthma, heart conditions, children, the elderly, and pregnant women should stay indoors and use air‑purifying masks if they must go outside."",
+    ""outdoor_workers"": ""Construction and delivery workers should take frequent breaks in shaded, indoor areas and wear protective masks.""
+  }
+}",0.354,success,
+call-20270102061546-0de172,2027-01-02 06:15:47+00:00,weather_report_agent,groq,openai/gpt-oss-120b,1,"[system]
+You are a professional weather journalist writing for a Lahore newspaper. Do not invent weather information: use only the data you are given, with the exact numbers, and never add numbers, dates, clock times or conditions that are not in the data.
+
+[user]
+Write a weather report for Lahore using this forecast. The values are the conditions expected about 24 hours from now (one point in time, not a daily total or average):
+
+Temperature: 14.7 °C
+Air Quality Index (US AQI): 207
+Humidity: 60 %
+Rainfall: 0.0 mm per hour
+Probability of rain: 11 %
+UV Index: 2
+Wind speed: 3.7 km/h
+Wind direction: from the south-south-west (197 degrees)
+
+Safety warnings already issued:
+- Unhealthy AQI: Air quality is poor with an AQI of 207.02; limit outdoor activities and keep windows closed.
+
+Use the probability of rain and the wind direction where they are useful.
+
+Write exactly these four sections, each with its title on its own line followed by a short paragraph:
+Weather overview
+Air quality conditions
+Rain expectations
+Public safety recommendations
+
+Use plain text without markdown or numbering. Keep the public safety recommendations consistent with the warnings above. Do not write dates or clock times. Use 180 to 250 words in total.","Weather overview  
+The forecast for Lahore about a day ahead shows a mild temperature of 14.7 °C with a gentle breeze from the south‑south‑west at 3.7 km/h. Humidity will sit around 60 %, and the UV index will be low at 2, indicating minimal sunburn risk.
+
+Air quality conditions  
+Air quality is expected to be poor, with an AQI of 207. This level falls into the “unhealthy” category, meaning the air is polluted enough to affect sensitive groups and the general public. Residents should limit outdoor activities and keep windows closed to reduce exposure to pollutants.
+
+Rain expectations  
+The chance of rain is low, at 11 %, and rainfall intensity is forecast at 0.0 mm per hour. With such a small probability, precipitation is unlikely to be a factor in daily plans.
+
+Public safety recommendations  
+Given the unhealthy AQI, it is advisable to stay indoors as much as possible, especially for children, the elderly, and those with respiratory conditions. Keep doors and windows shut to prevent polluted air from entering homes and workplaces. If you must go outside, consider wearing a mask designed to filter fine particles.",0.534,success,

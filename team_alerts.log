@@ -122,3 +122,11 @@ Data drift - humidity: PSI 0.39, mean 70.0 (training) -> 78.8 (live)
 Data drift - wind_speed: PSI 0.36, mean 1.0 (training) -> 1.4 (live)
 Retraining: cooldown: the last training was 7 h ago (limit 72 h), no new training run
 
+DRIFT ALERT - AgentWeather (2027-01-02T06:16:05+00:00)
+Data drift - temperature: PSI 3.69, mean 17.8 (training) -> 11.2 (live)
+Data drift - humidity: PSI 0.25, mean 70.3 (training) -> 76.4 (live)
+Data drift - PM10: PSI 0.89, mean 88.4 (training) -> 89.6 (live)
+Model drift - temperature: recent MAE 1.47 vs validation MAE 0.66
+Model drift - humidity: recent MAE 10.58 vs validation MAE 3.88
+Retraining: request retrain-20270102061607-fc19c8 created, training workflow started on GitHub Actions
+
